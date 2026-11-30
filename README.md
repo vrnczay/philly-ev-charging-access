@@ -4,6 +4,8 @@ CPLN 6720 / MUSA 5500 final project. Zhuosi Yang and Veronica Zheng.
 
 Website: https://vrnczay.github.io/philly-ev-charging-access
 
+Full workflow, decisions, and results: [PROJECT_WORKFLOW.md](PROJECT_WORKFLOW.md)
+
 ## Question
 Do residents of lower-income areas with limited off-street parking face longer walks to the nearest public Level 2 charger? We also measure driving time to DC fast chargers and compare recorded opening dates of operating stations by tract income.
 

@@ -64,6 +64,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../analysis/03-equity.html#grouping" rel="next">
+<link href="../analysis/02-access.html#sensitivity" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -72,7 +74,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-98bc5e15ca00986a511e66da801f1277.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f2d25876998b6ae59fc57843aa518651.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -107,7 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-fixed">
+<body class="nav-sidebar docked nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -123,39 +125,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Analysis</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
-        <li>
-    <a class="dropdown-item" href="../analysis/01-data.html">
- <span class="dropdown-text">Data</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../analysis/02-access.html">
- <span class="dropdown-text">Access to Public Charging</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../analysis/03-equity.html">
- <span class="dropdown-text">Access by Income, Garages, and Housing Type</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../analysis/04-opening-dates.html">
- <span class="dropdown-text">Station Opening Dates</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../analysis/05-clusters.html">
- <span class="dropdown-text">Patterns of Limited Access</span></a>
-  </li>  
-    </ul>
-  </li>
-</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/vrnczay/philly-ev-charging-access"> <i class="bi bi-github" role="img">
@@ -168,31 +137,289 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../analysis/03-equity.html">3. Income, Garages, Housing</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#income-gap-among-block-groups-with-few-garages" id="toc-income-gap-among-block-groups-with-few-garages" class="nav-link active" data-scroll-target="#income-gap-among-block-groups-with-few-garages">Income gap among block groups with few garages</a></li>
-  </ul>
-</nav>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#question" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Question</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#approach" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Approach</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#findings" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key findings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#limitations" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Limitations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/01-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#overview" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#sources" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data sources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#stations" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Charging stations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#variables" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Neighborhood variables</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/02-access.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Access to Charging</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#method" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#citywide" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citywide access</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#maps" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Maps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#interactive" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interactive map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#sensitivity" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sensitivity checks</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/03-equity.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3. Income, Garages, Housing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-equity.html#grouping" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Grouping method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-equity.html#garage-income" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Garages and income</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-equity.html#housing-income" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Housing type and income</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-equity.html#income-gap" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Income gap, few garages</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-equity.html#distribution" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-equity.html#group-map" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map of groups</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/04-opening-dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Opening Dates</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-opening-dates.html#method" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-opening-dates.html#by-income" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stations by income</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-opening-dates.html#test" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistical test</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-opening-dates.html#timeline" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cumulative openings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-opening-dates.html#network" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">By network</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/05-clusters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Access Profiles</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-clusters.html#features" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Features</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-clusters.html#choosing-k" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Choosing k</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-clusters.html#profiles" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cluster profiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-clusters.html#profile-map" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map of profiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-clusters.html#takeaways" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Takeaways</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
     </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Access by Income, Garages, and Housing Type</h1>
+<p class="subtitle lead">Who is far from public charging</p>
 </div>
 
 
 
-<div class="quarto-title-meta column-page-left">
+<div class="quarto-title-meta">
 
     
   
@@ -204,9 +431,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="b2caeae0" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-21T19:36:17.713868Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-21T19:36:17.713350Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-21T19:36:19.045944Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-21T19:36:19.043846Z&quot;}" data-execution_count="1">
+<div id="f9e77550" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:28:58.918869Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:28:58.918506Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:28:59.397309Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:28:59.395885Z&quot;}" data-execution_count="1">
 <details class="code-fold">
-<summary>Code</summary>
+<summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sys.path.append(<span class="bu">str</span>(Path.cwd().parent <span class="op">/</span> <span class="st">"src"</span>))</span>
@@ -221,17 +448,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.float_format"</span>, <span class="st">"</span><span class="sc">{:,.2f}</span><span class="st">"</span>.<span class="bu">format</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Block groups are split at the citywide median of tract income and garage share, with attached housing share as a supplementary split. Medians are reported because distances are skewed.</p>
-<div id="39302783" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-21T19:36:19.047948Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-21T19:36:19.047681Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-21T19:36:19.489274Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-21T19:36:19.487120Z&quot;}" data-execution_count="2">
+<section id="grouping" class="level2">
+<h2 class="anchored" data-anchor-id="grouping">Grouping method</h2>
+<p>Block groups are split at citywide medians: tract income ($57,571) and garage share (17%), with attached housing share (66%) as a supplementary split. Medians are reported because distances are skewed. The key comparison is between lower- and higher-income block groups where few homes have a garage, since these residents depend most on public charging.</p>
+<p>Because the median number of Level 2 ports within 800 m is zero in every group, port access is summarized as the share of block groups with at least one port within 800 m.</p>
+</section>
+<section id="garage-income" class="level2">
+<h2 class="anchored" data-anchor-id="garage-income">Garage availability and income</h2>
+<div id="98d6c9c6" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:28:59.399629Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:28:59.399345Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:28:59.510853Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:28:59.509706Z&quot;}" data-execution_count="2">
 <details class="code-fold">
-<summary>Code</summary>
+<summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>({k: <span class="bu">round</span>(v, <span class="dv">3</span>) <span class="cf">for</span> k, v <span class="kw">in</span> bg.attrs[<span class="st">"medians"</span>].items()})</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"garage_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"garage_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>{'income': 57571.0, 'garage': 0.174, 'attached': 0.664}</code></pre>
-</div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 
@@ -298,10 +527,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="ceb0bb47" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-21T19:36:19.492785Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-21T19:36:19.492240Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-21T19:36:19.523215Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-21T19:36:19.519878Z&quot;}" data-execution_count="3">
+<p>Block groups with few garages are closer to charging overall, because they include dense central neighborhoods. Within that group, however, income makes a large difference: lower-income block groups have a median walk 770 m longer than higher-income ones, and less than half as often have a port within 800 m (17% compared with 38%).</p>
+</section>
+<section id="housing-income" class="level2">
+<h2 class="anchored" data-anchor-id="housing-income">Housing type and income</h2>
+<div id="b69416bf" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:28:59.513021Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:28:59.512808Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:28:59.526727Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:28:59.525379Z&quot;}" data-execution_count="3">
 <details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"attached_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"attached_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
@@ -369,25 +602,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<section id="income-gap-among-block-groups-with-few-garages" class="level2">
-<h2 class="anchored" data-anchor-id="income-gap-among-block-groups-with-few-garages">Income gap among block groups with few garages</h2>
-<div id="40850b13" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-21T19:36:19.527902Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-21T19:36:19.527379Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-21T19:36:19.901136Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-21T19:36:19.900438Z&quot;}" data-execution_count="4">
+<p>The same pattern appears with housing type. Lower-income block groups where most units are single-family attached have the longest median walk (2,320 m), and only 3% have a Level 2 port within 800 m.</p>
+</section>
+<section id="income-gap" class="level2">
+<h2 class="anchored" data-anchor-id="income-gap">Income gap where few homes have a garage</h2>
+<p>Mann-Whitney U tests compare lower- and higher-income block groups within the few-garage group.</p>
+<div id="0a215845" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:28:59.528749Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:28:59.528550Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:00.139736Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:00.138063Z&quot;}" data-execution_count="4">
 <details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>few <span class="op">=</span> bg[bg.garage_grp <span class="op">==</span> <span class="st">"Few garages"</span>].dropna(subset<span class="op">=</span>[<span class="st">"income_grp"</span>])</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>few <span class="op">=</span> few.assign(any_port_800<span class="op">=</span>(few.l2_ports_800 <span class="op">&gt;</span> <span class="dv">0</span>).astype(<span class="bu">int</span>))</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> [<span class="st">"walk_l2_m"</span>, <span class="st">"any_port_800"</span>, <span class="st">"drive_dcfc_min"</span>]:</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    lo <span class="op">=</span> few.loc[few.income_grp <span class="op">==</span> <span class="st">"Lower income"</span>, col]</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    hi <span class="op">=</span> few.loc[few.income_grp <span class="op">==</span> <span class="st">"Higher income"</span>, col]</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> mannwhitneyu(lo, hi).pvalue</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    stat <span class="op">=</span> <span class="st">"mean"</span> <span class="cf">if</span> col <span class="op">==</span> <span class="st">"any_port_800"</span> <span class="cf">else</span> <span class="st">"median"</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    lo_v, hi_v <span class="op">=</span> <span class="bu">getattr</span>(lo, stat)(), <span class="bu">getattr</span>(hi, stat)()</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"metric"</span>: <span class="ss">f"</span><span class="sc">{</span>col<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>stat<span class="sc">}</span><span class="ss">)"</span>, <span class="st">"lower income"</span>: <span class="bu">round</span>(lo_v, <span class="dv">3</span>), <span class="st">"higher income"</span>: <span class="bu">round</span>(hi_v, <span class="dv">3</span>),</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"difference"</span>: <span class="bu">round</span>(lo_v <span class="op">-</span> hi_v, <span class="dv">3</span>), <span class="st">"Mann-Whitney p"</span>: <span class="ss">f"</span><span class="sc">{</span>p<span class="sc">:.1e}</span><span class="ss">"</span>})</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"metric"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>few <span class="op">=</span> bg[bg.garage_grp <span class="op">==</span> <span class="st">"Few garages"</span>].dropna(subset<span class="op">=</span>[<span class="st">"income_grp"</span>])</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>few <span class="op">=</span> few.assign(any_port_800<span class="op">=</span>(few.l2_ports_800 <span class="op">&gt;</span> <span class="dv">0</span>).astype(<span class="bu">int</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> [<span class="st">"walk_l2_m"</span>, <span class="st">"any_port_800"</span>, <span class="st">"drive_dcfc_min"</span>]:</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    lo <span class="op">=</span> few.loc[few.income_grp <span class="op">==</span> <span class="st">"Lower income"</span>, col]</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    hi <span class="op">=</span> few.loc[few.income_grp <span class="op">==</span> <span class="st">"Higher income"</span>, col]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> mannwhitneyu(lo, hi).pvalue</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    stat <span class="op">=</span> <span class="st">"mean"</span> <span class="cf">if</span> col <span class="op">==</span> <span class="st">"any_port_800"</span> <span class="cf">else</span> <span class="st">"median"</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    lo_v, hi_v <span class="op">=</span> <span class="bu">getattr</span>(lo, stat)(), <span class="bu">getattr</span>(hi, stat)()</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"metric"</span>: <span class="ss">f"</span><span class="sc">{</span>col<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>stat<span class="sc">}</span><span class="ss">)"</span>, <span class="st">"lower income"</span>: <span class="bu">round</span>(lo_v, <span class="dv">3</span>), <span class="st">"higher income"</span>: <span class="bu">round</span>(hi_v, <span class="dv">3</span>),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"difference"</span>: <span class="bu">round</span>(lo_v <span class="op">-</span> hi_v, <span class="dv">3</span>), <span class="st">"Mann-Whitney p"</span>: <span class="ss">f"</span><span class="sc">{</span>p<span class="sc">:.1e}</span><span class="ss">"</span>})</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"metric"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
@@ -438,18 +674,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="06094c85" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-21T19:36:19.902953Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-21T19:36:19.902703Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-21T19:36:20.253076Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-21T19:36:20.252311Z&quot;}" data-execution_count="5">
+<p>All three differences are statistically significant (p &lt; 0.001). Lower-income, few-garage block groups also face a longer drive to DC fast charging: 4.1 minutes compared with 2.3.</p>
+</section>
+<section id="distribution" class="level2">
+<h2 class="anchored" data-anchor-id="distribution">Distribution by group</h2>
+<div id="45691cc7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:29:00.142199Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:29:00.141917Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:00.425032Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:00.423727Z&quot;}" data-execution_count="5">
 <details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>), sharey<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> [<span class="st">"Few garages / Lower income"</span>, <span class="st">"Few garages / Higher income"</span>,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>         <span class="st">"More garages / Lower income"</span>, <span class="st">"More garages / Higher income"</span>]</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> bg.dropna(subset<span class="op">=</span>[<span class="st">"income_grp"</span>])</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col, label <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="st">"walk_l2_m"</span>, <span class="st">"drive_dcfc_min"</span>], [<span class="st">"Walk to nearest L2 (m)"</span>, <span class="st">"Drive to nearest DCFC (min)"</span>]):</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    ax.boxplot([d.loc[d.group <span class="op">==</span> g, col] <span class="cf">for</span> g <span class="kw">in</span> order], showfliers<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    ax.set_xticklabels([g.replace(<span class="st">" / "</span>, <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>) <span class="cf">for</span> g <span class="kw">in</span> order], fontsize<span class="op">=</span><span class="dv">9</span>)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(label)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> [<span class="st">"Few garages / Lower income"</span>, <span class="st">"Few garages / Higher income"</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>         <span class="st">"More garages / Lower income"</span>, <span class="st">"More garages / Higher income"</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> bg.dropna(subset<span class="op">=</span>[<span class="st">"income_grp"</span>])</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col, label <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="st">"walk_l2_m"</span>, <span class="st">"drive_dcfc_min"</span>],</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                          [<span class="st">"Walk to nearest Level 2 (m)"</span>, <span class="st">"Drive to nearest DC fast (min)"</span>]):</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    ax.boxplot([d.loc[d.group <span class="op">==</span> g, col] <span class="cf">for</span> g <span class="kw">in</span> order], showfliers<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    ax.set_xticklabels([g.replace(<span class="st">" / "</span>, <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>) <span class="cf">for</span> g <span class="kw">in</span> order], fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(label)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -459,18 +700,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="b8d8ce56" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-21T19:36:20.255262Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-21T19:36:20.255052Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-21T19:36:20.616295Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-21T19:36:20.615037Z&quot;}" data-execution_count="6">
+</section>
+<section id="group-map" class="level2">
+<h2 class="anchored" data-anchor-id="group-map">Map of groups</h2>
+<p>Red tones mark block groups where few homes have a garage; the darkest red is the lower-income subset, the main focus of this study.</p>
+<div id="39b1e25a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:29:00.426842Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:29:00.426659Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:00.753281Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:00.751813Z&quot;}" data-execution_count="6">
 <details class="code-fold">
-<summary>Code</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">8</span>))</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> {<span class="st">"Few garages / Lower income"</span>: <span class="st">"#d7301f"</span>, <span class="st">"Few garages / Higher income"</span>: <span class="st">"#fc8d59"</span>,</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>          <span class="st">"More garages / Lower income"</span>: <span class="st">"#9ecae1"</span>, <span class="st">"More garages / Higher income"</span>: <span class="st">"#3182bd"</span>}</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, c <span class="kw">in</span> colors.items():</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    bg[bg.group <span class="op">==</span> g].plot(color<span class="op">=</span>c, ax<span class="op">=</span>ax, label<span class="op">=</span>g)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>bg[bg.income_grp.isna()].plot(color<span class="op">=</span><span class="st">"lightgrey"</span>, ax<span class="op">=</span>ax)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>ax.legend(handles<span class="op">=</span>[Patch(color<span class="op">=</span>c, label<span class="op">=</span>g) <span class="cf">for</span> g, c <span class="kw">in</span> colors.items()], loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Garage availability and income groups"</span>)<span class="op">;</span> ax.set_axis_off()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">8</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> {<span class="st">"Few garages / Lower income"</span>: <span class="st">"#d7301f"</span>, <span class="st">"Few garages / Higher income"</span>: <span class="st">"#fc8d59"</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">"More garages / Lower income"</span>: <span class="st">"#9ecae1"</span>, <span class="st">"More garages / Higher income"</span>: <span class="st">"#3182bd"</span>}</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, c <span class="kw">in</span> colors.items():</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    bg[bg.group <span class="op">==</span> g].plot(color<span class="op">=</span>c, ax<span class="op">=</span>ax)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>bg[bg.income_grp.isna()].plot(color<span class="op">=</span><span class="st">"lightgrey"</span>, ax<span class="op">=</span>ax)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>ax.legend(handles<span class="op">=</span>[Patch(color<span class="op">=</span>c, label<span class="op">=</span>g) <span class="cf">for</span> g, c <span class="kw">in</span> colors.items()], loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Garage availability and income groups"</span>)<span class="op">;</span> ax.set_axis_off()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -902,6 +1147,18 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
 });
 </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../analysis/02-access.html#sensitivity" class="pagination-link" aria-label="Sensitivity checks">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Sensitivity checks</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../analysis/03-equity.html#grouping" class="pagination-link" aria-label="Grouping method">
+        <span class="nav-page-text">Grouping method</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

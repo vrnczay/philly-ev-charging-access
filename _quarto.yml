@@ -10,23 +10,97 @@ execute:
 
 website:
   title: "Plugged In or Left Out?"
+  page-navigation: true
   navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - text: Analysis
-        menu:
-          - analysis/01-data.ipynb
-          - analysis/02-access.ipynb
-          - analysis/03-equity.ipynb
-          - analysis/04-opening-dates.ipynb
-          - analysis/05-clusters.ipynb
     right:
       - icon: github
         href: https://github.com/vrnczay/philly-ev-charging-access
+  sidebar:
+    style: docked
+    search: true
+    collapse-level: 1
+    contents:
+      - section: "Home"
+        href: index.qmd
+        contents:
+          - text: "Question"
+            href: index.qmd#question
+          - text: "Approach"
+            href: index.qmd#approach
+          - text: "Key findings"
+            href: index.qmd#findings
+          - text: "Limitations"
+            href: index.qmd#limitations
+      - section: "1. Data"
+        href: analysis/01-data.ipynb
+        contents:
+          - text: "Overview"
+            href: analysis/01-data.html#overview
+          - text: "Data sources"
+            href: analysis/01-data.html#sources
+          - text: "Charging stations"
+            href: analysis/01-data.html#stations
+          - text: "Neighborhood variables"
+            href: analysis/01-data.html#variables
+      - section: "2. Access to Charging"
+        href: analysis/02-access.ipynb
+        contents:
+          - text: "Method"
+            href: analysis/02-access.html#method
+          - text: "Citywide access"
+            href: analysis/02-access.html#citywide
+          - text: "Maps"
+            href: analysis/02-access.html#maps
+          - text: "Interactive map"
+            href: analysis/02-access.html#interactive
+          - text: "Sensitivity checks"
+            href: analysis/02-access.html#sensitivity
+      - section: "3. Income, Garages, Housing"
+        href: analysis/03-equity.ipynb
+        contents:
+          - text: "Grouping method"
+            href: analysis/03-equity.html#grouping
+          - text: "Garages and income"
+            href: analysis/03-equity.html#garage-income
+          - text: "Housing type and income"
+            href: analysis/03-equity.html#housing-income
+          - text: "Income gap, few garages"
+            href: analysis/03-equity.html#income-gap
+          - text: "Distribution"
+            href: analysis/03-equity.html#distribution
+          - text: "Map of groups"
+            href: analysis/03-equity.html#group-map
+      - section: "4. Opening Dates"
+        href: analysis/04-opening-dates.ipynb
+        contents:
+          - text: "Method"
+            href: analysis/04-opening-dates.html#method
+          - text: "Stations by income"
+            href: analysis/04-opening-dates.html#by-income
+          - text: "Statistical test"
+            href: analysis/04-opening-dates.html#test
+          - text: "Cumulative openings"
+            href: analysis/04-opening-dates.html#timeline
+          - text: "By network"
+            href: analysis/04-opening-dates.html#network
+      - section: "5. Access Profiles"
+        href: analysis/05-clusters.ipynb
+        contents:
+          - text: "Features"
+            href: analysis/05-clusters.html#features
+          - text: "Choosing k"
+            href: analysis/05-clusters.html#choosing-k
+          - text: "Cluster profiles"
+            href: analysis/05-clusters.html#profiles
+          - text: "Map of profiles"
+            href: analysis/05-clusters.html#profile-map
+          - text: "Takeaways"
+            href: analysis/05-clusters.html#takeaways
 
 format:
   html:
     theme: cosmo
-    toc: true
-    page-layout: full
+    toc: false
+    code-fold: true
+    code-summary: "Show code"
+    page-layout: article
