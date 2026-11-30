@@ -420,6 +420,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Station Opening Dates</h1>
+<p class="subtitle lead">Did higher-income areas get chargers first?</p>
 </div>
 
 
@@ -436,7 +437,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="63c08258" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:29:01.784111Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:29:01.783815Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:02.254975Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:02.253388Z&quot;}" data-execution_count="1">
+<div id="2994e50d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:48.909591Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:48.909436Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:49.377277Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:49.375685Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -460,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="by-income" class="level2">
 <h2 class="anchored" data-anchor-id="by-income">Stations by income group</h2>
-<div id="4f567fea" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:29:02.257399Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:29:02.257142Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:02.372335Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:02.370843Z&quot;}" data-execution_count="2">
+<div id="7539adf2" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:49.379188Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:49.378934Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:49.514654Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:49.513085Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> load_stations()</span>
@@ -535,7 +536,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="test" class="level2">
 <h2 class="anchored" data-anchor-id="test">Statistical test</h2>
-<div id="4fcb4ef4" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:29:02.374083Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:29:02.373910Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:02.948520Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:02.947321Z&quot;}" data-execution_count="3">
+<div id="bff41272" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:49.517022Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:49.516761Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:50.101911Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:50.100786Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
@@ -555,7 +556,7 @@ Mann-Whitney p: 0.009</code></pre>
 </section>
 <section id="timeline" class="level2">
 <h2 class="anchored" data-anchor-id="timeline">Cumulative openings</h2>
-<div id="064d0c5a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:29:02.950142Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:29:02.949856Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:03.145533Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:03.144259Z&quot;}" data-execution_count="4">
+<div id="f0bd1ed7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:50.103584Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:50.103315Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:50.299727Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:50.298910Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cum <span class="op">=</span> (st.dropna(subset<span class="op">=</span>[<span class="st">"open_year"</span>])</span>
@@ -579,7 +580,7 @@ Mann-Whitney p: 0.009</code></pre>
 <section id="network" class="level2">
 <h2 class="anchored" data-anchor-id="network">By charging network</h2>
 <p>ChargePoint accounts for most stations in both groups. Networks with at least five stations are shown.</p>
-<div id="7b01817a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:29:03.147305Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:29:03.147066Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:03.159336Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:03.158059Z&quot;}" data-execution_count="5">
+<div id="22895ccd" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:50.301871Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:50.301544Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:50.314342Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:50.313459Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>by_net <span class="op">=</span> st.groupby([<span class="st">"ev_network"</span>, <span class="st">"income_grp"</span>]).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>)</span>

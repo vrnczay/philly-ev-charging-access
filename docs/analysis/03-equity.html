@@ -420,6 +420,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Access by Income, Garages, and Housing Type</h1>
+<p class="subtitle lead">Who is far from public charging</p>
 </div>
 
 
@@ -436,7 +437,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="f9e77550" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:28:58.918869Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:28:58.918506Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:28:59.397309Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:28:59.395885Z&quot;}" data-execution_count="1">
+<div id="6ca0ad07" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:45.828436Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:45.828242Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:46.286428Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:46.285000Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -455,12 +456,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="grouping" class="level2">
 <h2 class="anchored" data-anchor-id="grouping">Grouping method</h2>
-<p>Block groups are split at citywide medians: tract income ($57,571) and garage share (17%), with attached housing share (66%) as a supplementary split. Medians are reported because distances are skewed. The key comparison is between lower- and higher-income block groups where few homes have a garage, since these residents depend most on public charging.</p>
+<p>Block groups are split at citywide medians: tract income ($57,571) and garage share (17%), with attached housing share (66%) as a supplementary split. Medians are reported because distances are skewed. The key comparison is between lower- and higher-income block groups where few residential parcels have a garage, since home charging may be more constrained in these areas.</p>
 <p>Because the median number of Level 2 ports within 800 m is zero in every group, port access is summarized as the share of block groups with at least one port within 800 m.</p>
 </section>
 <section id="garage-income" class="level2">
 <h2 class="anchored" data-anchor-id="garage-income">Garage availability and income</h2>
-<div id="98d6c9c6" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:28:59.399629Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:28:59.399345Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:28:59.510853Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:28:59.509706Z&quot;}" data-execution_count="2">
+<div id="4c1fddb8" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:46.288494Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:46.288209Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:46.399712Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:46.398288Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
@@ -532,11 +533,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Block groups with few garages are closer to charging overall, because they include dense central neighborhoods. Within that group, however, income makes a large difference: lower-income block groups have a median walk 770 m longer than higher-income ones, and less than half as often have a port within 800 m (17% compared with 38%).</p>
+<p>Block groups with few garages are closer to charging overall, because they include dense central neighborhoods. Within that group, however, income makes a large difference: lower-income block groups have a median walk 770 m longer than higher-income ones, and less than half as often have a port within 800 m (17% compared with 38%). Both figures describe the same charging network, so they are two views of one gap rather than independent confirmations.</p>
+<p>Block groups with more garages are the farthest from public Level 2 charging (median 2.51 to 2.67 km), but many of their residents may be able to charge at home. Distance alone would rank these places first; garage share helps separate distance from a likely lack of home charging.</p>
 </section>
 <section id="housing-income" class="level2">
 <h2 class="anchored" data-anchor-id="housing-income">Housing type and income</h2>
-<div id="b69416bf" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:28:59.513021Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:28:59.512808Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:28:59.526727Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:28:59.525379Z&quot;}" data-execution_count="3">
+<div id="f2ad93c7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:46.401972Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:46.401733Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:46.414451Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:46.413535Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"attached_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -607,12 +609,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The same pattern appears with housing type. Lower-income block groups where most units are single-family attached have the longest median walk (2,320 m), and only 3% have a Level 2 port within 800 m.</p>
+<p>Lower-income block groups where most units are single-family attached have the longest median walk (2,320 m), and only 3% have a Level 2 port within 800 m, the lowest coverage of any group. The income gap itself is similar in both housing groups: 9 percentage points in coverage where attached housing is common and 10 where it is not, and 239 m versus 486 m in median walk. These results do not show that attached housing widens the income gap.</p>
 </section>
 <section id="income-gap" class="level2">
 <h2 class="anchored" data-anchor-id="income-gap">Income gap where few homes have a garage</h2>
 <p>Mann-Whitney U tests compare lower- and higher-income block groups within the few-garage group.</p>
-<div id="0a215845" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:28:59.528749Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:28:59.528550Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:00.139736Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:00.138063Z&quot;}" data-execution_count="4">
+<div id="b4e80972" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:46.416156Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:46.415974Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:47.076703Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:47.075015Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
@@ -679,11 +681,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>All three differences are statistically significant (p &lt; 0.001). Lower-income, few-garage block groups also face a longer drive to DC fast charging: 4.1 minutes compared with 2.3.</p>
+<p>Lower-income, few-garage block groups also face a longer drive to DC fast charging: 4.1 minutes compared with 2.3. The p-values are small, but they overstate certainty: neighboring block groups share the same nearby stations, and block groups in one tract share one income estimate, so observations are not independent. The size of the gaps (770 m and 21 percentage points) is the more meaningful result.</p>
+<p>Part of the gap may also reflect urban geography. The few-garage group mixes dense central neighborhoods, which have many chargers, with outer neighborhoods. Comparing income groups within areas of similar distance to Center City and residential density would show how much of the gap remains; this is left for future work.</p>
 </section>
 <section id="distribution" class="level2">
 <h2 class="anchored" data-anchor-id="distribution">Distribution by group</h2>
-<div id="45691cc7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:29:00.142199Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:29:00.141917Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:00.425032Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:00.423727Z&quot;}" data-execution_count="5">
+<div id="3871b080" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:47.079433Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:47.079135Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:47.398582Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:47.397093Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>))</span>
@@ -709,7 +712,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="group-map" class="level2">
 <h2 class="anchored" data-anchor-id="group-map">Map of groups</h2>
 <p>Red tones mark block groups where few homes have a garage; the darkest red is the lower-income subset, the main focus of this study.</p>
-<div id="39b1e25a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:29:00.426842Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:29:00.426659Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:29:00.753281Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:29:00.751813Z&quot;}" data-execution_count="6">
+<div id="2f093d64" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:47.400471Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:47.400269Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:47.769178Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:47.768010Z&quot;}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
