@@ -9,7 +9,7 @@ execute:
   freeze: auto
 
 website:
-  title: "Plugged In or Left Out?"
+  title: "Public EV Charging Access in Philadelphia"
   page-navigation: true
   navbar:
     right:
@@ -23,6 +23,8 @@ website:
       - section: "Home"
         href: index.qmd
         contents:
+          - text: "Background"
+            href: index.qmd#background
           - text: "Question"
             href: index.qmd#question
           - text: "Approach"
@@ -104,3 +106,5 @@ format:
     code-fold: true
     code-summary: "Show code"
     page-layout: article
+    grid:
+      sidebar-width: 280px

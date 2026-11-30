@@ -1,4 +1,4 @@
-# Plugged In or Left Out? Public EV Charging Access in Philadelphia
+# Public EV Charging Access in Philadelphia
 
 CPLN 6720 / MUSA 5500 final project. Zhuosi Yang and Veronica Zheng.
 

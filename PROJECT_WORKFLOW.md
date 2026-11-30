@@ -1,4 +1,4 @@
-# Project Workflow: Plugged In or Left Out?
+# Project Workflow: Public EV Charging Access in Philadelphia
 
 CPLN 6720 / MUSA 5500 期末项目：费城公共电动车充电可达性
 成员：Zhuosi Yang, Veronica Zheng
