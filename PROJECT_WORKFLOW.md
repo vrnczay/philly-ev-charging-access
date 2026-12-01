@@ -18,6 +18,10 @@ CPLN 6720 / MUSA 5500 期末项目：费城公共电动车充电可达性
 - 到 DC 快充站的驾车距离和时间
 - 现有站点中，高收入 tract 的站点是否开得更早
 
+**政策背景：ChargePHL。** 费城 2026 年 4 月在市议会提出的公共充电计划，10 年公私合作，两家运营商安装 800 多个公共充电站：It's Electric 负责沿社区商业走廊和市政建筑的路边 Level 2；PositivEnergy 负责市属和费城停车管理局（PPA）停车场里的 Level 2 和 DC 快充，另有少量路边快充。市政府把"住房密集、很多居民无法在家充电的地区"列为主要缺口，首批站点目标 2027 年 1 月开放。公开资料没有说明正式的选址方法，居民可以通过问卷建议地点。来源：https://www.phila.gov/2026-05-01-chargephl-the-city-of-philadelphias-public-ev-charging-initiative/
+
+**和本项目的关系：** 本项目把到现有站点的路网距离、车库占比和收入结合起来，找出"离公共 L2 远、居家充电可能受限"的街区组，正是路边 L2 要解决的情况，可以作为 ChargePHL 选址的一个数据筛查参考。候选区域仍需实地核查停车、路边空间和居民意愿。注意：截至写作时未核实该法案是否已在市议会通过，表述时用"提出 / 计划"。
+
 正式 proposal 见 `proposal/Philadelphia EV Charging Research Proposal.docx`。`proposal/proposal_draft.md` 是更早的草稿（含随机森林和扩张时间线），**最终没有采用**，分析全部按 docx 版本执行。
 
 ---

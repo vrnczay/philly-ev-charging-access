@@ -31,6 +31,8 @@ website:
             href: index.qmd#approach
           - text: "Key findings"
             href: index.qmd#findings
+          - text: "Policy relevance"
+            href: index.qmd#policy
           - text: "Limitations"
             href: index.qmd#limitations
       - section: "1. Data"
