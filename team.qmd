@@ -12,7 +12,7 @@ This project was completed for CPLN 6720 / MUSA 5500: Geospatial Data Science in
 
 [[Program], University of Pennsylvania]{.team-role}
 
-[Short bio placeholder: research interests and background.]
+Short bio placeholder: research interests and background.
 
 [[GitHub](https://github.com/ZhuosiYang-01)]{.team-links}
 :::
@@ -24,7 +24,7 @@ This project was completed for CPLN 6720 / MUSA 5500: Geospatial Data Science in
 
 [Master of City Planning, Smart Cities concentration, University of Pennsylvania]{.team-role}
 
-[Background in geography and GIS (UC Santa Barbara).]
+Background in geography and GIS (UC Santa Barbara).
 
 [[GitHub](https://github.com/vrnczay) [LinkedIn](https://www.linkedin.com/in/muyanzheng) [Portfolio](https://vrnczay.github.io/CPLN-5920-Portfolio)]{.team-links}
 :::

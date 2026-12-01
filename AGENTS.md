@@ -9,7 +9,8 @@ CPLN 6720 / MUSA 5500 final project: access to public EV charging in Philadelphi
 - `index.qmd`: home page (background, question, approach, key findings, policy relevance, limitations)
 - `analysis/01-05*.ipynb`: analysis pages; the narrative text is in markdown cells
 - `_quarto.yml`: site config, including the sidebar table of contents
-- `scripts/`, `src/`: data pipeline and shared helpers
+- `scripts/`, `src/`: data pipeline and shared helpers; `src/style.py` holds the site color palette
+- `team.qmd`, `custom.scss`, `images/`: team page, site theme, home hero map
 - `data/processed/`: pipeline outputs the notebooks read
 - `docs/`: rendered website (generated, do not edit by hand)
 
@@ -25,6 +26,7 @@ CPLN 6720 / MUSA 5500 final project: access to public EV charging in Philadelphi
 9. **ChargePHL:** describe it as introduced in City Council in April 2026; do not say it has passed unless a source confirms it.
 10. **Cite outside facts** with a link to the source.
 11. **Writing style:** plain, concise English; no em dashes.
+12. **Colors:** use the palette in `src/style.py`. Orange is reserved for the gap (lower-income, few-garage block groups and candidate areas).
 
 ## Workflow
 1. `git pull` before starting.

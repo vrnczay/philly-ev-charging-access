@@ -111,6 +111,12 @@ CPLN 6720 / MUSA 5500 期末项目：费城公共电动车充电可达性
 - 用有车家庭数替代"35% 无车"（无车家庭不需要充电）。
 - 城市地理混杂、观测不独立、缺电车保有量写入局限，不另做补充分析。
 
+
+### 4.9 网站设计
+- 配色：深海军蓝 `#14213D`（顶栏、标题）、青绿 `#0F9D8A`（主色、距离色阶）、橙色 `#E8743B`（只用于"缺口"：低收入且车库少的组、候选区域），背景暖白 `#FBFAF7`。分组和聚类的分类色经过色盲安全检验（所有颜色两两可区分）。所有颜色定义在 `src/style.py` 和 `custom.scss`。
+- 首页：标题横幅、主题地图（步行距离 + 候选区域 + 站点）、3 张数字卡片、"Read the analysis"按钮。
+- 新增 Team 页：两人介绍和照片占位图（`images/photo-placeholder.svg`，换照片时替换 `team.qmd` 里的图片路径），Zhuosi 的项目和简介待补。分工暂不写。
+
 ---
 
 ## 5. 仓库结构
@@ -122,11 +128,16 @@ scripts/
   01_collect_data.py      调用 API，生成 data/processed/{stations, blockgroups}.geojson
   02_build_networks.py    OSMnx 下载步行、驾车路网，存到 data/raw/*.graphml
   03_access_metrics.py    网络距离、400/800/1200 m 端口数，生成 bg_access.geojson
+  04_hero_figure.py       首页主图 images/hero_map.png（在 notebook 之后运行）
 src/
   config.py               路径和参数（缓冲区、步行阈值、住宅 code 等）
   utils.py                notebook 共用函数（读取数据、中位数分组、分组汇总）
+  style.py                全站配色和图表样式（色盲友好，已验证）
 analysis/                 5 个 notebook，即网站的 5 个分析页
 _quarto.yml, index.qmd    网站配置（含侧边栏目录）和首页
+team.qmd                  团队介绍页
+custom.scss               网站主题（配色、字体、首页卡片、团队卡片）
+images/                   首页主图和照片占位图
 docs/                     渲染好的网站，GitHub Pages 从这里发布
 data/processed/           pipeline 输出，notebook 从这里读（在仓库里）
 data/raw/, data/cache/    原始数据、路网、OSM 缓存（体积大，不在仓库里）
