@@ -74,7 +74,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d5939c0be246b37f07fc82b81e924924.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fc77c8df6cf6b9bc619a1ff53da23677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -414,6 +414,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Team</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -443,7 +449,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="6ca0ad07" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:45.828436Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:45.828242Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:46.286428Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:46.285000Z&quot;}" data-execution_count="1">
+<div id="09614a2d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:47.821739Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:47.821497Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:48.336541Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:48.335343Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -456,8 +462,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> config <span class="im">import</span> PROCESSED</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> utils <span class="im">import</span> load_bg, load_stations, group_summary</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.float_format"</span>, <span class="st">"</span><span class="sc">{:,.2f}</span><span class="st">"</span>.<span class="bu">format</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> style <span class="im">import</span> SEQ, SEQ5, TEAL, ORANGE, BLUE, NAVY, GROUP_COLORS, PROFILE_COLORS, INCOME_COLORS</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.float_format"</span>, <span class="st">"</span><span class="sc">{:,.2f}</span><span class="st">"</span>.<span class="bu">format</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <section id="grouping" class="level2">
@@ -467,7 +474,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="garage-income" class="level2">
 <h2 class="anchored" data-anchor-id="garage-income">Garage availability and income</h2>
-<div id="4c1fddb8" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:46.288494Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:46.288209Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:46.399712Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:46.398288Z&quot;}" data-execution_count="2">
+<div id="97a93523" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:48.338260Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:48.337996Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:48.433502Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:48.432569Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
@@ -544,7 +551,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="housing-income" class="level2">
 <h2 class="anchored" data-anchor-id="housing-income">Housing type and income</h2>
-<div id="f2ad93c7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:46.401972Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:46.401733Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:46.414451Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:46.413535Z&quot;}" data-execution_count="3">
+<div id="9cd49aef" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:48.435201Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:48.434972Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:48.447514Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:48.446377Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"attached_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -620,7 +627,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="income-gap" class="level2">
 <h2 class="anchored" data-anchor-id="income-gap">Income gap where few homes have a garage</h2>
 <p>Mann-Whitney U tests compare lower- and higher-income block groups within the few-garage group.</p>
-<div id="b4e80972" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:46.416156Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:46.415974Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:47.076703Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:47.075015Z&quot;}" data-execution_count="4">
+<div id="1de6f1ef" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:48.449247Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:48.449086Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:49.012866Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:49.011817Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
@@ -692,7 +699,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="distribution" class="level2">
 <h2 class="anchored" data-anchor-id="distribution">Distribution by group</h2>
-<div id="3871b080" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:47.079433Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:47.079135Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:47.398582Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:47.397093Z&quot;}" data-execution_count="5">
+<div id="e53e9b78" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:49.014785Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:49.014557Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:49.219100Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:49.218155Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>))</span>
@@ -701,10 +708,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> bg.dropna(subset<span class="op">=</span>[<span class="st">"income_grp"</span>])</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col, label <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="st">"walk_l2_m"</span>, <span class="st">"drive_dcfc_min"</span>],</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                          [<span class="st">"Walk to nearest Level 2 (m)"</span>, <span class="st">"Drive to nearest DC fast (min)"</span>]):</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    ax.boxplot([d.loc[d.group <span class="op">==</span> g, col] <span class="cf">for</span> g <span class="kw">in</span> order], showfliers<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    ax.set_xticklabels([g.replace(<span class="st">" / "</span>, <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>) <span class="cf">for</span> g <span class="kw">in</span> order], fontsize<span class="op">=</span><span class="dv">9</span>)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(label)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    bp <span class="op">=</span> ax.boxplot([d.loc[d.group <span class="op">==</span> g, col] <span class="cf">for</span> g <span class="kw">in</span> order], showfliers<span class="op">=</span><span class="va">False</span>, patch_artist<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>                    medianprops<span class="op">=</span>{<span class="st">"color"</span>: NAVY, <span class="st">"linewidth"</span>: <span class="dv">2</span>})</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> patch, g <span class="kw">in</span> <span class="bu">zip</span>(bp[<span class="st">"boxes"</span>], order):</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        patch.set_facecolor(GROUP_COLORS[g])<span class="op">;</span> patch.set_alpha(<span class="fl">0.85</span>)<span class="op">;</span> patch.set_edgecolor(<span class="st">"white"</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    ax.set_xticklabels([g.replace(<span class="st">" / "</span>, <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>) <span class="cf">for</span> g <span class="kw">in</span> order], fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(label)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -717,19 +727,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="group-map" class="level2">
 <h2 class="anchored" data-anchor-id="group-map">Map of groups</h2>
-<p>Red tones mark block groups where few homes have a garage; the darkest red is the lower-income subset, the main focus of this study.</p>
-<div id="2f093d64" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:47.400471Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:47.400269Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:47.769178Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:47.768010Z&quot;}" data-execution_count="6">
+<p>Warm colors mark block groups where few residential parcels have a garage; orange is the lower-income subset, the main focus of this study. Cool colors mark block groups with more garages.</p>
+<div id="0194fe6b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:49.221080Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:49.220869Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:49.557317Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:49.556689Z&quot;}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">8</span>))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> {<span class="st">"Few garages / Lower income"</span>: <span class="st">"#d7301f"</span>, <span class="st">"Few garages / Higher income"</span>: <span class="st">"#fc8d59"</span>,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">"More garages / Lower income"</span>: <span class="st">"#9ecae1"</span>, <span class="st">"More garages / Higher income"</span>: <span class="st">"#3182bd"</span>}</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, c <span class="kw">in</span> colors.items():</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    bg[bg.group <span class="op">==</span> g].plot(color<span class="op">=</span>c, ax<span class="op">=</span>ax)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>bg[bg.income_grp.isna()].plot(color<span class="op">=</span><span class="st">"lightgrey"</span>, ax<span class="op">=</span>ax)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>ax.legend(handles<span class="op">=</span>[Patch(color<span class="op">=</span>c, label<span class="op">=</span>g) <span class="cf">for</span> g, c <span class="kw">in</span> colors.items()], loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Garage availability and income groups"</span>)<span class="op">;</span> ax.set_axis_off()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> GROUP_COLORS</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, c <span class="kw">in</span> colors.items():</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    bg[bg.group <span class="op">==</span> g].plot(color<span class="op">=</span>c, ax<span class="op">=</span>ax)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>bg[bg.income_grp.isna()].plot(color<span class="op">=</span><span class="st">"#E5E5E5"</span>, ax<span class="op">=</span>ax)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ax.legend(handles<span class="op">=</span>[Patch(color<span class="op">=</span>c, label<span class="op">=</span>g) <span class="cf">for</span> g, c <span class="kw">in</span> colors.items()], loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Garage availability and income groups"</span>)<span class="op">;</span> ax.set_axis_off()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>

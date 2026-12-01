@@ -1,0 +1,54 @@
+/*-- scss:defaults --*/
+$navy: #14213D;
+$teal: #0F9D8A;
+$teal-dark: #0B6E63;
+$orange: #E8743B;
+$cream: #FBFAF7;
+
+$body-bg: $cream;
+$body-color: #1F2933;
+$primary: $teal-dark;
+$link-color: $teal-dark;
+$navbar-bg: $navy;
+$navbar-fg: #FFFFFF;
+$sidebar-bg: #F3F1EC;
+$sidebar-fg: $navy;
+$headings-color: $navy;
+$font-family-sans-serif: "Inter", "Source Sans Pro", -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-weight: 700;
+$code-block-bg: #F1EFEA;
+
+/*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+h2 { border-bottom: 2px solid rgba($teal, 0.25); padding-bottom: .3rem; margin-top: 2.2rem; }
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text { font-weight: 600; }
+.sidebar nav[role=doc-toc] ul > li > a.active,
+.sidebar-link.active { color: $orange !important; font-weight: 600; }
+table { font-size: .9rem; }
+thead th { background: #EAF6F3; color: $navy; }
+
+/* Home hero */
+.hero { margin: .5rem 0 2rem; }
+.hero-lead { font-size: 1.2rem; line-height: 1.6; color: $navy; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.4rem 0; }
+.stat-card { background: #FFFFFF; border-radius: 10px; padding: 1rem .9rem; border-top: 4px solid $teal;
+  box-shadow: 0 1px 3px rgba(20,33,61,.08); }
+.stat-card.accent { border-top-color: $orange; }
+.stat-num { font-size: 1.8rem; font-weight: 700; color: $navy; line-height: 1.1; }
+.stat-label { font-size: .85rem; color: #52606D; margin-top: .3rem; }
+.btn-hero { display: inline-block; background: $navy; color: #fff !important; padding: .6rem 1.2rem;
+  border-radius: 999px; text-decoration: none; font-weight: 600; }
+.btn-hero:hover { background: $teal-dark; }
+.hero-map img { width: 100%; }
+@media (max-width: 768px) { .stat-grid { grid-template-columns: 1fr; } }
+
+/* Team */
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+.team-card { background: #FFFFFF; border-radius: 12px; padding: 1.5rem; text-align: center;
+  box-shadow: 0 1px 3px rgba(20,33,61,.08); }
+.team-card img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; }
+.team-name { font-size: 1.25rem; font-weight: 700; color: $navy; }
+.team-role { color: #52606D; font-size: .95rem; margin: .3rem 0 .8rem; }
+.team-links a { margin: 0 .4rem; font-weight: 500; }
+@media (max-width: 768px) { .team-grid { grid-template-columns: 1fr; } }

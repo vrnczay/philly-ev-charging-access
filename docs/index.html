@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d5939c0be246b37f07fc82b81e924924.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fc77c8df6cf6b9bc619a1ff53da23677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,7 +75,7 @@ ul.task-list li input[type="checkbox"] {
 <body class="nav-sidebar docked nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -115,7 +115,29 @@ ul.task-list li input[type="checkbox"] {
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Access to Public EV Charging in Philadelphia</h1>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Zhuosi Yang and Veronica Zheng </p>
+            </div>
+    </div>
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -377,6 +399,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Team</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -384,33 +412,35 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Access to Public EV Charging in Philadelphia</h1>
+
+
+
+
+<div class="hero">
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><span class="hero-lead">Where can residents without a garage plug in? We measure how far every Philadelphia block group is from public charging along the street network, and how that distance varies with income, garages, and housing type.</span></p>
+<div class="stat-grid">
+<div class="stat-card">
+<p><span class="stat-num">1.97 km</span> <span class="stat-label">median walk from a block group to the nearest public Level 2 station</span></p>
 </div>
+<div class="stat-card accent">
+<p><span class="stat-num">770 m</span> <span class="stat-label">longer median walk for lower-income block groups with few garages</span></p>
+</div>
+<div class="stat-card">
+<p><span class="stat-num">18.5%</span> <span class="stat-label">of block groups have a Level 2 port within an 800 m walk</span></p>
+</div>
+</div>
+<p><a href="./analysis/01-data.html" class="btn-hero">Read the analysis →</a></p>
+</div><div class="column" style="width:4%;">
 
-
-
-<div class="quarto-title-meta">
-
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Zhuosi Yang and Veronica Zheng </p>
-          </div>
-  </div>
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
+</div><div class="column hero-map" style="width:44%;">
+<p><img src="images/hero_map.png" class="img-fluid" alt="Map of Philadelphia block groups shaded by walking distance to the nearest public Level 2 station, with candidate areas for review highlighted in orange and public stations shown as dots."></p>
+</div>
+</div>
+</div>
 <section id="background" class="level2">
 <h2 class="anchored" data-anchor-id="background">Background</h2>
 <p>Electric vehicle owners charge in two main ways. <strong>Level 2</strong> charging uses a 240 V circuit at home or a 208 V circuit at commercial sites, typically delivers about 7.2 kW, and adds roughly 25 miles of range per hour. It suits long stops: overnight at home, or several hours parked at work or near home. <strong>DC fast charging</strong> delivers much higher power and adds roughly 100 to 200 or more miles of range in 30 minutes, so it serves short stops, usually reached by car. (Source: U.S. Department of Energy, <a href="https://afdc.energy.gov/fuels/electricity-stations">Alternative Fuels Data Center</a>.)</p>

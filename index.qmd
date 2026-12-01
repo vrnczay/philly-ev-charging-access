@@ -1,7 +1,38 @@
 ---
 title: "Access to Public EV Charging in Philadelphia"
 author: "Zhuosi Yang and Veronica Zheng"
+title-block-banner: true
 ---
+
+::: {.hero}
+:::: {.columns}
+::::: {.column width="52%"}
+[Where can residents without a garage plug in? We measure how far every Philadelphia block group is from public charging along the street network, and how that distance varies with income, garages, and housing type.]{.hero-lead}
+
+::: {.stat-grid}
+::: {.stat-card}
+[1.97 km]{.stat-num}
+[median walk from a block group to the nearest public Level 2 station]{.stat-label}
+:::
+::: {.stat-card .accent}
+[770 m]{.stat-num}
+[longer median walk for lower-income block groups with few garages]{.stat-label}
+:::
+::: {.stat-card}
+[18.5%]{.stat-num}
+[of block groups have a Level 2 port within an 800 m walk]{.stat-label}
+:::
+:::
+
+[Read the analysis →](analysis/01-data.ipynb){.btn-hero}
+:::::
+::::: {.column width="4%"}
+:::::
+::::: {.column width="44%" .hero-map}
+![](images/hero_map.png){fig-alt="Map of Philadelphia block groups shaded by walking distance to the nearest public Level 2 station, with candidate areas for review highlighted in orange and public stations shown as dots."}
+:::::
+::::
+:::
 
 ## Background {#background}
 

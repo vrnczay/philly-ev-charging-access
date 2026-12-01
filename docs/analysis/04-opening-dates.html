@@ -74,7 +74,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d5939c0be246b37f07fc82b81e924924.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fc77c8df6cf6b9bc619a1ff53da23677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -414,6 +414,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Team</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -443,7 +449,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="2994e50d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:48.909591Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:48.909436Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:49.377277Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:49.375685Z&quot;}" data-execution_count="1">
+<div id="52a75b5a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:50.513549Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:50.513343Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:50.980655Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:50.979613Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -456,8 +462,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> config <span class="im">import</span> PROCESSED</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> utils <span class="im">import</span> load_bg, load_stations, group_summary</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.float_format"</span>, <span class="st">"</span><span class="sc">{:,.2f}</span><span class="st">"</span>.<span class="bu">format</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> style <span class="im">import</span> SEQ, SEQ5, TEAL, ORANGE, BLUE, NAVY, GROUP_COLORS, PROFILE_COLORS, INCOME_COLORS</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.float_format"</span>, <span class="st">"</span><span class="sc">{:,.2f}</span><span class="st">"</span>.<span class="bu">format</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <section id="method" class="level2">
@@ -467,7 +474,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="by-income" class="level2">
 <h2 class="anchored" data-anchor-id="by-income">Stations by income group</h2>
-<div id="7539adf2" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:49.379188Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:49.378934Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:49.514654Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:49.513085Z&quot;}" data-execution_count="2">
+<div id="4ecd6264" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:50.983345Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:50.983065Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:51.126259Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:51.125395Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> load_stations()</span>
@@ -542,7 +549,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="test" class="level2">
 <h2 class="anchored" data-anchor-id="test">Statistical test</h2>
-<div id="bff41272" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:49.517022Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:49.516761Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:50.101911Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:50.100786Z&quot;}" data-execution_count="3">
+<div id="fff10d89" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:51.128197Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:51.127993Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:51.684272Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:51.683229Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
@@ -562,14 +569,15 @@ Mann-Whitney p: 0.009</code></pre>
 </section>
 <section id="timeline" class="level2">
 <h2 class="anchored" data-anchor-id="timeline">Cumulative openings</h2>
-<div id="f0bd1ed7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:50.103584Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:50.103315Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:50.299727Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:50.298910Z&quot;}" data-execution_count="4">
+<div id="10409916" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:51.686301Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:51.686035Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:51.837816Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:51.836154Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cum <span class="op">=</span> (st.dropna(subset<span class="op">=</span>[<span class="st">"open_year"</span>])</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>         .groupby([<span class="st">"open_year"</span>, <span class="st">"income_grp"</span>]).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>).cumsum())</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> cum[[c <span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"Lower income"</span>, <span class="st">"Higher income"</span>] <span class="cf">if</span> c <span class="kw">in</span> cum]].plot(marker<span class="op">=</span><span class="st">"o"</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>))</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Cumulative operating stations"</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"Recorded opening year"</span>)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Currently operating stations by recorded opening year"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"Lower income"</span>, <span class="st">"Higher income"</span>] <span class="cf">if</span> c <span class="kw">in</span> cum]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> cum[cols].plot(marker<span class="op">=</span><span class="st">"o"</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>), color<span class="op">=</span>[INCOME_COLORS[c] <span class="cf">for</span> c <span class="kw">in</span> cols], linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Cumulative operating stations"</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"Recorded opening year"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Currently operating stations by recorded opening year"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>Text(0.5, 1.0, 'Currently operating stations by recorded opening year')</code></pre>
@@ -586,7 +594,7 @@ Mann-Whitney p: 0.009</code></pre>
 <section id="network" class="level2">
 <h2 class="anchored" data-anchor-id="network">By charging network</h2>
 <p>ChargePoint accounts for most stations in both groups. Networks with at least five stations are shown.</p>
-<div id="22895ccd" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-11-30T23:49:50.301871Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T23:49:50.301544Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T23:49:50.314342Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T23:49:50.313459Z&quot;}" data-execution_count="5">
+<div id="8338e52b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:43:51.839338Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:43:51.839179Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:43:51.849122Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:43:51.848062Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>by_net <span class="op">=</span> st.groupby([<span class="st">"ev_network"</span>, <span class="st">"income_grp"</span>]).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>)</span>

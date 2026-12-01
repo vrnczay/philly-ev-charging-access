@@ -1,0 +1,37 @@
+---
+title: "Team"
+---
+
+This project was completed for CPLN 6720 / MUSA 5500: Geospatial Data Science in Python at the University of Pennsylvania, Fall 2026.
+
+::: {.team-grid}
+::: {.team-card}
+![](images/photo-placeholder.svg){fig-alt="Photo placeholder"}
+
+[Zhuosi Yang]{.team-name}
+
+[[Program], University of Pennsylvania]{.team-role}
+
+[Short bio placeholder: research interests and background.]
+
+[[GitHub](https://github.com/ZhuosiYang-01)]{.team-links}
+:::
+
+::: {.team-card}
+![](images/photo-placeholder.svg){fig-alt="Photo placeholder"}
+
+[Veronica Zheng]{.team-name}
+
+[Master of City Planning, Smart Cities concentration, University of Pennsylvania]{.team-role}
+
+[Background in geography and GIS (UC Santa Barbara).]
+
+[[GitHub](https://github.com/vrnczay) [LinkedIn](https://www.linkedin.com/in/muyanzheng) [Portfolio](https://vrnczay.github.io/CPLN-5920-Portfolio)]{.team-links}
+:::
+:::
+
+## Data and tools {#credits}
+
+Data from the U.S. Department of Energy Alternative Fuel Stations API, the U.S. Census Bureau (ACS 2023 five-year estimates and TIGER/Line boundaries), the City of Philadelphia Office of Property Assessment, and OpenStreetMap contributors. Analysis in Python with GeoPandas, OSMnx, NetworkX, and scikit-learn; site built with Quarto.
+
+Code and data: [github.com/vrnczay/philly-ev-charging-access](https://github.com/vrnczay/philly-ev-charging-access)

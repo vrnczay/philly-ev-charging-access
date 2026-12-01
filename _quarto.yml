@@ -4,6 +4,9 @@ project:
   render:
     - index.qmd
     - analysis/*.ipynb
+    - team.qmd
+  resources:
+    - images/
 
 execute:
   freeze: auto
@@ -100,10 +103,14 @@ website:
             href: analysis/05-clusters.html#profile-map
           - text: "Takeaways"
             href: analysis/05-clusters.html#takeaways
+      - text: "Team"
+        href: team.qmd
 
 format:
   html:
-    theme: cosmo
+    theme:
+      - cosmo
+      - custom.scss
     toc: false
     code-fold: true
     code-summary: "Show code"
