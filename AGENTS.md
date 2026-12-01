@@ -7,7 +7,7 @@ CPLN 6720 / MUSA 5500 final project: access to public EV charging in Philadelphi
 
 ## Where things live
 - `index.qmd`: home page (background, question, approach, key findings, policy relevance, limitations)
-- `analysis/01-05*.ipynb`: analysis pages; the narrative text is in markdown cells
+- `analysis/01-06*.ipynb`: analysis pages; the narrative text is in markdown cells
 - `_quarto.yml`: site config, including the sidebar table of contents
 - `scripts/`, `src/`: data pipeline and shared helpers; `src/style.py` holds the site color palette
 - `team.qmd`, `custom.scss`, `images/`: team page, site theme, home hero map
@@ -26,7 +26,9 @@ CPLN 6720 / MUSA 5500 final project: access to public EV charging in Philadelphi
 9. **ChargePHL:** describe it as introduced in City Council in April 2026; do not say it has passed unless a source confirms it.
 10. **Cite outside facts** with a link to the source.
 11. **Writing style:** plain, concise English; no em dashes.
-12. **Colors:** use the palette in `src/style.py`. Orange is reserved for the gap (lower-income, few-garage block groups and candidate areas).
+12. **The income gap is about location.** Among few-garage block groups the raw gap (770 m, 20.6 pp) disappears among block groups at similar distance from City Hall. Do not describe it as an income effect within similar locations; describe it as lower-income, few-garage neighborhoods being farther from where chargers cluster.
+13. **Post hoc results stay labeled.** Scenario S3 (spot-check removals) is exploratory; the pre-registered rules are in `analysis/station_access_rules.md`.
+14. **Colors:** use the palette in `src/style.py`. Orange is reserved for the gap (lower-income, few-garage block groups and candidate areas).
 
 ## Workflow
 1. `git pull` before starting.

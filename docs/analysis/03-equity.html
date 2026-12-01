@@ -414,6 +414,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/06-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Robustness Checks</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#overview" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#station-access" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Station access rules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#spot-checks" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spot checks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#adjusted" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Similar locations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#spatial" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial autocorrelation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#meaning" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What this means</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../team.html" class="sidebar-item-text sidebar-link">
@@ -448,7 +495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="85a200f3" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:21.924583Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:21.924414Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:22.377485Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:22.376235Z&quot;}" data-execution_count="1">
+<div id="3d02110f" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:47.368097Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:47.367922Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:47.806842Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:47.806054Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -473,7 +520,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="garage-income" class="level2">
 <h2 class="anchored" data-anchor-id="garage-income">Garage availability and income</h2>
-<div id="f295d837" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:22.380228Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:22.379869Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:22.480827Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:22.479677Z&quot;}" data-execution_count="2">
+<div id="481e2a2b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:47.809033Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:47.808799Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:47.930320Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:47.929176Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
@@ -550,7 +597,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="housing-income" class="level2">
 <h2 class="anchored" data-anchor-id="housing-income">Housing type and income</h2>
-<div id="ab6cb52f" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:22.482599Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:22.482408Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:22.494550Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:22.493738Z&quot;}" data-execution_count="3">
+<div id="37d4ac2c" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:47.932151Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:47.931952Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:47.944686Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:47.943329Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"attached_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -626,7 +673,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="income-gap" class="level2">
 <h2 class="anchored" data-anchor-id="income-gap">Income gap where few homes have a garage</h2>
 <p>Mann-Whitney U tests compare lower- and higher-income block groups within the few-garage group.</p>
-<div id="fd876826" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:22.496278Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:22.496065Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:23.077133Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:23.074502Z&quot;}" data-execution_count="4">
+<div id="b7e3f2cc" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:47.946463Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:47.946290Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:48.473321Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:48.472173Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
@@ -694,11 +741,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Lower-income, few-garage block groups also face a longer drive to DC fast charging: 4.1 minutes compared with 2.3. The p-values are small, but they overstate certainty: neighboring block groups share the same nearby stations, and block groups in one tract share one income estimate, so observations are not independent. The size of the gaps (770 m and 21 percentage points) is the more meaningful result.</p>
-<p>Part of the gap may also reflect urban geography. The few-garage group mixes dense central neighborhoods, which have many chargers, with outer neighborhoods. Comparing income groups within areas of similar distance to Center City and residential density would show how much of the gap remains; this is left for future work.</p>
+<p>Part of the gap may also reflect urban geography. The few-garage group mixes dense central neighborhoods, which have many chargers, with outer neighborhoods. The <a href="../analysis/06-robustness.html#adjusted">robustness page</a> compares income groups within similar locations and finds that distance from Center City accounts for the gap.</p>
 </section>
 <section id="distribution" class="level2">
 <h2 class="anchored" data-anchor-id="distribution">Distribution by group</h2>
-<div id="5b53648a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:23.079088Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:23.078844Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:23.275436Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:23.274349Z&quot;}" data-execution_count="5">
+<div id="9aa2f532" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:48.475808Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:48.475525Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:48.663137Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:48.661838Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>))</span>
@@ -727,7 +774,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="group-map" class="level2">
 <h2 class="anchored" data-anchor-id="group-map">Map of groups</h2>
 <p>Warm colors mark block groups where few residential parcels have a garage; orange is the lower-income subset, the main focus of this study. Cool colors mark block groups with more garages.</p>
-<div id="a98a3dc0" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:23.277309Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:23.277158Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:23.579228Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:23.578872Z&quot;}" data-execution_count="6">
+<div id="1fc658b5" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:48.665340Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:48.665108Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:48.966880Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:48.965624Z&quot;}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>

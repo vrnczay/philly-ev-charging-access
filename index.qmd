@@ -16,7 +16,7 @@ title-block-banner: true
 :::
 ::: {.stat-card .accent}
 [770 m]{.stat-num}
-[longer median walk for lower-income block groups with few garages]{.stat-label}
+[longer median walk for lower-income, few-garage block groups, tied to distance from Center City]{.stat-label}
 :::
 ::: {.stat-card}
 [18.5%]{.stat-num}
@@ -57,7 +57,7 @@ Do residents of lower-income areas with limited off-street parking face longer w
 
 ## Key findings {#findings}
 
-**Main result.** Among Philadelphia block groups where few residential parcels have a garage, lower-income block groups have a median walk to the nearest public Level 2 station about 770 m longer than higher-income ones. This gap can help the city identify where residents' charging options deserve closer review.
+**Main result.** Among Philadelphia block groups where few residential parcels have a garage, lower-income block groups have a median walk to the nearest public Level 2 station about 770 m longer than higher-income ones (95% CI 404 to 1,104 m). The gap follows where these neighborhoods are rather than income itself: lower-income, few-garage block groups lie farther from Center City, where public chargers cluster, and among block groups at a similar distance from City Hall the gap is close to zero. Either way, these neighborhoods face the longest walks, which points to where new public charging could help most.
 
 Results cover 1,246 block groups with housing units, 195 public Level 2 stations, and 28 DC fast stations within one mile of the city. All measures are calculated once per block group, from its centroid.
 
@@ -69,20 +69,23 @@ Results cover 1,246 block groups with housing units, 195 public Level 2 stations
 
 4. **Lower-income block groups dominated by attached housing have the lowest coverage.** Only 3% have a Level 2 port within 800 m. The income gap itself is similar whether attached housing is common or not (9 and 10 percentage points in coverage), so the data do not show that attached housing widens the income gap.
 
-5. **Stations in higher-income tracts tend to have opened earlier.** Among operating stations inside the city, the median recorded opening date is July 2023 in higher-income tracts and November 2023 in lower-income tracts. Every station has a recorded opening date. Closed stations are not in the inventory.
+5. **The gap holds under stricter station rules, and location explains it.** Keeping only stations open 24 hours with no user restrictions leaves the gap unchanged (770 m; coverage gap 21.0 points). Spot checks of the nearest "24/7" stations found several with doubtful overnight public access, which, if anything, means the gap is understated. Comparing block groups at similar distance from City Hall, density, and distance to major roads reduces the coverage gap from 20.6 points to between 0.3 and 2.4 points, with confidence intervals spanning zero; a spatial error model gives the same result. Details on the [robustness page](analysis/06-robustness.ipynb).
 
-6. **An exploratory typology flags candidate areas for review.** K-means groups block groups by the same access and neighborhood variables used above, so its profiles describe those variables rather than test the findings independently. One profile contains 434 block groups (about 224,000 housing units and about 122,000 households with a vehicle) where almost no parcels have a garage, most units are attached, tract income is the lowest of the five profiles, and the median walk to Level 2 charging is 2 km. These are areas worth reviewing first, not a definitive siting list.
+6. **Stations in higher-income tracts tend to have opened earlier.** Among operating stations inside the city, the median recorded opening date is July 2023 in higher-income tracts and November 2023 in lower-income tracts. Every station has a recorded opening date. Closed stations are not in the inventory.
+
+7. **An exploratory typology flags candidate areas for review.** K-means groups block groups by the same access and neighborhood variables used above, so its profiles describe those variables rather than test the findings independently. One profile contains 434 block groups (about 224,000 housing units and about 122,000 households with a vehicle) where almost no parcels have a garage, most units are attached, tract income is the lowest of the five profiles, and the median walk to Level 2 charging is 2 km. These are areas worth reviewing first, not a definitive siting list.
 
 ## Policy relevance {#policy}
 
-ChargePHL's public description does not lay out a formal method for choosing charger locations; residents can suggest sites through a survey. This project offers one data-driven screening input for that kind of decision. Combining network distance to existing stations with garage share and income identifies block groups that are both far from public Level 2 charging and likely to have limited home charging, which are the conditions curbside Level 2 chargers are meant to address. The candidate areas identified here would still need on-the-ground review of parking, curb space, and residents' interest before any siting decision.
+ChargePHL's public description does not lay out a formal method for choosing charger locations; residents can suggest sites through a survey. This project offers one data-driven screening input for that kind of decision. Combining network distance to existing stations with garage share and income identifies block groups that are both far from public Level 2 charging and likely to have limited home charging, which are the conditions curbside Level 2 chargers are meant to address. Because the gap tracks distance from Center City, siting that reaches beyond the center is what would narrow it. The candidate areas identified here would still need on-the-ground review of parking, curb space, and residents' interest before any siting decision.
 
 ## Limitations {#limitations}
 - **Block groups, not residents.** Distances are measured from block group centroids, and each block group counts once. Results describe neighborhoods, not individual households.
 - **Garage share is a proxy.** It is the share of residential parcels with a garage. It does not measure whether each household has a parking space, can install a charger, owns a car, or where it charges. Driveways without a garage are not recorded, so off-street parking is understated.
 - **No neighborhood EV ownership data.** PennDOT publishes EV registrations only by ZIP code, too coarse for block groups. Current EV ownership would also be a poor measure of need, because adoption is lower where charging is harder.
-- **Urban geography is not controlled.** The few-garage group includes dense central neighborhoods near many chargers. Part of the income gap may reflect center versus periphery differences. Comparing income groups within areas of similar distance to Center City and residential density would test this.
-- **Observations are not independent.** Neighboring block groups share the same nearby stations, and block groups in one tract share one income estimate, so p-values overstate certainty. The size of the gaps matters more than the p-values.
+- **Location and income overlap.** Distance from Center City accounts for the income gap, but the two are intertwined: lower-income neighborhoods being far from the center is part of how the disparity arises. The analysis describes patterns and cannot separate causes such as operator siting decisions.
+- **Spatial dependence.** Neighboring block groups share stations and tracts share income estimates. Tract-level bootstrap intervals and a spatial error model address this, but residuals remain spatially correlated.
+- **Station usability.** A 24-hour listing does not confirm parking limits, fees, or overnight permission. Only six stations were spot-checked.
 - **Income is measured at the tract level**; 17 block groups lack a tract income estimate.
 - **Opening dates describe today's network.** The station inventory lists only operating stations, not closed ones.
 

@@ -103,6 +103,21 @@ website:
             href: analysis/05-clusters.html#profile-map
           - text: "Takeaways"
             href: analysis/05-clusters.html#takeaways
+      - section: "6. Robustness Checks"
+        href: analysis/06-robustness.ipynb
+        contents:
+          - text: "Overview"
+            href: analysis/06-robustness.html#overview
+          - text: "Station access rules"
+            href: analysis/06-robustness.html#station-access
+          - text: "Spot checks"
+            href: analysis/06-robustness.html#spot-checks
+          - text: "Similar locations"
+            href: analysis/06-robustness.html#adjusted
+          - text: "Spatial autocorrelation"
+            href: analysis/06-robustness.html#spatial
+          - text: "What this means"
+            href: analysis/06-robustness.html#meaning
       - text: "Team"
         href: team.qmd
 

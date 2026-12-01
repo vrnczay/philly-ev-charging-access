@@ -37,4 +37,5 @@ archive/                  2026-11-17 data feasibility check, reference only
 ## Reproduce
 1. Put a Census API key in `census_key.txt` (git-ignored).
 2. Run `run_pipeline.bat` (or the three scripts in order) in the course `geospatial` environment.
-3. Run the notebooks in `analysis/`, then `quarto render`. The site builds to `docs/` for GitHub Pages.
+3. Run `scripts/graph_to_npz.py data/raw/walk_buffered.graphml data/raw/walk_buffered.npz`, then `scripts/05_access_sensitivity.py` and `scripts/06_geography_covariates.py`.
+4. Run the notebooks in `analysis/` (page 6 also needs `pip install statsmodels libpysal esda spreg`), then `quarto render`. The site builds to `docs/` for GitHub Pages.

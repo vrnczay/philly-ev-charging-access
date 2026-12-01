@@ -414,6 +414,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/06-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Robustness Checks</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#overview" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#station-access" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Station access rules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#spot-checks" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spot checks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#adjusted" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Similar locations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#spatial" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial autocorrelation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#meaning" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What this means</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../team.html" class="sidebar-item-text sidebar-link">
@@ -448,7 +495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="e385b79a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:24.521839Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:24.521696Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:24.908323Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:24.907249Z&quot;}" data-execution_count="1">
+<div id="382be800" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:49.921205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:49.920958Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:50.413823Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:50.412447Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -473,7 +520,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="by-income" class="level2">
 <h2 class="anchored" data-anchor-id="by-income">Stations by income group</h2>
-<div id="ecc1e42d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:24.909869Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:24.909661Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:25.036986Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:25.035474Z&quot;}" data-execution_count="2">
+<div id="0fb7ffbd" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:50.415767Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:50.415500Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:50.541036Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:50.540086Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> load_stations()</span>
@@ -548,7 +595,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="test" class="level2">
 <h2 class="anchored" data-anchor-id="test">Statistical test</h2>
-<div id="b99e334d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:25.039285Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:25.039030Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:25.541535Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:25.540072Z&quot;}" data-execution_count="3">
+<div id="3693a053" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:50.542458Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:50.542302Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:50.978746Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:50.977960Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
@@ -568,7 +615,7 @@ Mann-Whitney p: 0.009</code></pre>
 </section>
 <section id="timeline" class="level2">
 <h2 class="anchored" data-anchor-id="timeline">Cumulative openings</h2>
-<div id="b6f6c4b8" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:25.543642Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:25.543349Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:25.679276Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:25.678463Z&quot;}" data-execution_count="4">
+<div id="af5ceabb" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:50.980499Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:50.980145Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:51.138386Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:51.137578Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cum <span class="op">=</span> (st.dropna(subset<span class="op">=</span>[<span class="st">"open_year"</span>])</span>
@@ -593,7 +640,7 @@ Mann-Whitney p: 0.009</code></pre>
 <section id="network" class="level2">
 <h2 class="anchored" data-anchor-id="network">By charging network</h2>
 <p>ChargePoint accounts for most stations in both groups. Networks with at least five stations are shown.</p>
-<div id="e2356d89" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T21:47:25.680979Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T21:47:25.680827Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T21:47:25.690377Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T21:47:25.688640Z&quot;}" data-execution_count="5">
+<div id="7722beec" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:51.139869Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:51.139618Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:51.147818Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:51.146978Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>by_net <span class="op">=</span> st.groupby([<span class="st">"ev_network"</span>, <span class="st">"income_grp"</span>]).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>)</span>
