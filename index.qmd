@@ -96,3 +96,7 @@ ChargePHL's public description does not lay out a formal method for choosing cha
 ## Repository {#repo}
 
 Code, notebooks, and processed data: [github.com/vrnczay/philly-ev-charging-access](https://github.com/vrnczay/philly-ev-charging-access)
+
+::: {.page-nav}
+[1. Data →](analysis/01-data.ipynb){.nav-next}
+:::

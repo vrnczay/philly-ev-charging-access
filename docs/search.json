@@ -14,7 +14,7 @@
     "href": "team.html#credits",
     "title": "Team",
     "section": "Data and tools",
-    "text": "Data and tools\nData from the U.S. Department of Energy Alternative Fuel Stations API, the U.S. Census Bureau (ACS 2023 five-year estimates and TIGER/Line boundaries), the City of Philadelphia Office of Property Assessment, and OpenStreetMap contributors. Analysis in Python with GeoPandas, OSMnx, NetworkX, and scikit-learn; site built with Quarto.\nCode and data: github.com/vrnczay/philly-ev-charging-access",
+    "text": "Data and tools\nData from the U.S. Department of Energy Alternative Fuel Stations API, the U.S. Census Bureau (ACS 2023 five-year estimates and TIGER/Line boundaries), the City of Philadelphia Office of Property Assessment, and OpenStreetMap contributors. Analysis in Python with GeoPandas, OSMnx, NetworkX, and scikit-learn; site built with Quarto.\nCode and data: github.com/vrnczay/philly-ev-charging-access\n\n← 6. Robustness Checks",
     "crumbs": [
       "Team"
     ]
@@ -22,7 +22,7 @@
   {
     "objectID": "analysis/05-clusters.html",
     "href": "analysis/05-clusters.html",
-    "title": "Patterns of Limited Access",
+    "title": "5. Access Profiles",
     "section": "",
     "text": "Show code\nimport sys\nfrom pathlib import Path\nsys.path.append(str(Path.cwd().parent / \"src\"))\n\nimport numpy as np\nimport pandas as pd\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nfrom config import PROCESSED\nfrom utils import load_bg, load_stations, group_summary, fit_city\nfrom style import SEQ, SEQ5, TEAL, ORANGE, BLUE, NAVY, GROUP_COLORS, PROFILE_COLORS, INCOME_COLORS\n\npd.set_option(\"display.float_format\", \"{:,.2f}\".format)",
     "crumbs": [
@@ -32,7 +32,7 @@
   {
     "objectID": "analysis/05-clusters.html#features",
     "href": "analysis/05-clusters.html#features",
-    "title": "Patterns of Limited Access",
+    "title": "5. Access Profiles",
     "section": "Features",
     "text": "Features\nK-means groups block groups with similar access, garage availability, and housing characteristics. Because the clusters are built from the same variables used in the group comparisons, the profiles summarize those patterns rather than test them independently. The typology is exploratory. Six features are standardized before clustering: walking distance to Level 2 (log-transformed), Level 2 ports within 800 m, driving time to DC fast, garage share, attached housing share, and tract income. The 1,229 block groups with complete data are clustered.\n\n\nShow code\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nbg = load_bg()\nfeats = [\"log_walk_l2\", \"l2_ports_800\", \"drive_dcfc_min\", \"garage_share\", \"attached_share\", \"med_income\"]\nbg[\"log_walk_l2\"] = np.log1p(bg.walk_l2_m)\nX_df = bg.dropna(subset=feats).copy()\nX = StandardScaler().fit_transform(X_df[feats])\nprint(f\"Block groups clustered: {len(X_df)}\")\n\n\nBlock groups clustered: 1229",
     "crumbs": [
@@ -42,7 +42,7 @@
   {
     "objectID": "analysis/05-clusters.html#choosing-k",
     "href": "analysis/05-clusters.html#choosing-k",
-    "title": "Patterns of Limited Access",
+    "title": "5. Access Profiles",
     "section": "Choosing k",
     "text": "Choosing k\nSilhouette is highest at k = 2 (0.39), but two groups are too coarse to describe distinct access situations. For k = 3 to 5 the silhouette is nearly flat (0.26 to 0.27), so the choice among them is a judgment call. We use k = 5 because it gives profiles that are distinct and easy to describe; the cluster structure is weak, and boundaries between profiles should not be read as sharp.\n\n\nShow code\nks = range(2, 10)\ninertia, sil = [], []\nfor k in ks:\n    km = KMeans(n_clusters=k, n_init=20, random_state=42).fit(X)\n    inertia.append(km.inertia_); sil.append(silhouette_score(X, km.labels_))\nfig, ax = plt.subplots(1, 2, figsize=(11, 4))\nax[0].plot(ks, inertia, marker=\"o\", color=TEAL); ax[0].set_title(\"Inertia\"); ax[0].set_xlabel(\"k\")\nax[1].plot(ks, sil, marker=\"o\", color=TEAL); ax[1].set_title(\"Silhouette\"); ax[1].set_xlabel(\"k\")\nplt.tight_layout()",
     "crumbs": [
@@ -52,7 +52,7 @@
   {
     "objectID": "analysis/05-clusters.html#profiles",
     "href": "analysis/05-clusters.html#profiles",
-    "title": "Patterns of Limited Access",
+    "title": "5. Access Profiles",
     "section": "Cluster profiles",
     "text": "Cluster profiles\nProfiles are named from their medians by rule (most nearby ports, then highest income, then lowest garage share, then highest garage share), so the names stay correct if K-means numbers the clusters differently on another machine.\n\n\nShow code\nK = 5\nkm = KMeans(n_clusters=K, n_init=50, random_state=42).fit(X)\nX_df[\"cluster\"] = km.labels_\np = X_df.groupby(\"cluster\")[[\"l2_ports_800\", \"med_income\", \"garage_share\"]].median()\nnames = {}\ncore = p.l2_ports_800.idxmax(); names[core] = \"Charger-dense core\"; p = p.drop(core)\nnear = p.med_income.idxmax(); names[near] = \"Near charging, higher income\"; p = p.drop(near)\nprio = p.garage_share.idxmin(); names[prio] = \"Far, few garages, lower income\"; p = p.drop(prio)\ngar = p.garage_share.idxmax(); names[gar] = \"Far, rowhouses with garages\"; p = p.drop(gar)\nnames[p.index[0]] = \"Mixed housing, long drive to DC fast\"\nX_df[\"profile\"] = X_df.cluster.map(names)\n\nX_df[\"vehicle_households\"] = X_df.households * (1 - X_df.zero_veh_share)\nsummary = X_df.groupby(\"profile\").agg(\n    n=(\"GEOID\", \"size\"), housing_units=(\"housing_units\", \"sum\"),\n    vehicle_households=(\"vehicle_households\", \"sum\"),\n    walk_l2_m=(\"walk_l2_m\", \"median\"), share_port_800=(\"l2_ports_800\", lambda s: (s &gt; 0).mean()),\n    drive_dcfc_min=(\"drive_dcfc_min\", \"median\"), garage_share=(\"garage_share\", \"median\"),\n    attached_share=(\"attached_share\", \"median\"), med_income=(\"med_income\", \"median\"))\nsummary[\"vehicle_households\"] = summary.vehicle_households.round(-2)\nsummary.sort_values(\"walk_l2_m\", ascending=False)\n\n\n\n\n\n\n\n\n\nn\nhousing_units\nvehicle_households\nwalk_l2_m\nshare_port_800\ndrive_dcfc_min\ngarage_share\nattached_share\nmed_income\n\n\nprofile\n\n\n\n\n\n\n\n\n\n\n\n\n\nFar, rowhouses with garages\n307\n178894\n143,200.00\n3,083.32\n0.00\n3.48\n0.78\n0.76\n60,333.00\n\n\nMixed housing, long drive to DC fast\n217\n142214\n96,900.00\n2,090.94\n0.17\n5.12\n0.41\n0.25\n61,621.00\n\n\nFar, few garages, lower income\n434\n223644\n122,200.00\n2,012.44\n0.08\n4.06\n0.03\n0.77\n40,602.00\n\n\nNear charging, higher income\n209\n128373\n90,800.00\n868.50\n0.47\n2.17\n0.11\n0.60\n101,488.00\n\n\nCharger-dense core\n62\n44323\n19,500.00\n259.33\n1.00\n1.55\n0.07\n0.04\n90,542.00\n\n\n\n\n\n\n\n\nFar, rowhouses with garages (307 block groups): the longest walks (3.1 km) and no nearby ports, but 78% of parcels have a garage, so many residents can charge at home.\nMixed housing, long drive to DC fast (217): moderate walks and the longest drives to DC fast charging (5.1 minutes).\nFar, few garages, lower income (434): about 224,000 housing units and about 122,000 households with a vehicle, where almost no parcels have a garage, 77% of units are attached, and the median walk to Level 2 is 2 km. Median tract income is $40,600, the lowest of the five profiles. The share of households with a vehicle (63%) is the second lowest, so potential charging demand per household is smaller here than housing counts alone suggest.\nNear charging, higher income (209): walks under 900 m and the highest income ($101,500).\nCharger-dense core (62): areas with few single-family attached homes, where every block group has a Level 2 port within 800 m.",
     "crumbs": [
@@ -62,7 +62,7 @@
   {
     "objectID": "analysis/05-clusters.html#profile-map",
     "href": "analysis/05-clusters.html#profile-map",
-    "title": "Patterns of Limited Access",
+    "title": "5. Access Profiles",
     "section": "Map of profiles",
     "text": "Map of profiles\n\n\nShow code\nm = X_df.explore(column=\"profile\", categorical=True, tiles=\"OpenStreetMap\", height=600, map_kwds={\"zoom_snap\": 0.25},\n             cmap=[PROFILE_COLORS[p] for p in sorted(X_df.profile.unique())],\n             tooltip=[\"GEOID\", \"profile\", \"walk_l2_m\", \"l2_ports_800\", \"garage_share\", \"med_income\"])\nfit_city(m, X_df)\n\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook\n\n\n\n\nShow code\nX_df[[\"GEOID\", \"cluster\", \"profile\"]].to_csv(PROCESSED / \"bg_clusters.csv\", index=False)",
     "crumbs": [
@@ -72,9 +72,9 @@
   {
     "objectID": "analysis/05-clusters.html#takeaways",
     "href": "analysis/05-clusters.html#takeaways",
-    "title": "Patterns of Limited Access",
+    "title": "5. Access Profiles",
     "section": "Takeaways",
-    "text": "Takeaways\nDistance alone does not identify need: the farthest profile mostly has garages. The far, few garages, lower income profile combines long walks, few garages, and the lowest incomes. It is a candidate set of areas worth reviewing first, for example by checking residents’ parking and charging conditions on the ground, rather than a definitive siting list.",
+    "text": "Takeaways\nDistance alone does not identify need: the farthest profile mostly has garages. The far, few garages, lower income profile combines long walks, few garages, and the lowest incomes. It is a candidate set of areas worth reviewing first, for example by checking residents’ parking and charging conditions on the ground, rather than a definitive siting list.\n\n← 4. Station Opening Dates 6. Robustness Checks →",
     "crumbs": [
       "5. Access Profiles"
     ]
@@ -82,77 +82,77 @@
   {
     "objectID": "analysis/03-equity.html",
     "href": "analysis/03-equity.html",
-    "title": "Access by Income, Garages, and Housing Type",
+    "title": "3. Income, Garages, and Housing",
     "section": "",
     "text": "Show code\nimport sys\nfrom pathlib import Path\nsys.path.append(str(Path.cwd().parent / \"src\"))\n\nimport numpy as np\nimport pandas as pd\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nfrom config import PROCESSED\nfrom utils import load_bg, load_stations, group_summary, fit_city\nfrom style import SEQ, SEQ5, TEAL, ORANGE, BLUE, NAVY, GROUP_COLORS, PROFILE_COLORS, INCOME_COLORS\n\npd.set_option(\"display.float_format\", \"{:,.2f}\".format)",
     "crumbs": [
-      "3. Income, Garages, Housing"
+      "3. Income, Garages, and Housing"
     ]
   },
   {
     "objectID": "analysis/03-equity.html#grouping",
     "href": "analysis/03-equity.html#grouping",
-    "title": "Access by Income, Garages, and Housing Type",
+    "title": "3. Income, Garages, and Housing",
     "section": "Grouping method",
     "text": "Grouping method\nBlock groups are split at citywide medians: tract income ($57,571) and garage share (17%), with attached housing share (66%) as a supplementary split. Income is the ACS 2019-2023 median household income of the block group’s tract (table B19013, 2023 dollars). The income cutoff is the median across the 1,229 block groups with an income estimate, so “higher” and “lower” income mean above or below that citywide median rather than fixed income classes; 17 block groups in tracts without an estimate are left out of income comparisons. Medians are reported because distances are skewed. The key comparison is between lower- and higher-income block groups where few residential parcels have a garage, since home charging may be more constrained in these areas.\nBecause the median number of Level 2 ports within 800 m is zero in every group, port access is summarized as the share of block groups with at least one port within 800 m.",
     "crumbs": [
-      "3. Income, Garages, Housing"
+      "3. Income, Garages, and Housing"
     ]
   },
   {
     "objectID": "analysis/03-equity.html#garage-income",
     "href": "analysis/03-equity.html#garage-income",
-    "title": "Access by Income, Garages, and Housing Type",
+    "title": "3. Income, Garages, and Housing",
     "section": "Garage availability and income",
     "text": "Garage availability and income\n\n\nShow code\nbg = load_bg()\nm = bg.attrs[\"medians\"]\nprint(f\"Income cutoff: ${m['income']:,.0f} | garage cutoff: {m['garage']:.1%} | attached cutoff: {m['attached']:.1%}\")\nprint(bg.income_grp.value_counts(dropna=False).to_string())\n\n\nIncome cutoff: $57,571 | garage cutoff: 17.4% | attached cutoff: 66.4%\nincome_grp\nHigher income    616\nLower income     613\nNaN               17\n\n\n\n\nShow code\ngroup_summary(bg, [\"garage_grp\", \"income_grp\"])\n\n\n\n\n\n\n\n\n\n\nn_blockgroups\nwalk_l2_m (median)\nl2_ports_800 (median)\ndrive_dcfc_min (median)\nshare with L2 port within 800 m\n\n\ngarage_grp\nincome_grp\n\n\n\n\n\n\n\n\n\nFew garages\nHigher income\n258\n1,082.50\n0.00\n2.30\n0.38\n\n\nLower income\n358\n1,853.00\n0.00\n4.10\n0.17\n\n\nMore garages\nHigher income\n358\n2,510.10\n0.00\n3.50\n0.17\n\n\nLower income\n255\n2,672.40\n0.00\n3.90\n0.04\n\n\n\n\n\n\n\nBlock groups with few garages are closer to charging overall, because they include dense central neighborhoods. Within that group, however, income makes a large difference: lower-income block groups have a median walk 770 m longer than higher-income ones, and less than half as often have a port within 800 m (17% compared with 38%). Both figures describe the same charging network, so they are two views of one gap rather than independent confirmations.\nBlock groups with more garages are the farthest from public Level 2 charging (median 2.51 to 2.67 km), but many of their residents may be able to charge at home. Distance alone would rank these places first; garage share helps separate distance from a likely lack of home charging.",
     "crumbs": [
-      "3. Income, Garages, Housing"
+      "3. Income, Garages, and Housing"
     ]
   },
   {
     "objectID": "analysis/03-equity.html#housing-income",
     "href": "analysis/03-equity.html#housing-income",
-    "title": "Access by Income, Garages, and Housing Type",
+    "title": "3. Income, Garages, and Housing",
     "section": "Housing type and income",
     "text": "Housing type and income\n\n\nShow code\ngroup_summary(bg, [\"attached_grp\", \"income_grp\"])\n\n\n\n\n\n\n\n\n\n\nn_blockgroups\nwalk_l2_m (median)\nl2_ports_800 (median)\ndrive_dcfc_min (median)\nshare with L2 port within 800 m\n\n\nattached_grp\nincome_grp\n\n\n\n\n\n\n\n\n\nLess attached\nHigher income\n369\n1,339.20\n0.00\n2.90\n0.35\n\n\nLower income\n246\n1,824.80\n0.00\n4.00\n0.25\n\n\nMostly attached\nHigher income\n247\n2,081.20\n0.00\n2.80\n0.12\n\n\nLower income\n367\n2,320.30\n0.00\n4.10\n0.03\n\n\n\n\n\n\n\nLower-income block groups where most units are single-family attached have the longest median walk (2,320 m), and only 3% have a Level 2 port within 800 m, the lowest coverage of any group. The income gap itself is similar in both housing groups: 9 percentage points in coverage where attached housing is common and 10 where it is not, and 239 m versus 486 m in median walk. These results do not show that attached housing widens the income gap.",
     "crumbs": [
-      "3. Income, Garages, Housing"
+      "3. Income, Garages, and Housing"
     ]
   },
   {
     "objectID": "analysis/03-equity.html#income-gap",
     "href": "analysis/03-equity.html#income-gap",
-    "title": "Access by Income, Garages, and Housing Type",
-    "section": "Income gap where few homes have a garage",
-    "text": "Income gap where few homes have a garage\nMann-Whitney U tests compare lower- and higher-income block groups within the few-garage group.\n\n\nShow code\nfrom scipy.stats import mannwhitneyu\n\nfew = bg[bg.garage_grp == \"Few garages\"].dropna(subset=[\"income_grp\"])\nfew = few.assign(any_port_800=(few.l2_ports_800 &gt; 0).astype(int))\nrows = []\nfor col in [\"walk_l2_m\", \"any_port_800\", \"drive_dcfc_min\"]:\n    lo = few.loc[few.income_grp == \"Lower income\", col]\n    hi = few.loc[few.income_grp == \"Higher income\", col]\n    p = mannwhitneyu(lo, hi).pvalue\n    stat = \"mean\" if col == \"any_port_800\" else \"median\"\n    lo_v, hi_v = getattr(lo, stat)(), getattr(hi, stat)()\n    rows.append({\"metric\": f\"{col} ({stat})\", \"lower income\": round(lo_v, 3), \"higher income\": round(hi_v, 3),\n                 \"difference\": round(lo_v - hi_v, 3), \"Mann-Whitney p\": f\"{p:.1e}\"})\npd.DataFrame(rows).set_index(\"metric\")\n\n\n\n\n\n\n\n\n\nlower income\nhigher income\ndifference\nMann-Whitney p\n\n\nmetric\n\n\n\n\n\n\n\n\nwalk_l2_m (median)\n1,853.01\n1,082.54\n770.47\n1.4e-14\n\n\nany_port_800 (mean)\n0.17\n0.38\n-0.21\n8.4e-09\n\n\ndrive_dcfc_min (median)\n4.14\n2.33\n1.80\n5.5e-34\n\n\n\n\n\n\n\nLower-income, few-garage block groups also face a longer drive to DC fast charging: 4.1 minutes compared with 2.3. The p-values are small, but they overstate certainty: neighboring block groups share the same nearby stations, and block groups in one tract share one income estimate, so observations are not independent. The size of the gaps (770 m and 21 percentage points) is the more meaningful result.\nPart of the gap may also reflect urban geography. The few-garage group mixes dense central neighborhoods, which have many chargers, with outer neighborhoods. The robustness page compares income groups within similar locations and finds that distance from Center City accounts for the gap.",
+    "title": "3. Income, Garages, and Housing",
+    "section": "Income gap among few-garage block groups",
+    "text": "Income gap among few-garage block groups\nMann-Whitney U tests compare lower- and higher-income block groups within the few-garage group.\n\n\nShow code\nfrom scipy.stats import mannwhitneyu\n\nfew = bg[bg.garage_grp == \"Few garages\"].dropna(subset=[\"income_grp\"])\nfew = few.assign(any_port_800=(few.l2_ports_800 &gt; 0).astype(int))\nrows = []\nfor col in [\"walk_l2_m\", \"any_port_800\", \"drive_dcfc_min\"]:\n    lo = few.loc[few.income_grp == \"Lower income\", col]\n    hi = few.loc[few.income_grp == \"Higher income\", col]\n    p = mannwhitneyu(lo, hi).pvalue\n    stat = \"mean\" if col == \"any_port_800\" else \"median\"\n    lo_v, hi_v = getattr(lo, stat)(), getattr(hi, stat)()\n    rows.append({\"metric\": f\"{col} ({stat})\", \"lower income\": round(lo_v, 3), \"higher income\": round(hi_v, 3),\n                 \"difference\": round(lo_v - hi_v, 3), \"Mann-Whitney p\": f\"{p:.1e}\"})\npd.DataFrame(rows).set_index(\"metric\")\n\n\n\n\n\n\n\n\n\nlower income\nhigher income\ndifference\nMann-Whitney p\n\n\nmetric\n\n\n\n\n\n\n\n\nwalk_l2_m (median)\n1,853.01\n1,082.54\n770.47\n1.4e-14\n\n\nany_port_800 (mean)\n0.17\n0.38\n-0.21\n8.4e-09\n\n\ndrive_dcfc_min (median)\n4.14\n2.33\n1.80\n5.5e-34\n\n\n\n\n\n\n\nLower-income, few-garage block groups also face a longer drive to DC fast charging: 4.1 minutes compared with 2.3. The p-values are small, but they overstate certainty: neighboring block groups share the same nearby stations, and block groups in one tract share one income estimate, so observations are not independent. The size of the gaps (770 m and 21 percentage points) is the more meaningful result.\nPart of the gap may also reflect urban geography. The few-garage group mixes dense central neighborhoods, which have many chargers, with outer neighborhoods. The robustness page compares income groups within similar locations and finds that distance from Center City accounts for the gap.",
     "crumbs": [
-      "3. Income, Garages, Housing"
+      "3. Income, Garages, and Housing"
     ]
   },
   {
     "objectID": "analysis/03-equity.html#distribution",
     "href": "analysis/03-equity.html#distribution",
-    "title": "Access by Income, Garages, and Housing Type",
+    "title": "3. Income, Garages, and Housing",
     "section": "Distribution by group",
     "text": "Distribution by group\n\n\nShow code\nfig, axes = plt.subplots(1, 2, figsize=(13, 5))\norder = [\"Few garages / Lower income\", \"Few garages / Higher income\",\n         \"More garages / Lower income\", \"More garages / Higher income\"]\nd = bg.dropna(subset=[\"income_grp\"])\nfor ax, col, label in zip(axes, [\"walk_l2_m\", \"drive_dcfc_min\"],\n                          [\"Walk to nearest Level 2 (m)\", \"Drive to nearest DC fast (min)\"]):\n    bp = ax.boxplot([d.loc[d.group == g, col] for g in order], showfliers=False, patch_artist=True,\n                    medianprops={\"color\": NAVY, \"linewidth\": 2})\n    for patch, g in zip(bp[\"boxes\"], order):\n        patch.set_facecolor(GROUP_COLORS[g]); patch.set_alpha(0.85); patch.set_edgecolor(\"white\")\n    ax.set_xticklabels([g.replace(\" / \", \"\\n\") for g in order], fontsize=9)\n    ax.set_ylabel(label)\nplt.tight_layout()",
     "crumbs": [
-      "3. Income, Garages, Housing"
+      "3. Income, Garages, and Housing"
     ]
   },
   {
     "objectID": "analysis/03-equity.html#group-map",
     "href": "analysis/03-equity.html#group-map",
-    "title": "Access by Income, Garages, and Housing Type",
+    "title": "3. Income, Garages, and Housing",
     "section": "Map of groups",
-    "text": "Map of groups\nWarm colors mark block groups where few residential parcels have a garage; orange is the lower-income subset, the main focus of this study. Cool colors mark block groups with more garages.\n\n\nShow code\nfrom matplotlib.patches import Patch\nfig, ax = plt.subplots(figsize=(8, 8))\ncolors = GROUP_COLORS\nfor g, c in colors.items():\n    bg[bg.group == g].plot(color=c, ax=ax)\nbg[bg.income_grp.isna()].plot(color=\"#E5E5E5\", ax=ax)\nax.legend(handles=[Patch(color=c, label=g) for g, c in colors.items()], loc=\"lower right\")\nax.set_title(\"Garage availability and income groups\"); ax.set_axis_off()",
+    "text": "Map of groups\nWarm colors mark block groups where few residential parcels have a garage; orange is the lower-income subset, the main focus of this study. Cool colors mark block groups with more garages.\n\n\nShow code\nfrom matplotlib.patches import Patch\nfig, ax = plt.subplots(figsize=(8, 8))\ncolors = GROUP_COLORS\nfor g, c in colors.items():\n    bg[bg.group == g].plot(color=c, ax=ax)\nbg[bg.income_grp.isna()].plot(color=\"#E5E5E5\", ax=ax)\nax.legend(handles=[Patch(color=c, label=g) for g, c in colors.items()], loc=\"lower right\")\nax.set_title(\"Garage availability and income groups\"); ax.set_axis_off()\n\n\n\n\n\n\n\n\n\n\n← 2. Access to Public Charging 4. Station Opening Dates →",
     "crumbs": [
-      "3. Income, Garages, Housing"
+      "3. Income, Garages, and Housing"
     ]
   },
   {
     "objectID": "analysis/01-data.html",
     "href": "analysis/01-data.html",
-    "title": "Data",
+    "title": "1. Data",
     "section": "",
     "text": "Show code\nimport sys\nfrom pathlib import Path\nsys.path.append(str(Path.cwd().parent / \"src\"))\n\nimport numpy as np\nimport pandas as pd\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nfrom config import PROCESSED\nfrom utils import load_bg, load_stations, group_summary, fit_city\nfrom style import SEQ, SEQ5, TEAL, ORANGE, BLUE, NAVY, GROUP_COLORS, PROFILE_COLORS, INCOME_COLORS\n\npd.set_option(\"display.float_format\", \"{:,.2f}\".format)",
     "crumbs": [
@@ -162,7 +162,7 @@
   {
     "objectID": "analysis/01-data.html#overview",
     "href": "analysis/01-data.html#overview",
-    "title": "Data",
+    "title": "1. Data",
     "section": "Overview",
     "text": "Overview\nThe analysis unit is the census block group. Each block group receives a set of neighborhood characteristics (income, garage availability, housing type) and a set of access measures to public charging (computed on the next page). Data come from five sources, four of them collected through APIs.",
     "crumbs": [
@@ -172,7 +172,7 @@
   {
     "objectID": "analysis/01-data.html#sources",
     "href": "analysis/01-data.html#sources",
-    "title": "Data",
+    "title": "1. Data",
     "section": "Data sources",
     "text": "Data sources\n\n\n\n\n\n\n\n\nSource\nAccess\nVariables used\n\n\n\n\nAlternative Fuel Stations API (NLR)\nREST API\nPublic, operating EV stations: location, network, Level 2 and DC fast port counts, opening date\n\n\nAmerican Community Survey 2023 5-year\nCensus API\nTract median household income; block group units in structure (single-family attached share) and households without a vehicle\n\n\nOPA property assessments\nCity of Philadelphia Carto SQL API\nGarage spaces and category for every residential parcel\n\n\nTIGER/Line block groups\npygris\n1,338 block group boundaries\n\n\nOpenStreetMap\nOSMnx\nWalking and driving street networks\n\n\n\nAll collection code is in scripts/01_collect_data.py and scripts/02_build_networks.py.",
     "crumbs": [
@@ -182,7 +182,7 @@
   {
     "objectID": "analysis/01-data.html#stations",
     "href": "analysis/01-data.html#stations",
-    "title": "Data",
+    "title": "1. Data",
     "section": "Charging stations",
     "text": "Charging stations\nWe requested all public, operating electric stations in Pennsylvania and New Jersey, then kept those within two miles of the city boundary. Stations within one mile form the main inventory, so residents near the edge of the city are matched to chargers just across the boundary. The two-mile set is used only for a sensitivity check.\n\n\nShow code\nst = load_stations()\nprint(f\"Stations within 2 mi: {len(st)} | inside the city: {st.in_city.sum()} | within 1 mi: {st.in_main_buffer.sum()}\")\n\n\nStations within 2 mi: 260 | inside the city: 182 | within 1 mi: 222\n\n\n\n\nShow code\nmain = st[st.in_main_buffer]\npd.DataFrame({\n    \"stations\": [main.has_l2.sum(), main.has_dcfc.sum()],\n    \"ports\": [main.ev_level2_evse_num.sum(), main.ev_dc_fast_num.sum()],\n    \"missing opening date\": [main[main.has_l2].open_date.isna().sum(), main[main.has_dcfc].open_date.isna().sum()],\n}, index=[\"Level 2\", \"DC fast\"])\n\n\n\n\n\n\n\n\n\nstations\nports\nmissing opening date\n\n\n\n\nLevel 2\n195\n464\n0\n\n\nDC fast\n28\n171\n0\n\n\n\n\n\n\n\nThe main inventory contains 195 stations with Level 2 ports (464 ports) and 28 stations with DC fast ports (171 ports). No station is missing an opening date. ChargePoint operates most stations. The map below shows every station in the main inventory; orange points have DC fast ports.\n\n\nShow code\nm = main.assign(open_date=main.open_date.dt.strftime(\"%Y-%m-%d\")).explore(\n    column=\"has_dcfc\", tiles=\"OpenStreetMap\", cmap=[TEAL, ORANGE], height=600, map_kwds={\"zoom_snap\": 0.25},\n    tooltip=[\"station_name\", \"ev_network\", \"ev_level2_evse_num\", \"ev_dc_fast_num\", \"open_date\"],\n    marker_kwds={\"radius\": 4}, legend_kwds={\"caption\": \"Has DC fast\"})\nfit_city(m, load_bg(universe_only=False))\n\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook",
     "crumbs": [
@@ -192,9 +192,9 @@
   {
     "objectID": "analysis/01-data.html#variables",
     "href": "analysis/01-data.html#variables",
-    "title": "Data",
+    "title": "1. Data",
     "section": "Neighborhood variables",
-    "text": "Neighborhood variables\n\nGarage share (main indicator of off-street parking): the share of residential parcels (OPA single family and multi family categories) with at least one garage space. Garage records do not capture driveways without a garage, so this share understates off-street parking.\nAttached housing share (supplementary indicator): single-family attached units as a share of all housing units (ACS table B25024).\nMedian household income: measured at the tract level (ACS B19013) and assigned to each block group in the tract.\n\nThe analysis keeps the 1,246 block groups that contain housing units and at least 10 residential parcels. Seventeen of them lack a tract income estimate and are excluded from income comparisons.\n\n\nShow code\nbg = load_bg(universe_only=False)\nu = bg[bg.in_universe]\nprint(f\"Block groups: {len(bg)} | analysis universe: {len(u)}\")\nu[[\"med_income\", \"garage_share\", \"attached_share\", \"zero_veh_share\"]].describe()\n\n\nBlock groups: 1338 | analysis universe: 1246\n\n\n\n\n\n\n\n\n\nmed_income\ngarage_share\nattached_share\nzero_veh_share\n\n\n\n\ncount\n1,229.00\n1,246.00\n1,246.00\n1,246.00\n\n\nmean\n63,829.26\n0.33\n0.60\n0.28\n\n\nstd\n30,436.59\n0.33\n0.28\n0.20\n\n\nmin\n13,721.00\n0.00\n0.00\n0.00\n\n\n25%\n41,296.00\n0.03\n0.40\n0.11\n\n\n50%\n57,571.00\n0.17\n0.66\n0.24\n\n\n75%\n82,258.00\n0.64\n0.84\n0.42\n\n\nmax\n192,727.00\n1.00\n1.00\n1.00\n\n\n\n\n\n\n\n\n\nShow code\nfig, axes = plt.subplots(1, 3, figsize=(15, 5))\nfor ax, col, title in zip(axes, [\"med_income\", \"garage_share\", \"attached_share\"],\n                          [\"Tract median household income\", \"Share of residential parcels with a garage\",\n                           \"Share of single-family attached units\"]):\n    u.plot(column=col, cmap=SEQ, legend=True, ax=ax, missing_kwds={\"color\": \"lightgrey\"},\n           legend_kwds={\"shrink\": 0.6})\n    ax.set_title(title); ax.set_axis_off()\nplt.tight_layout()\n\n\n\n\n\n\n\n\n\nGarage availability is strongly bimodal: in a quarter of block groups fewer than 3% of residential parcels have a garage, while in another quarter more than 64% do. The citywide median is 17%.",
+    "text": "Neighborhood variables\n\nGarage share (main indicator of off-street parking): the share of residential parcels (OPA single family and multi family categories) with at least one garage space. Garage records do not capture driveways without a garage, so this share understates off-street parking.\nAttached housing share (supplementary indicator): single-family attached units as a share of all housing units (ACS table B25024).\nMedian household income: measured at the tract level (ACS B19013) and assigned to each block group in the tract.\n\nThe analysis keeps the 1,246 block groups that contain housing units and at least 10 residential parcels. Seventeen of them lack a tract income estimate and are excluded from income comparisons.\n\n\nShow code\nbg = load_bg(universe_only=False)\nu = bg[bg.in_universe]\nprint(f\"Block groups: {len(bg)} | analysis universe: {len(u)}\")\nu[[\"med_income\", \"garage_share\", \"attached_share\", \"zero_veh_share\"]].describe()\n\n\nBlock groups: 1338 | analysis universe: 1246\n\n\n\n\n\n\n\n\n\nmed_income\ngarage_share\nattached_share\nzero_veh_share\n\n\n\n\ncount\n1,229.00\n1,246.00\n1,246.00\n1,246.00\n\n\nmean\n63,829.26\n0.33\n0.60\n0.28\n\n\nstd\n30,436.59\n0.33\n0.28\n0.20\n\n\nmin\n13,721.00\n0.00\n0.00\n0.00\n\n\n25%\n41,296.00\n0.03\n0.40\n0.11\n\n\n50%\n57,571.00\n0.17\n0.66\n0.24\n\n\n75%\n82,258.00\n0.64\n0.84\n0.42\n\n\nmax\n192,727.00\n1.00\n1.00\n1.00\n\n\n\n\n\n\n\n\n\nShow code\nfig, axes = plt.subplots(1, 3, figsize=(15, 5))\nfor ax, col, title in zip(axes, [\"med_income\", \"garage_share\", \"attached_share\"],\n                          [\"Tract median household income\", \"Share of residential parcels with a garage\",\n                           \"Share of single-family attached units\"]):\n    u.plot(column=col, cmap=SEQ, legend=True, ax=ax, missing_kwds={\"color\": \"lightgrey\"},\n           legend_kwds={\"shrink\": 0.6})\n    ax.set_title(title); ax.set_axis_off()\nplt.tight_layout()\n\n\n\n\n\n\n\n\n\nGarage availability is strongly bimodal: in a quarter of block groups fewer than 3% of residential parcels have a garage, while in another quarter more than 64% do. The citywide median is 17%.\n\n← Home 2. Access to Public Charging →",
     "crumbs": [
       "1. Data"
     ]
@@ -274,7 +274,7 @@
     "href": "index.html#repo",
     "title": "Access to Public EV Charging in Philadelphia",
     "section": "Repository",
-    "text": "Repository\nCode, notebooks, and processed data: github.com/vrnczay/philly-ev-charging-access",
+    "text": "Repository\nCode, notebooks, and processed data: github.com/vrnczay/philly-ev-charging-access\n\n1. Data →",
     "crumbs": [
       "Home"
     ]
@@ -282,127 +282,127 @@
   {
     "objectID": "analysis/02-access.html",
     "href": "analysis/02-access.html",
-    "title": "Access to Public Charging",
+    "title": "2. Access to Public Charging",
     "section": "",
     "text": "Show code\nimport sys\nfrom pathlib import Path\nsys.path.append(str(Path.cwd().parent / \"src\"))\n\nimport numpy as np\nimport pandas as pd\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nfrom config import PROCESSED\nfrom utils import load_bg, load_stations, group_summary, fit_city\nfrom style import SEQ, SEQ5, TEAL, ORANGE, BLUE, NAVY, GROUP_COLORS, PROFILE_COLORS, INCOME_COLORS\n\npd.set_option(\"display.float_format\", \"{:,.2f}\".format)",
     "crumbs": [
-      "2. Access to Charging"
+      "2. Access to Public Charging"
     ]
   },
   {
     "objectID": "analysis/02-access.html#method",
     "href": "analysis/02-access.html#method",
-    "title": "Access to Public Charging",
+    "title": "2. Access to Public Charging",
     "section": "Method",
     "text": "Method\nAccess is measured on the street network rather than in straight lines, using OSMnx networks that extend 3.5 km past the city boundary.\n\nWalk to Level 2. A resident who charges at a public Level 2 station usually leaves the car for hours and walks home, so we measure the walking distance from each block group centroid to the nearest Level 2 station with a multi-source shortest path.\nLevel 2 ports nearby. The number of Level 2 ports within an 800 m walk (about 10 minutes), repeated at 400 m and 1,200 m.\nDrive to DC fast. DC fast charging takes minutes, so the relevant trip is a drive. We measure driving distance and free-flow driving time from each centroid to the nearest DC fast station on a reversed directed graph, which respects one-way streets.\n\nEach distance adds the short straight-line connection from the centroid to its nearest network node (median 27 m). Code: scripts/03_access_metrics.py.",
     "crumbs": [
-      "2. Access to Charging"
+      "2. Access to Public Charging"
     ]
   },
   {
     "objectID": "analysis/02-access.html#citywide",
     "href": "analysis/02-access.html#citywide",
-    "title": "Access to Public Charging",
+    "title": "2. Access to Public Charging",
     "section": "Citywide access",
     "text": "Citywide access\n\n\nShow code\nbg = load_bg()\nbg[[\"walk_l2_m\", \"l2_ports_400\", \"l2_ports_800\", \"l2_ports_1200\", \"drive_dcfc_m\", \"drive_dcfc_min\"]].describe()\n\n\n\n\n\n\n\n\n\nwalk_l2_m\nl2_ports_400\nl2_ports_800\nl2_ports_1200\ndrive_dcfc_m\ndrive_dcfc_min\n\n\n\n\ncount\n1,246.00\n1,246.00\n1,246.00\n1,246.00\n1,246.00\n1,246.00\n\n\nmean\n2,078.70\n0.48\n2.21\n5.59\n2,907.88\n3.65\n\n\nstd\n1,237.25\n2.40\n7.43\n15.53\n1,330.78\n1.59\n\n\nmin\n37.43\n0.00\n0.00\n0.00\n168.66\n0.06\n\n\n25%\n1,047.78\n0.00\n0.00\n0.00\n1,835.20\n2.43\n\n\n50%\n1,972.95\n0.00\n0.00\n0.00\n2,791.20\n3.53\n\n\n75%\n2,895.50\n0.00\n0.00\n2.00\n3,891.20\n4.82\n\n\nmax\n6,430.04\n30.00\n67.00\n105.00\n7,074.02\n8.32\n\n\n\n\n\n\n\n\n\nShow code\nprint(f\"Median walk to nearest Level 2: {bg.walk_l2_m.median():,.0f} m\")\nprint(f\"Block groups more than 1 mile (1,609 m) from Level 2: {(bg.walk_l2_m &gt; 1609).sum()} of {len(bg)}\")\nprint(f\"Block groups with no Level 2 port within 800 m: {(bg.l2_ports_800 == 0).sum()}\")\n\n\nMedian walk to nearest Level 2: 1,973 m\nBlock groups more than 1 mile (1,609 m) from Level 2: 754 of 1246\nBlock groups with no Level 2 port within 800 m: 1016\n\n\nMost block groups are not within walking distance of public Level 2 charging. The median block group centroid is 1.97 km from the nearest station, 61% of analyzed block groups are more than a mile away, and 81% have no Level 2 port within an 800 m walk. Each block group counts once, so these are shares of neighborhoods, not of residents. DC fast charging is closer by car: the median drive is 3.5 minutes.",
     "crumbs": [
-      "2. Access to Charging"
+      "2. Access to Public Charging"
     ]
   },
   {
     "objectID": "analysis/02-access.html#maps",
     "href": "analysis/02-access.html#maps",
-    "title": "Access to Public Charging",
+    "title": "2. Access to Public Charging",
     "section": "Maps",
     "text": "Maps\nDistances and drive times use one teal scale, with classes matching the thresholds used in the text. Port counts use a separate blue scale, and block groups with no port within 800 m are shown in gray. Short walks and nearby ports concentrate in a small part of the city.\n\n\nShow code\nfrom matplotlib.patches import Patch\nfrom matplotlib.colors import to_hex\nPORT_BLUES = [\"#C9D9F2\", \"#7FA6E3\", \"#3069D6\", \"#1C3F86\"]\nteal4 = [to_hex(SEQ(x)) for x in (0.15, 0.45, 0.7, 0.95)]\n\ndef class_map(ax, values, bins, labels, colors, title):\n    cats = pd.cut(values, bins=bins, labels=labels, include_lowest=True)\n    for lab, col in zip(labels, colors):\n        bg[cats == lab].plot(ax=ax, color=col, edgecolor=\"white\", linewidth=0.1)\n    ax.legend(handles=[Patch(facecolor=c, label=l) for l, c in zip(labels, colors)],\n              loc=\"lower right\", fontsize=8, frameon=False)\n    ax.set_title(title); ax.set_axis_off()\n\nfig, axes = plt.subplots(1, 3, figsize=(16, 6))\nclass_map(axes[0], bg.walk_l2_m, [0, 800, 1609, 3219, np.inf],\n          [\"800 m or less\", \"800 m to 1 mile\", \"1 to 2 miles\", \"More than 2 miles\"], teal4,\n          \"Walk to nearest Level 2\")\nclass_map(axes[1], bg.l2_ports_800, [-0.1, 0, 4, 10, 20, np.inf],\n          [\"No port\", \"1 to 4\", \"5 to 10\", \"11 to 20\", \"More than 20\"], [\"#E3E3E0\"] + PORT_BLUES,\n          \"Level 2 ports within an 800 m walk\")\nclass_map(axes[2], bg.drive_dcfc_min, [0, 2, 4, 6, np.inf],\n          [\"2 min or less\", \"2 to 4 min\", \"4 to 6 min\", \"More than 6 min\"], teal4,\n          \"Drive to nearest DC fast\")\nplt.tight_layout()",
     "crumbs": [
-      "2. Access to Charging"
+      "2. Access to Public Charging"
     ]
   },
   {
     "objectID": "analysis/02-access.html#interactive",
     "href": "analysis/02-access.html#interactive",
-    "title": "Access to Public Charging",
+    "title": "2. Access to Public Charging",
     "section": "Interactive map",
     "text": "Interactive map\nHover over a block group to see its access measures, income, and garage share. Use the layer control (top right) to outline the candidate areas for review from the access profiles.\n\n\nShow code\nimport folium\nwalk_labels = [\"800 m or less\", \"800 m to 1 mile\", \"1 to 2 miles\", \"More than 2 miles\"]\nwalk_cls = pd.cut(bg.walk_l2_m, [0, 800, 1609, 3219, np.inf], labels=walk_labels)\nm = bg.assign(walk_class=walk_cls.astype(str)).explore(\n    column=\"walk_class\", categorical=True, categories=walk_labels, cmap=teal4,\n    tiles=\"OpenStreetMap\", name=\"Walk to nearest Level 2\", height=600, map_kwds={\"zoom_snap\": 0.25},\n    tooltip=[\"GEOID\", \"walk_l2_m\", \"l2_ports_800\", \"drive_dcfc_min\", \"med_income\", \"garage_share\"],\n    style_kwds={\"weight\": 0.3, \"color\": \"white\", \"fillOpacity\": 0.75},\n    legend_kwds={\"caption\": \"Walk to nearest Level 2\"})\ncl = pd.read_csv(PROCESSED / \"bg_clusters.csv\", dtype={\"GEOID\": str})\ncand = bg.merge(cl, on=\"GEOID\")\ncand = cand[cand.profile == \"Far, few garages, lower income\"]\ncand.explore(m=m, name=\"Highlight areas for review\", show=False,\n             style_kwds={\"fill\": False, \"color\": ORANGE, \"weight\": 2})\nfolium.LayerControl(collapsed=False).add_to(m)\nfit_city(m, bg)\n\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook",
     "crumbs": [
-      "2. Access to Charging"
+      "2. Access to Public Charging"
     ]
   },
   {
     "objectID": "analysis/02-access.html#sensitivity",
     "href": "analysis/02-access.html#sensitivity",
-    "title": "Access to Public Charging",
+    "title": "2. Access to Public Charging",
     "section": "Sensitivity checks",
-    "text": "Sensitivity checks\nStation buffer. Widening the station inventory from one to two miles beyond the city boundary changes the nearest-station distance for only three block groups, so the one-mile buffer captures the chargers that matter for residents near the edge.\n\n\nShow code\nd = bg.walk_l2_m - bg.walk_l2_wide_m\nprint(f\"Block groups with a shorter walk under the 2-mile buffer: {(d &gt; 1).sum()}\")\nprint(f\"Largest reduction: {d.max():,.0f} m\")\n\n\nBlock groups with a shorter walk under the 2-mile buffer: 3\nLargest reduction: 1,250 m\n\n\nWalking threshold. The share of block groups with any Level 2 port nearby rises from 7% at 400 m to 19% at 800 m and 29% at 1,200 m. The group comparisons on the next page use 800 m.\n\n\nShow code\npd.Series({f\"{c} m\": (bg[f\"l2_ports_{c}\"] &gt; 0).mean() for c in [400, 800, 1200]},\n          name=\"share of block groups with any Level 2 port\").to_frame()\n\n\n\n\n\n\n\n\n\nshare of block groups with any Level 2 port\n\n\n\n\n400 m\n0.07\n\n\n800 m\n0.18\n\n\n1200 m\n0.29\n\n\n\n\n\n\n\nCentroids. Block groups are small (median area 0.13 km², roughly a circle with a 200 m radius), so using one point per block group introduces error of one to two hundred meters, an order of magnitude smaller than the median distance and the group differences reported next.",
+    "text": "Sensitivity checks\nStation buffer. Widening the station inventory from one to two miles beyond the city boundary changes the nearest-station distance for only three block groups, so the one-mile buffer captures the chargers that matter for residents near the edge.\n\n\nShow code\nd = bg.walk_l2_m - bg.walk_l2_wide_m\nprint(f\"Block groups with a shorter walk under the 2-mile buffer: {(d &gt; 1).sum()}\")\nprint(f\"Largest reduction: {d.max():,.0f} m\")\n\n\nBlock groups with a shorter walk under the 2-mile buffer: 3\nLargest reduction: 1,250 m\n\n\nWalking threshold. The share of block groups with any Level 2 port nearby rises from 7% at 400 m to 19% at 800 m and 29% at 1,200 m. The group comparisons on the next page use 800 m.\n\n\nShow code\npd.Series({f\"{c} m\": (bg[f\"l2_ports_{c}\"] &gt; 0).mean() for c in [400, 800, 1200]},\n          name=\"share of block groups with any Level 2 port\").to_frame()\n\n\n\n\n\n\n\n\n\nshare of block groups with any Level 2 port\n\n\n\n\n400 m\n0.07\n\n\n800 m\n0.18\n\n\n1200 m\n0.29\n\n\n\n\n\n\n\nCentroids. Block groups are small (median area 0.13 km², roughly a circle with a 200 m radius), so using one point per block group introduces error of one to two hundred meters, an order of magnitude smaller than the median distance and the group differences reported next.\n\n← 1. Data 3. Income, Garages, and Housing →",
     "crumbs": [
-      "2. Access to Charging"
+      "2. Access to Public Charging"
     ]
   },
   {
     "objectID": "analysis/04-opening-dates.html",
     "href": "analysis/04-opening-dates.html",
-    "title": "Station Opening Dates",
+    "title": "4. Station Opening Dates",
     "section": "",
     "text": "Show code\nimport sys\nfrom pathlib import Path\nsys.path.append(str(Path.cwd().parent / \"src\"))\n\nimport numpy as np\nimport pandas as pd\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nfrom config import PROCESSED\nfrom utils import load_bg, load_stations, group_summary, fit_city\nfrom style import SEQ, SEQ5, TEAL, ORANGE, BLUE, NAVY, GROUP_COLORS, PROFILE_COLORS, INCOME_COLORS\n\npd.set_option(\"display.float_format\", \"{:,.2f}\".format)",
     "crumbs": [
-      "4. Opening Dates"
+      "4. Station Opening Dates"
     ]
   },
   {
     "objectID": "analysis/04-opening-dates.html#method",
     "href": "analysis/04-opening-dates.html#method",
-    "title": "Station Opening Dates",
+    "title": "4. Station Opening Dates",
     "section": "Method",
     "text": "Method\nEach operating station inside the city is assigned to its census tract and grouped by whether tract income is above or below the citywide tract median. Because stations, not block groups, are compared here, the cutoff is the median across Philadelphia’s tracts with an income estimate (printed below), which differs slightly from the block group median used on the other pages. We compare recorded opening dates between groups and report the share of stations missing a date.\nThe station inventory lists only stations that operate today. Stations that closed are not included, so this comparison describes the opening order of the current network rather than its full history.",
     "crumbs": [
-      "4. Opening Dates"
+      "4. Station Opening Dates"
     ]
   },
   {
     "objectID": "analysis/04-opening-dates.html#by-income",
     "href": "analysis/04-opening-dates.html#by-income",
-    "title": "Station Opening Dates",
+    "title": "4. Station Opening Dates",
     "section": "Stations by income group",
     "text": "Stations by income group\n\n\nShow code\nst = load_stations()\nst = st[st.in_city].copy()\ntr = pd.read_csv(PROCESSED / \"tracts_income.csv\", dtype={\"tract_geoid\": str})\nbg_all = load_bg(universe_only=False)[[\"tract_geoid\", \"geometry\"]].to_crs(st.crs)\nst = gpd.sjoin(st, bg_all, how=\"left\", predicate=\"within\").merge(tr, on=\"tract_geoid\", how=\"left\")\ninc_med = tr.med_income.median()\nprint(f\"Tract income cutoff: ${inc_med:,.0f} (median of {tr.med_income.notna().sum()} tracts with an estimate)\")\nst[\"income_grp\"] = np.where(st.med_income &gt;= inc_med, \"Higher income\", \"Lower income\")\nst.loc[st.med_income.isna(), \"income_grp\"] = \"Income missing\"\nst.groupby(\"income_grp\").agg(stations=(\"id\", \"size\"),\n                             missing_date_share=(\"open_date\", lambda s: s.isna().mean()),\n                             median_open=(\"open_date\", \"median\"),\n                             l2_ports=(\"ev_level2_evse_num\", \"sum\"),\n                             dcfc_ports=(\"ev_dc_fast_num\", \"sum\"))\n\n\nTract income cutoff: $60,817 (median of 381 tracts with an estimate)\n\n\n\n\n\n\n\n\n\nstations\nmissing_date_share\nmedian_open\nl2_ports\ndcfc_ports\n\n\nincome_grp\n\n\n\n\n\n\n\n\n\nHigher income\n114\n0.00\n2023-07-01\n236\n88\n\n\nIncome missing\n27\n0.00\n2023-02-01\n73\n32\n\n\nLower income\n41\n0.00\n2023-11-17\n77\n18\n\n\n\n\n\n\n\nHigher-income tracts hold 114 of the 182 stations inside the city, nearly three times as many as lower-income tracts (41). Another 27 stations sit in tracts without an income estimate. Every station has a recorded opening date.",
     "crumbs": [
-      "4. Opening Dates"
+      "4. Station Opening Dates"
     ]
   },
   {
     "objectID": "analysis/04-opening-dates.html#test",
     "href": "analysis/04-opening-dates.html#test",
-    "title": "Station Opening Dates",
+    "title": "4. Station Opening Dates",
     "section": "Statistical test",
     "text": "Statistical test\n\n\nShow code\nfrom scipy.stats import mannwhitneyu\nlo = st.loc[st.income_grp == \"Lower income\", \"open_date\"].dropna()\nhi = st.loc[st.income_grp == \"Higher income\", \"open_date\"].dropna()\nprint(f\"Median opening date, higher income: {hi.median():%Y-%m-%d}\")\nprint(f\"Median opening date, lower income:  {lo.median():%Y-%m-%d}\")\nprint(f\"Mann-Whitney p: {mannwhitneyu(lo.astype('int64'), hi.astype('int64')).pvalue:.3f}\")\n\n\nMedian opening date, higher income: 2023-07-01\nMedian opening date, lower income:  2023-11-17\nMann-Whitney p: 0.009\n\n\nStations in higher-income tracts opened earlier: the median opening date is July 2023, compared with November 2023 in lower-income tracts (p = 0.009).",
     "crumbs": [
-      "4. Opening Dates"
+      "4. Station Opening Dates"
     ]
   },
   {
     "objectID": "analysis/04-opening-dates.html#timeline",
     "href": "analysis/04-opening-dates.html#timeline",
-    "title": "Station Opening Dates",
+    "title": "4. Station Opening Dates",
     "section": "Cumulative openings",
     "text": "Cumulative openings\n\n\nShow code\ncum = (st.dropna(subset=[\"open_year\"])\n         .groupby([\"open_year\", \"income_grp\"]).size().unstack(fill_value=0).cumsum())\ncols = [c for c in [\"Lower income\", \"Higher income\"] if c in cum]\nax = cum[cols].plot(marker=\"o\", figsize=(9, 5), color=[INCOME_COLORS[c] for c in cols], linewidth=2)\nax.set_ylabel(\"Cumulative operating stations\"); ax.set_xlabel(\"Recorded opening year\")\nax.set_title(\"Currently operating stations by recorded opening year\")\n\n\nText(0.5, 1.0, 'Currently operating stations by recorded opening year')",
     "crumbs": [
-      "4. Opening Dates"
+      "4. Station Opening Dates"
     ]
   },
   {
     "objectID": "analysis/04-opening-dates.html#network",
     "href": "analysis/04-opening-dates.html#network",
-    "title": "Station Opening Dates",
+    "title": "4. Station Opening Dates",
     "section": "By charging network",
-    "text": "By charging network\nChargePoint accounts for most stations in both groups. Networks with at least five stations are shown.\n\n\nShow code\nby_net = st.groupby([\"ev_network\", \"income_grp\"]).size().unstack(fill_value=0)\nby_net[by_net.sum(axis=1) &gt;= 5]\n\n\n\n\n\n\n\n\nincome_grp\nHigher income\nIncome missing\nLower income\n\n\nev_network\n\n\n\n\n\n\n\nBlink Network\n6\n5\n6\n\n\nChargePoint Network\n73\n16\n29\n\n\nElectrify America\n4\n1\n1\n\n\nFLASH\n14\n0\n1\n\n\nTesla\n4\n1\n1\n\n\nTesla Destination\n3\n2\n0\n\n\neVgo Network\n4\n0\n1",
+    "text": "By charging network\nChargePoint accounts for most stations in both groups. Networks with at least five stations are shown.\n\n\nShow code\nby_net = st.groupby([\"ev_network\", \"income_grp\"]).size().unstack(fill_value=0)\nby_net[by_net.sum(axis=1) &gt;= 5]\n\n\n\n\n\n\n\n\nincome_grp\nHigher income\nIncome missing\nLower income\n\n\nev_network\n\n\n\n\n\n\n\nBlink Network\n6\n5\n6\n\n\nChargePoint Network\n73\n16\n29\n\n\nElectrify America\n4\n1\n1\n\n\nFLASH\n14\n0\n1\n\n\nTesla\n4\n1\n1\n\n\nTesla Destination\n3\n2\n0\n\n\neVgo Network\n4\n0\n1\n\n\n\n\n\n\n\n\n← 3. Income, Garages, and Housing 5. Access Profiles →",
     "crumbs": [
-      "4. Opening Dates"
+      "4. Station Opening Dates"
     ]
   },
   {
     "objectID": "analysis/06-robustness.html",
     "href": "analysis/06-robustness.html",
-    "title": "Robustness Checks",
+    "title": "6. Robustness Checks",
     "section": "",
     "text": "Show code\nimport sys\nfrom pathlib import Path\nsys.path.append(str(Path.cwd().parent / \"src\"))\n\nimport numpy as np\nimport pandas as pd\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nfrom config import PROCESSED\nfrom utils import load_bg, load_stations, group_summary, fit_city\nfrom style import SEQ, SEQ5, TEAL, ORANGE, BLUE, NAVY, GROUP_COLORS, PROFILE_COLORS, INCOME_COLORS\n\npd.set_option(\"display.float_format\", \"{:,.2f}\".format)",
     "crumbs": [
@@ -412,7 +412,7 @@
   {
     "objectID": "analysis/06-robustness.html#overview",
     "href": "analysis/06-robustness.html#overview",
-    "title": "Robustness Checks",
+    "title": "6. Robustness Checks",
     "section": "Overview",
     "text": "Overview\nTwo checks test whether the main gap holds up. First, not every “public” Level 2 station suits a resident who needs to park for hours or overnight, so we recompute access using only stations that are open 24 hours and unrestricted. Second, lower- and higher-income block groups differ in where they sit in the city, so we compare them within similar locations. Station access rules were written and committed before the recomputation (analysis/station_access_rules.md).",
     "crumbs": [
@@ -422,7 +422,7 @@
   {
     "objectID": "analysis/06-robustness.html#station-access",
     "href": "analysis/06-robustness.html#station-access",
-    "title": "Robustness Checks",
+    "title": "6. Robustness Checks",
     "section": "Station access rules",
     "text": "Station access rules\nAccess hours and restrictions come from the Alternative Fuel Stations API (snapshot of 2026-12-01), matched by station ID to the 195 Level 2 stations in the main analysis.\n\n\nShow code\nacc = pd.read_csv(PROCESSED / \"station_access.csv\")\nacc.groupby(\"access_category\").agg(stations=(\"id\", \"size\"), l2_ports=(\"l2_ports\", \"sum\"))\n\n\n\n\n\n\n\n\n\nstations\nl2_ports\n\n\naccess_category\n\n\n\n\n\n\n24/7 unrestricted\n181\n424\n\n\nlimited\n12\n34\n\n\nunknown\n1\n4\n\n\nunmatched\n1\n2\n\n\n\n\n\n\n\n\n\nShow code\nacc[acc.access_category != \"24/7 unrestricted\"][[\"station_name\", \"ev_network\", \"l2_ports\", \"access_category\", \"access_note\"]]\n\n\n\n\n\n\n\n\n\nstation_name\nev_network\nl2_ports\naccess_category\naccess_note\n\n\n\n\n0\nColonial Nissan\nNon-Networked\n1\nlimited\nDealership business hours\n\n\n9\nCourtyard Philadelphia City Avenue - Tesla Des...\nTesla Destination\n2\nlimited\n24 hours daily. Open to Teslas only.\n\n\n10\nChestnut Hill Hotel - Tesla Destination\nTesla Destination\n1\nlimited\n24 hours daily. Open to Teslas only.\n\n\n12\nPhiladelphia Museum of Art - Tesla Destination\nTesla Destination\n2\nlimited\n24 hours daily. Open to Teslas only.\n\n\n18\nSheraton Suites Philadelphia Airport - Tesla D...\nTesla Destination\n4\nlimited\n24 hours daily. Open to Teslas only.\n\n\n61\nMAZDA SHOWROOM STATION 1\nChargePoint Network\n2\nunmatched\nnot in the 2026-12-01 API snapshot\n\n\n87\nParkway Corp - Hanover North Broad - East Garage\nFLASH\n2\nlimited\n6:00am-10:00pm daily\n\n\n95\nLot W\nFLASH\n4\nlimited\nWeekdays 5:00pm-11:00pm; weekends 7:00am-11:00pm\n\n\n125\nFaulkner Cadillac\nEV Connect\n1\nlimited\nMon-Fri 8:00am-6:00pm; Sat 8:00am-4:00pm\n\n\n147\nPalmyra Cove Nature Park - Series\nBlink Network\n4\nlimited\n8:00am-4:00pm daily\n\n\n148\n2400 Chestnut - Tesla Destination\nTesla Destination\n4\nlimited\n24 hours daily. Open to Teslas only.\n\n\n152\nChapman Ford Sales Inc.\nEV Connect\n4\nlimited\nMon-Fri 7:30am-7:00pm; Sat 8:00am-5:00pm\n\n\n154\nHopHouse\nNon-Networked\n5\nlimited\n24 hours daily; charging only by parking atten...\n\n\n161\nPennsylvania Convention Center Facility Site\nNOODOE\n4\nunknown\nno access hours recorded\n\n\n\n\n\n\n\nMost stations (181 of 195) are listed as open 24 hours with no restriction. The 12 limited stations are mainly dealerships, Tesla-only hotel chargers, and garages with set hours. Every station that fails the J1772 connector rule is a Tesla-only station that is already excluded as limited, so scenario S2 is identical to S1.\n\n\nShow code\nbg = load_bg()\nsc = pd.read_csv(PROCESSED / \"bg_access_scenarios.csv\", dtype={\"GEOID\": str})\nb = bg.merge(sc, on=\"GEOID\")\nfew = b[(b.garage_grp == \"Few garages\") & b.income_grp.notna()]\nlabels = {\"S0\": \"All public Level 2 (baseline)\", \"S1\": \"24/7 and unrestricted\",\n          \"S1u\": \"24/7 plus unknown hours\", \"S2\": \"24/7, unrestricted, J1772\",\n          \"S3\": \"S1 minus spot-check failures (post hoc)\"}\nrows = []\nfor s, lab in labels.items():\n    lo, hi = few[few.income_grp == \"Lower income\"], few[few.income_grp == \"Higher income\"]\n    rows.append({\"Scenario\": lab,\n                 \"Median walk, lower income (m)\": round(lo[f\"walk_l2_m_{s}\"].median()),\n                 \"Median walk, higher income (m)\": round(hi[f\"walk_l2_m_{s}\"].median()),\n                 \"Walk gap (m)\": round(lo[f\"walk_l2_m_{s}\"].median() - hi[f\"walk_l2_m_{s}\"].median()),\n                 \"Port within 800 m, lower (%)\": round((lo[f\"l2_ports_800_{s}\"] &gt; 0).mean() * 100, 1),\n                 \"Port within 800 m, higher (%)\": round((hi[f\"l2_ports_800_{s}\"] &gt; 0).mean() * 100, 1),\n                 \"Coverage gap (pp)\": round(((lo[f\"l2_ports_800_{s}\"] &gt; 0).mean() - (hi[f\"l2_ports_800_{s}\"] &gt; 0).mean()) * 100, 1)})\npd.DataFrame(rows).set_index(\"Scenario\")\n\n\n\n\n\n\n\n\n\nMedian walk, lower income (m)\nMedian walk, higher income (m)\nWalk gap (m)\nPort within 800 m, lower (%)\nPort within 800 m, higher (%)\nCoverage gap (pp)\n\n\nScenario\n\n\n\n\n\n\n\n\n\n\nAll public Level 2 (baseline)\n1853\n1083\n770\n17.00\n37.60\n-20.60\n\n\n24/7 and unrestricted\n1853\n1083\n770\n16.20\n37.20\n-21.00\n\n\n24/7 plus unknown hours\n1853\n1083\n770\n16.20\n37.20\n-21.00\n\n\n24/7, unrestricted, J1772\n1853\n1083\n770\n16.20\n37.20\n-21.00\n\n\nS1 minus spot-check failures (post hoc)\n2184\n1192\n992\n13.70\n35.70\n-22.00\n\n\n\n\n\n\n\nUnder the pre-registered rules the gap barely moves: the median walk gap stays at 770 m and the coverage gap goes from 20.6 to 21.0 percentage points. Removing limited stations mainly lengthens walks in parts of the Far Northeast that relied on dealership chargers, which are mostly block groups with more garages.",
     "crumbs": [
@@ -432,9 +432,9 @@
   {
     "objectID": "analysis/06-robustness.html#spot-checks",
     "href": "analysis/06-robustness.html#spot-checks",
-    "title": "Robustness Checks",
-    "section": "Spot checks of the nearest stations",
-    "text": "Spot checks of the nearest stations\nA 24-hour listing describes opening hours only. We checked the six stations that are the nearest 24/7 option for the most few-garage block groups.\n\n\nShow code\nnear = few.nearest_station_S1.value_counts().head(6).rename_axis(\"id\").reset_index(name=\"few-garage block groups served\")\nnear[\"id\"] = near[\"id\"].astype(int)\nnear.merge(acc[[\"id\", \"station_name\", \"l2_ports\"]], on=\"id\")\n\n\n\n\n\n\n\n\n\nid\nfew-garage block groups served\nstation_name\nl2_ports\n\n\n\n\n0\n330188\n59\nTemple University – of the CSOHE - Carlisle Ga...\n4\n\n\n1\n327225\n53\nWPTL STATION 1\n1\n\n\n2\n194848\n42\nOxford Mills\n2\n\n\n3\n307409\n41\n1766 LINCOLN STATION 11\n2\n\n\n4\n422442\n36\nCF-1 CF-1\n2\n\n\n5\n354720\n28\nTHOM JEFFERSON EINSTEIN #1\n2\n\n\n\n\n\n\n\n\n\n\nStation\nWhat we found\nOvernight public use\n\n\n\n\nTemple University, Carlisle West Garage (3423 N 15th St)\nGarage closes 10 PM Friday to 5 AM Monday and on holidays; daily rate $22 (Temple Parking Services)\nWeeknights only\n\n\nWPTL Station 1 (1314 S 47th St)\nSite could not be identified\nUnverified\n\n\nOxford Mills (100 W Oxford St)\nGated apartment community; one listing at this address is marked “membership required” (Open Charge Map)\nDoubtful\n\n\n1766 Lincoln (1020 S Broad St)\nListed 24/7; parking $1 per hour for the first 9 hours, up to $25 per 24 hours (ChargePoint data via Rivian Roamer)\nYes, with parking fee\n\n\nCF-1 (2201 Margaret St)\nChocolate Factory, a mixed-use office building (LoopNet)\nUnverified\n\n\nJefferson Einstein Hospital (1200 W Tabor Rd)\nHospital garage listed as customers and visitors only (Parkopedia)\nDoubtful\n\n\n\nOnly one of the six clearly allows overnight public parking. As an exploratory check added after these findings, scenario S3 removes the three doubtful sites (Temple Carlisle West, Oxford Mills, Einstein). The walk gap widens to 992 m and the coverage gap to 22.0 points, because those sites were serving few-garage, lower-income areas. This suggests the baseline may understate how far these block groups are from charging they can actually use overnight; a full check of all stations would be needed to confirm it.",
+    "title": "6. Robustness Checks",
+    "section": "Spot checks",
+    "text": "Spot checks\nA 24-hour listing describes opening hours only. We checked the six stations that are the nearest 24/7 option for the most few-garage block groups.\n\n\nShow code\nnear = few.nearest_station_S1.value_counts().head(6).rename_axis(\"id\").reset_index(name=\"few-garage block groups served\")\nnear[\"id\"] = near[\"id\"].astype(int)\nnear.merge(acc[[\"id\", \"station_name\", \"l2_ports\"]], on=\"id\")\n\n\n\n\n\n\n\n\n\nid\nfew-garage block groups served\nstation_name\nl2_ports\n\n\n\n\n0\n330188\n59\nTemple University – of the CSOHE - Carlisle Ga...\n4\n\n\n1\n327225\n53\nWPTL STATION 1\n1\n\n\n2\n194848\n42\nOxford Mills\n2\n\n\n3\n307409\n41\n1766 LINCOLN STATION 11\n2\n\n\n4\n422442\n36\nCF-1 CF-1\n2\n\n\n5\n354720\n28\nTHOM JEFFERSON EINSTEIN #1\n2\n\n\n\n\n\n\n\n\n\n\nStation\nWhat we found\nOvernight public use\n\n\n\n\nTemple University, Carlisle West Garage (3423 N 15th St)\nGarage closes 10 PM Friday to 5 AM Monday and on holidays; daily rate $22 (Temple Parking Services)\nWeeknights only\n\n\nWPTL Station 1 (1314 S 47th St)\nSite could not be identified\nUnverified\n\n\nOxford Mills (100 W Oxford St)\nGated apartment community; one listing at this address is marked “membership required” (Open Charge Map)\nDoubtful\n\n\n1766 Lincoln (1020 S Broad St)\nListed 24/7; parking $1 per hour for the first 9 hours, up to $25 per 24 hours (ChargePoint data via Rivian Roamer)\nYes, with parking fee\n\n\nCF-1 (2201 Margaret St)\nChocolate Factory, a mixed-use office building (LoopNet)\nUnverified\n\n\nJefferson Einstein Hospital (1200 W Tabor Rd)\nHospital garage listed as customers and visitors only (Parkopedia)\nDoubtful\n\n\n\nOnly one of the six clearly allows overnight public parking. As an exploratory check added after these findings, scenario S3 removes the three doubtful sites (Temple Carlisle West, Oxford Mills, Einstein). The walk gap widens to 992 m and the coverage gap to 22.0 points, because those sites were serving few-garage, lower-income areas. This suggests the baseline may understate how far these block groups are from charging they can actually use overnight; a full check of all stations would be needed to confirm it.",
     "crumbs": [
       "6. Robustness Checks"
     ]
@@ -442,9 +442,9 @@
   {
     "objectID": "analysis/06-robustness.html#adjusted",
     "href": "analysis/06-robustness.html#adjusted",
-    "title": "Robustness Checks",
-    "section": "Comparing similar locations",
-    "text": "Comparing similar locations\nWithin few-garage block groups, lower-income block groups sit farther from Center City and at lower residential density:\n\n\nShow code\ncov = pd.read_csv(PROCESSED / \"bg_covariates.csv\", dtype={\"GEOID\": str})\nd = bg.merge(cov, on=\"GEOID\")\nd = d[(d.garage_grp == \"Few garages\") & d.income_grp.notna()].copy().reset_index(drop=True)\nd[\"lower\"] = (d.income_grp == \"Lower income\").astype(int)\nd[\"any800\"] = (d.l2_ports_800 &gt; 0).astype(int)\nd[\"log_cc\"] = np.log(d.dist_cityhall_m)\nd[\"log_dens\"] = np.log1p(d.res_density)\nd[\"log_road\"] = np.log1p(d.dist_major_road_m)\nd.groupby(\"income_grp\")[[\"dist_cityhall_m\", \"res_density\", \"dist_major_road_m\", \"attached_share\"]].median().round(2).rename(\n    columns={\"dist_cityhall_m\": \"Distance to City Hall (m)\", \"res_density\": \"Housing units per km²\",\n             \"dist_major_road_m\": \"Distance to major road (m)\", \"attached_share\": \"Attached share\"})\n\n\n\n\n\n\n\n\n\nDistance to City Hall (m)\nHousing units per km²\nDistance to major road (m)\nAttached share\n\n\nincome_grp\n\n\n\n\n\n\n\n\nHigher income\n3,222.47\n5,902.18\n223.09\n0.61\n\n\nLower income\n5,878.33\n4,402.06\n273.41\n0.72\n\n\n\n\n\n\n\nWe estimate the gap two ways. Stratification places block groups in 27 cells by terciles of distance to City Hall, residential density, and distance to a major road, compares income groups within each cell, and averages the differences (weighted by lower-income block groups). Regression controls for the same three variables plus attached housing share. Confidence intervals come from 1,000 bootstrap samples that resample whole tracts, since block groups in a tract share one income estimate.\n\n\nShow code\nimport statsmodels.formula.api as smf\ncuts = {c: np.quantile(d[c], [1/3, 2/3]) for c in [\"dist_cityhall_m\", \"res_density\", \"dist_major_road_m\"]}\nd[\"stratum\"] = sum(np.digitize(d[c], cuts[c]) * 10**i for i, c in enumerate(cuts))\nF = \"lower + log_cc + log_dens + log_road + attached_share\"\n\ndef estimates(df):\n    lo, hi = df[df.lower == 1], df[df.lower == 0]\n    out = {\"Coverage gap, raw\": lo.any800.mean() - hi.any800.mean(),\n           \"Coverage gap, stratified\": None, \"Coverage gap, regression\": None,\n           \"Walk gap, raw median\": lo.walk_l2_m.median() - hi.walk_l2_m.median(),\n           \"Walk gap, raw mean\": lo.walk_l2_m.mean() - hi.walk_l2_m.mean(),\n           \"Walk gap, stratified\": None, \"Walk gap, regression\": None}\n    r = []\n    for _, g in df.groupby(\"stratum\"):\n        if g.lower.nunique() &lt; 2:\n            continue\n        a, b_ = g[g.lower == 1], g[g.lower == 0]\n        r.append((a.any800.mean() - b_.any800.mean(), a.walk_l2_m.mean() - b_.walk_l2_m.mean(), len(a)))\n    r = np.array(r)\n    out[\"Coverage gap, stratified\"] = (r[:, 0] * r[:, 2]).sum() / r[:, 2].sum()\n    out[\"Walk gap, stratified\"] = (r[:, 1] * r[:, 2]).sum() / r[:, 2].sum()\n    out[\"Coverage gap, regression\"] = smf.ols(f\"any800 ~ {F}\", df).fit().params[\"lower\"]\n    out[\"Walk gap, regression\"] = smf.ols(f\"walk_l2_m ~ {F}\", df).fit().params[\"lower\"]\n    return out\n\npoint = estimates(d)\nrng = np.random.default_rng(42)\ngroups = {t: g for t, g in d.groupby(\"tract_geoid\")}\ntracts = list(groups)\nboot = []\nfor _ in range(1000):\n    s = rng.choice(tracts, len(tracts), replace=True)\n    df = pd.concat([groups[t] for t in s], ignore_index=True)\n    if df.lower.nunique() == 2:\n        boot.append(estimates(df))\nboot = pd.DataFrame(boot)\nres = pd.DataFrame({\"Estimate\": pd.Series(point), \"95% CI low\": boot.quantile(0.025), \"95% CI high\": boot.quantile(0.975)})\ncov_rows = res.index.str.startswith(\"Coverage\")\nres.loc[cov_rows] = res.loc[cov_rows] * 100  # percentage points\nres.round(1)\n\n\n\n\n\n\n\n\n\nEstimate\n95% CI low\n95% CI high\n\n\n\n\nCoverage gap, raw\n-20.60\n-31.10\n-9.70\n\n\nCoverage gap, stratified\n0.30\n-10.00\n10.20\n\n\nCoverage gap, regression\n2.40\n-7.50\n11.20\n\n\nWalk gap, raw median\n770.50\n404.00\n1,103.90\n\n\nWalk gap, raw mean\n526.00\n283.90\n768.30\n\n\nWalk gap, stratified\n93.30\n-308.90\n393.30\n\n\nWalk gap, regression\n0.10\n-252.30\n268.00\n\n\n\n\n\n\n\n\n\nShow code\nfrom style import TEAL, ORANGE, NAVY\nrows = [\"Coverage gap, raw\", \"Coverage gap, stratified\", \"Coverage gap, regression\"]\nnames = [\"Raw difference\", \"Similar locations\\n(stratified)\", \"Similar locations\\n(regression)\"]\nr = res.loc[rows]\nfig, ax = plt.subplots(figsize=(8, 3.4))\ny = np.arange(len(rows))[::-1]\ncolors = [ORANGE, TEAL, TEAL]\nfor yi, (_, row), c in zip(y, r.iterrows(), colors):\n    ax.plot([row[\"95% CI low\"], row[\"95% CI high\"]], [yi, yi], color=c, linewidth=2.5, solid_capstyle=\"round\")\n    ax.scatter(row[\"Estimate\"], yi, s=90, color=c, zorder=3, edgecolor=\"white\", linewidth=1.5)\n    ax.annotate(f\"{row['Estimate']:+.1f} pp\", (row[\"Estimate\"], yi), xytext=(0, 11), textcoords=\"offset points\",\n                ha=\"center\", fontsize=10, color=NAVY, fontweight=\"bold\")\nax.axvline(0, color=\"#9AA5B1\", linewidth=1, linestyle=\"--\")\nax.set_yticks(y); ax.set_yticklabels(names, fontsize=10)\nax.set_xlabel(\"Difference in share of block groups with a Level 2 port within 800 m\\n(lower minus higher income, percentage points; bars are 95% CIs)\", fontsize=9)\nax.set_xlim(-35, 15); ax.set_ylim(-0.6, len(rows) - 0.3)\nax.spines[\"left\"].set_visible(False); ax.tick_params(axis=\"y\", length=0)\nax.set_title(\"Among few-garage block groups, the income gap shrinks to about zero in similar locations\", fontsize=11, loc=\"left\")\nplt.tight_layout()\nfor out in [Path.cwd().parent / \"images\" / \"gap_adjustment.png\", Path.cwd().parent / \"outputs\" / \"figures\" / \"gap_adjustment.png\"]:\n    fig.savefig(out, dpi=200, bbox_inches=\"tight\")\n\n\n\n\n\n\n\n\n\nCoverage gaps are in percentage points and walk gaps in meters (lower minus higher income). The raw coverage gap of 20.6 points (95% CI 9.7 to 31.1) and the raw median walk gap of 770 m (95% CI 404 to 1,104) shrink to about zero among similar locations: the stratified coverage gap is 0.3 points and the regression estimate 2.4 points, both with intervals spanning zero.\nWhich control matters? Adding one control at a time shows that distance to City Hall alone removes the gap:\n\n\nShow code\nrows = []\nfor f, lab in [(\"log_cc\", \"Distance to City Hall\"), (\"log_dens\", \"Residential density\"),\n               (\"log_road\", \"Distance to major road\"), (\"attached_share\", \"Attached share\")]:\n    m = smf.ols(f\"any800 ~ lower + {f}\", d).fit(cov_type=\"cluster\", cov_kwds={\"groups\": d.tract_geoid})\n    ci = m.conf_int().loc[\"lower\"] * 100\n    rows.append({\"Control\": lab, \"Coverage gap (pp)\": round(m.params[\"lower\"] * 100, 1),\n                 \"95% CI low\": round(ci[0], 1), \"95% CI high\": round(ci[1], 1)})\npd.DataFrame(rows).set_index(\"Control\")\n\n\n\n\n\n\n\n\n\nCoverage gap (pp)\n95% CI low\n95% CI high\n\n\nControl\n\n\n\n\n\n\n\nDistance to City Hall\n2.00\n-9.10\n13.00\n\n\nResidential density\n-16.80\n-27.50\n-6.10\n\n\nDistance to major road\n-19.70\n-30.00\n-9.40\n\n\nAttached share\n-10.20\n-18.80\n-1.50",
+    "title": "6. Robustness Checks",
+    "section": "Similar locations",
+    "text": "Similar locations\nWithin few-garage block groups, lower-income block groups sit farther from Center City and at lower residential density:\n\n\nShow code\ncov = pd.read_csv(PROCESSED / \"bg_covariates.csv\", dtype={\"GEOID\": str})\nd = bg.merge(cov, on=\"GEOID\")\nd = d[(d.garage_grp == \"Few garages\") & d.income_grp.notna()].copy().reset_index(drop=True)\nd[\"lower\"] = (d.income_grp == \"Lower income\").astype(int)\nd[\"any800\"] = (d.l2_ports_800 &gt; 0).astype(int)\nd[\"log_cc\"] = np.log(d.dist_cityhall_m)\nd[\"log_dens\"] = np.log1p(d.res_density)\nd[\"log_road\"] = np.log1p(d.dist_major_road_m)\nd.groupby(\"income_grp\")[[\"dist_cityhall_m\", \"res_density\", \"dist_major_road_m\", \"attached_share\"]].median().round(2).rename(\n    columns={\"dist_cityhall_m\": \"Distance to City Hall (m)\", \"res_density\": \"Housing units per km²\",\n             \"dist_major_road_m\": \"Distance to major road (m)\", \"attached_share\": \"Attached share\"})\n\n\n\n\n\n\n\n\n\nDistance to City Hall (m)\nHousing units per km²\nDistance to major road (m)\nAttached share\n\n\nincome_grp\n\n\n\n\n\n\n\n\nHigher income\n3,222.47\n5,902.18\n223.09\n0.61\n\n\nLower income\n5,878.33\n4,402.06\n273.41\n0.72\n\n\n\n\n\n\n\nWe estimate the gap two ways. Stratification places block groups in 27 cells by terciles of distance to City Hall, residential density, and distance to a major road, compares income groups within each cell, and averages the differences (weighted by lower-income block groups). Regression controls for the same three variables plus attached housing share. Confidence intervals come from 1,000 bootstrap samples that resample whole tracts, since block groups in a tract share one income estimate.\n\n\nShow code\nimport statsmodels.formula.api as smf\ncuts = {c: np.quantile(d[c], [1/3, 2/3]) for c in [\"dist_cityhall_m\", \"res_density\", \"dist_major_road_m\"]}\nd[\"stratum\"] = sum(np.digitize(d[c], cuts[c]) * 10**i for i, c in enumerate(cuts))\nF = \"lower + log_cc + log_dens + log_road + attached_share\"\n\ndef estimates(df):\n    lo, hi = df[df.lower == 1], df[df.lower == 0]\n    out = {\"Coverage gap, raw\": lo.any800.mean() - hi.any800.mean(),\n           \"Coverage gap, stratified\": None, \"Coverage gap, regression\": None,\n           \"Walk gap, raw median\": lo.walk_l2_m.median() - hi.walk_l2_m.median(),\n           \"Walk gap, raw mean\": lo.walk_l2_m.mean() - hi.walk_l2_m.mean(),\n           \"Walk gap, stratified\": None, \"Walk gap, regression\": None}\n    r = []\n    for _, g in df.groupby(\"stratum\"):\n        if g.lower.nunique() &lt; 2:\n            continue\n        a, b_ = g[g.lower == 1], g[g.lower == 0]\n        r.append((a.any800.mean() - b_.any800.mean(), a.walk_l2_m.mean() - b_.walk_l2_m.mean(), len(a)))\n    r = np.array(r)\n    out[\"Coverage gap, stratified\"] = (r[:, 0] * r[:, 2]).sum() / r[:, 2].sum()\n    out[\"Walk gap, stratified\"] = (r[:, 1] * r[:, 2]).sum() / r[:, 2].sum()\n    out[\"Coverage gap, regression\"] = smf.ols(f\"any800 ~ {F}\", df).fit().params[\"lower\"]\n    out[\"Walk gap, regression\"] = smf.ols(f\"walk_l2_m ~ {F}\", df).fit().params[\"lower\"]\n    return out\n\npoint = estimates(d)\nrng = np.random.default_rng(42)\ngroups = {t: g for t, g in d.groupby(\"tract_geoid\")}\ntracts = list(groups)\nboot = []\nfor _ in range(1000):\n    s = rng.choice(tracts, len(tracts), replace=True)\n    df = pd.concat([groups[t] for t in s], ignore_index=True)\n    if df.lower.nunique() == 2:\n        boot.append(estimates(df))\nboot = pd.DataFrame(boot)\nres = pd.DataFrame({\"Estimate\": pd.Series(point), \"95% CI low\": boot.quantile(0.025), \"95% CI high\": boot.quantile(0.975)})\ncov_rows = res.index.str.startswith(\"Coverage\")\nres.loc[cov_rows] = res.loc[cov_rows] * 100  # percentage points\nres.round(1)\n\n\n\n\n\n\n\n\n\nEstimate\n95% CI low\n95% CI high\n\n\n\n\nCoverage gap, raw\n-20.60\n-31.10\n-9.70\n\n\nCoverage gap, stratified\n0.30\n-10.00\n10.20\n\n\nCoverage gap, regression\n2.40\n-7.50\n11.20\n\n\nWalk gap, raw median\n770.50\n404.00\n1,103.90\n\n\nWalk gap, raw mean\n526.00\n283.90\n768.30\n\n\nWalk gap, stratified\n93.30\n-308.90\n393.30\n\n\nWalk gap, regression\n0.10\n-252.30\n268.00\n\n\n\n\n\n\n\n\n\nShow code\nfrom style import TEAL, ORANGE, NAVY\nrows = [\"Coverage gap, raw\", \"Coverage gap, stratified\", \"Coverage gap, regression\"]\nnames = [\"Raw difference\", \"Similar locations\\n(stratified)\", \"Similar locations\\n(regression)\"]\nr = res.loc[rows]\nfig, ax = plt.subplots(figsize=(8, 3.4))\ny = np.arange(len(rows))[::-1]\ncolors = [ORANGE, TEAL, TEAL]\nfor yi, (_, row), c in zip(y, r.iterrows(), colors):\n    ax.plot([row[\"95% CI low\"], row[\"95% CI high\"]], [yi, yi], color=c, linewidth=2.5, solid_capstyle=\"round\")\n    ax.scatter(row[\"Estimate\"], yi, s=90, color=c, zorder=3, edgecolor=\"white\", linewidth=1.5)\n    ax.annotate(f\"{row['Estimate']:+.1f} pp\", (row[\"Estimate\"], yi), xytext=(0, 11), textcoords=\"offset points\",\n                ha=\"center\", fontsize=10, color=NAVY, fontweight=\"bold\")\nax.axvline(0, color=\"#9AA5B1\", linewidth=1, linestyle=\"--\")\nax.set_yticks(y); ax.set_yticklabels(names, fontsize=10)\nax.set_xlabel(\"Difference in share of block groups with a Level 2 port within 800 m\\n(lower minus higher income, percentage points; bars are 95% CIs)\", fontsize=9)\nax.set_xlim(-35, 15); ax.set_ylim(-0.6, len(rows) - 0.3)\nax.spines[\"left\"].set_visible(False); ax.tick_params(axis=\"y\", length=0)\nax.set_title(\"Among few-garage block groups, the income gap shrinks to about zero in similar locations\", fontsize=11, loc=\"left\")\nplt.tight_layout()\nfor out in [Path.cwd().parent / \"images\" / \"gap_adjustment.png\", Path.cwd().parent / \"outputs\" / \"figures\" / \"gap_adjustment.png\"]:\n    fig.savefig(out, dpi=200, bbox_inches=\"tight\")\n\n\n\n\n\n\n\n\n\nCoverage gaps are in percentage points and walk gaps in meters (lower minus higher income). The raw coverage gap of 20.6 points (95% CI 9.7 to 31.1) and the raw median walk gap of 770 m (95% CI 404 to 1,104) shrink to about zero among similar locations: the stratified coverage gap is 0.3 points and the regression estimate 2.4 points, both with intervals spanning zero.\nWhich control matters? Adding one control at a time shows that distance to City Hall alone removes the gap:\n\n\nShow code\nrows = []\nfor f, lab in [(\"log_cc\", \"Distance to City Hall\"), (\"log_dens\", \"Residential density\"),\n               (\"log_road\", \"Distance to major road\"), (\"attached_share\", \"Attached share\")]:\n    m = smf.ols(f\"any800 ~ lower + {f}\", d).fit(cov_type=\"cluster\", cov_kwds={\"groups\": d.tract_geoid})\n    ci = m.conf_int().loc[\"lower\"] * 100\n    rows.append({\"Control\": lab, \"Coverage gap (pp)\": round(m.params[\"lower\"] * 100, 1),\n                 \"95% CI low\": round(ci[0], 1), \"95% CI high\": round(ci[1], 1)})\npd.DataFrame(rows).set_index(\"Control\")\n\n\n\n\n\n\n\n\n\nCoverage gap (pp)\n95% CI low\n95% CI high\n\n\nControl\n\n\n\n\n\n\n\nDistance to City Hall\n2.00\n-9.10\n13.00\n\n\nResidential density\n-16.80\n-27.50\n-6.10\n\n\nDistance to major road\n-19.70\n-30.00\n-9.40\n\n\nAttached share\n-10.20\n-18.80\n-1.50",
     "crumbs": [
       "6. Robustness Checks"
     ]
@@ -452,7 +452,7 @@
   {
     "objectID": "analysis/06-robustness.html#spatial",
     "href": "analysis/06-robustness.html#spatial",
-    "title": "Robustness Checks",
+    "title": "6. Robustness Checks",
     "section": "Spatial autocorrelation",
     "text": "Spatial autocorrelation\nNeighboring block groups share nearby stations, so model errors may be spatially correlated. Moran’s I on regression residuals (six nearest neighbors, 999 permutations):\n\n\nShow code\nimport warnings, contextlib, io\nwarnings.filterwarnings(\"ignore\")\nfrom libpysal.weights import KNN\nfrom esda.moran import Moran\nfrom spreg import ML_Error\npts = d.to_crs(32618)\nw = KNN.from_dataframe(pts.set_geometry(pts.centroid), k=6)\nw.transform = \"r\"\nrows = []\nfor lab, f in [(\"Coverage, raw\", \"any800 ~ lower\"), (\"Coverage, adjusted\", f\"any800 ~ {F}\"),\n               (\"Walk, raw\", \"walk_l2_m ~ lower\"), (\"Walk, adjusted\", f\"walk_l2_m ~ {F}\")]:\n    mi = Moran(smf.ols(f, d).fit().resid.values, w, permutations=999)\n    rows.append({\"Model\": lab, \"Moran's I\": round(mi.I, 3), \"p (permutation)\": mi.p_sim})\npd.DataFrame(rows).set_index(\"Model\")\n\n\n\n\n\n\n\n\n\nMoran's I\np (permutation)\n\n\nModel\n\n\n\n\n\n\nCoverage, raw\n0.65\n0.00\n\n\nCoverage, adjusted\n0.40\n0.00\n\n\nWalk, raw\n0.84\n0.00\n\n\nWalk, adjusted\n0.78\n0.00\n\n\n\n\n\n\n\n\n\nShow code\nX = d[[\"lower\", \"log_cc\", \"log_dens\", \"log_road\", \"attached_share\"]].values\nrows = []\nfor y, lab in [(\"any800\", \"Coverage (share, 0 to 1)\"), (\"walk_l2_m\", \"Walk (m)\")]:\n    with contextlib.redirect_stdout(io.StringIO()):\n        m = ML_Error(d[[y]].values.astype(float), X, w=w)\n    rows.append({\"Outcome\": lab, \"Lower-income coefficient\": round(m.betas[1][0], 3),\n                 \"Std. error\": round(m.std_err[1], 3), \"Spatial error parameter\": round(m.lam, 3)})\npd.DataFrame(rows).set_index(\"Outcome\")\n\n\n\n\n\n\n\n\n\nLower-income coefficient\nStd. error\nSpatial error parameter\n\n\nOutcome\n\n\n\n\n\n\n\nCoverage (share, 0 to 1)\n0.00\n0.04\n0.78\n\n\nWalk (m)\n19.54\n54.32\n0.89\n\n\n\n\n\n\n\nResiduals remain strongly spatially autocorrelated, so the ordinary confidence intervals understate uncertainty. A spatial error model, which accounts for this correlation, also finds no income difference after controls (coefficient near zero for both outcomes).",
     "crumbs": [
@@ -462,9 +462,9 @@
   {
     "objectID": "analysis/06-robustness.html#meaning",
     "href": "analysis/06-robustness.html#meaning",
-    "title": "Robustness Checks",
+    "title": "6. Robustness Checks",
     "section": "What this means",
-    "text": "What this means\n\nThe gap is robust to how “public” stations are defined. Spot checks suggest that, if anything, it understates the distance to stations usable overnight.\nThe gap is not an income effect within similar locations. Lower-income, few-garage block groups are farther from Center City, where public chargers cluster, and that location difference accounts for the gap.\nFor residents, the outcome is the same: these neighborhoods face longer walks to public Level 2 charging. For siting, the finding points to the pattern behind it: expanding charging beyond the center is what would close the gap, which is the kind of distribution ChargePHL’s curbside program could affect.",
+    "text": "What this means\n\nThe gap is robust to how “public” stations are defined. Spot checks suggest that, if anything, it understates the distance to stations usable overnight.\nThe gap is not an income effect within similar locations. Lower-income, few-garage block groups are farther from Center City, where public chargers cluster, and that location difference accounts for the gap.\nFor residents, the outcome is the same: these neighborhoods face longer walks to public Level 2 charging. For siting, the finding points to the pattern behind it: expanding charging beyond the center is what would close the gap, which is the kind of distribution ChargePHL’s curbside program could affect.\n\n\n← 5. Access Profiles Team →",
     "crumbs": [
       "6. Robustness Checks"
     ]

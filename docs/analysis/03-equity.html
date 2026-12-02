@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Access by Income, Garages, and Housing Type – Public EV Charging Access in Philadelphia</title>
+<title>3. Income, Garages, and Housing – Public EV Charging Access in Philadelphia</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -64,8 +64,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../analysis/03-equity.html#grouping" rel="next">
-<link href="../analysis/02-access.html#sensitivity" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -74,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-91a8264090a54d7856e5c2c098883d7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-3f1f75a8333394f0399ea5529c9b76e4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -142,7 +140,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../analysis/03-equity.html">3. Income, Garages, Housing</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../analysis/03-equity.html">3. Income, Garages, and Housing</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -247,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../analysis/02-access.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2. Access to Charging</span></a>
+ <span class="menu-text">2. Access to Public Charging</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -288,7 +286,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../analysis/03-equity.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">3. Income, Garages, Housing</span></a>
+ <span class="menu-text">3. Income, Garages, and Housing</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -303,7 +301,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../analysis/03-equity.html#garage-income" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Garages and income</span></a>
+ <span class="menu-text">Garage availability and income</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -315,13 +313,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../analysis/03-equity.html#income-gap" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Income gap, few garages</span></a>
+ <span class="menu-text">Income gap among few-garage block groups</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../analysis/03-equity.html#distribution" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Distribution</span></a>
+ <span class="menu-text">Distribution by group</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -335,7 +333,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../analysis/04-opening-dates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Opening Dates</span></a>
+ <span class="menu-text">4. Station Opening Dates</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -350,7 +348,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../analysis/04-opening-dates.html#by-income" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stations by income</span></a>
+ <span class="menu-text">Stations by income group</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -368,7 +366,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../analysis/04-opening-dates.html#network" class="sidebar-item-text sidebar-link">
- <span class="menu-text">By network</span></a>
+ <span class="menu-text">By charging network</span></a>
   </div>
 </li>
       </ul>
@@ -478,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Access by Income, Garages, and Housing Type</h1>
+<h1 class="title">3. Income, Garages, and Housing</h1>
 </div>
 
 
@@ -495,7 +493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="5de2eb14" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:19:15.126994Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:19:15.126850Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:19:15.487051Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:19:15.486064Z&quot;}" data-execution_count="1">
+<div id="f56ebd9d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:46.599339Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:46.599206Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:47.123983Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:47.122557Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -520,7 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="garage-income" class="level2">
 <h2 class="anchored" data-anchor-id="garage-income">Garage availability and income</h2>
-<div id="de87fe85" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:19:15.488785Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:19:15.488541Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:19:15.581450Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:19:15.580550Z&quot;}" data-execution_count="2">
+<div id="0d7a570c" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:47.126464Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:47.126094Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:47.211660Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:47.210503Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
@@ -536,7 +534,7 @@ Lower income     613
 NaN               17</code></pre>
 </div>
 </div>
-<div id="24daaffc" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:19:15.583066Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:19:15.582881Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:19:15.598477Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:19:15.597288Z&quot;}" data-execution_count="3">
+<div id="7a10f2f2" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:47.213450Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:47.213259Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:47.230084Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:47.229083Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"garage_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -612,7 +610,7 @@ NaN               17</code></pre>
 </section>
 <section id="housing-income" class="level2">
 <h2 class="anchored" data-anchor-id="housing-income">Housing type and income</h2>
-<div id="4620d6d8" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:19:15.600094Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:19:15.599890Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:19:15.612916Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:19:15.612021Z&quot;}" data-execution_count="4">
+<div id="ee27703d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:47.231552Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:47.231386Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:47.243598Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:47.242844Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"attached_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -686,9 +684,9 @@ NaN               17</code></pre>
 <p>Lower-income block groups where most units are single-family attached have the longest median walk (2,320 m), and only 3% have a Level 2 port within 800 m, the lowest coverage of any group. The income gap itself is similar in both housing groups: 9 percentage points in coverage where attached housing is common and 10 where it is not, and 239 m versus 486 m in median walk. These results do not show that attached housing widens the income gap.</p>
 </section>
 <section id="income-gap" class="level2">
-<h2 class="anchored" data-anchor-id="income-gap">Income gap where few homes have a garage</h2>
+<h2 class="anchored" data-anchor-id="income-gap">Income gap among few-garage block groups</h2>
 <p>Mann-Whitney U tests compare lower- and higher-income block groups within the few-garage group.</p>
-<div id="da356733" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:19:15.614573Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:19:15.614400Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:19:16.193062Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:19:16.192235Z&quot;}" data-execution_count="5">
+<div id="d7e83d9d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:47.245126Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:47.244899Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:47.727671Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:47.726513Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
@@ -760,7 +758,7 @@ NaN               17</code></pre>
 </section>
 <section id="distribution" class="level2">
 <h2 class="anchored" data-anchor-id="distribution">Distribution by group</h2>
-<div id="989648b0" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:19:16.195047Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:19:16.194841Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:19:16.395291Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:19:16.393714Z&quot;}" data-execution_count="6">
+<div id="a815e2bb" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:47.729252Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:47.729075Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:47.885703Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:47.884825Z&quot;}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>))</span>
@@ -789,7 +787,7 @@ NaN               17</code></pre>
 <section id="group-map" class="level2">
 <h2 class="anchored" data-anchor-id="group-map">Map of groups</h2>
 <p>Warm colors mark block groups where few residential parcels have a garage; orange is the lower-income subset, the main focus of this study. Cool colors mark block groups with more garages.</p>
-<div id="e687318d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:19:16.397264Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:19:16.397067Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:19:16.751346Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:19:16.750400Z&quot;}" data-execution_count="7">
+<div id="1bb8815e" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:47.887527Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:47.887330Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:48.199316Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:48.198489Z&quot;}" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
@@ -808,6 +806,9 @@ NaN               17</code></pre>
 </figure>
 </div>
 </div>
+</div>
+<div class="page-nav">
+<p><a href="../analysis/02-access.html" class="nav-prev">← 2. Access to Public Charging</a> <a href="../analysis/04-opening-dates.html" class="nav-next">4. Station Opening Dates →</a></p>
 </div>
 
 
@@ -1231,18 +1232,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
 });
 </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="../analysis/02-access.html#sensitivity" class="pagination-link" aria-label="Sensitivity checks">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Sensitivity checks</span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="../analysis/03-equity.html#grouping" class="pagination-link" aria-label="Grouping method">
-        <span class="nav-page-text">Grouping method</span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 
 

@@ -53,3 +53,11 @@ thead th { background: #EAF6F3; color: $navy; }
 .team-role { color: #52606D; font-size: .95rem; margin: .3rem 0 .8rem; }
 .team-links a { margin: 0 .4rem; font-weight: 500; }
 @media (max-width: 768px) { .team-grid { grid-template-columns: 1fr; } }
+
+/* Page-to-page navigation (replaces Quarto's, which steps through sidebar anchors) */
+.page-nav { display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0 1rem;
+  padding-top: 1.2rem; border-top: 1px solid #E3E3E0; }
+.page-nav p { display: flex; justify-content: space-between; width: 100%; margin: 0; }
+.page-nav a { text-decoration: none; font-weight: 600; color: $navy; }
+.page-nav a:hover { color: $teal-dark; }
+.page-nav .nav-next { margin-left: auto; }

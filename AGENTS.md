@@ -28,7 +28,8 @@ CPLN 6720 / MUSA 5500 final project: access to public EV charging in Philadelphi
 11. **Writing style:** plain, concise English; no em dashes.
 12. **The income gap is about location.** Among few-garage block groups the raw gap (770 m, 20.6 pp) disappears among block groups at similar distance from City Hall. Do not describe it as an income effect within similar locations; describe it as lower-income, few-garage neighborhoods being farther from where chargers cluster.
 13. **Post hoc results stay labeled.** Scenario S3 (spot-check removals) is exploratory; the pre-registered rules are in `analysis/station_access_rules.md`.
-14. **Colors:** use the palette in `src/style.py`. Orange is reserved for the gap (lower-income, few-garage block groups and candidate areas).
+14. **Navigation stays in sync.** Page titles and `##` headings must match the sidebar labels in `_quarto.yml` exactly. Quarto's own page navigation is off because it steps through sidebar anchors; the previous/next links at the bottom of each page come from `src/page_nav.json`.
+15. **Colors:** use the palette in `src/style.py`. Orange is reserved for the gap (lower-income, few-garage block groups and candidate areas).
 
 ## Workflow
 1. `git pull` before starting.
