@@ -39,3 +39,10 @@ def group_summary(df, by, cols=("walk_l2_m", "l2_ports_800", "drive_dcfc_min")):
     out.insert(0, "n_blockgroups", g.size())
     out["share with L2 port within 800 m"] = g["l2_ports_800"].apply(lambda s: (s > 0).mean()).round(3)
     return out
+
+
+def fit_city(m, gdf):
+    """Zoom a folium map to the extent of a GeoDataFrame (e.g. the city's block groups)."""
+    minx, miny, maxx, maxy = gdf.to_crs(4326).total_bounds
+    m.fit_bounds([[miny, minx], [maxy, maxx]])
+    return m

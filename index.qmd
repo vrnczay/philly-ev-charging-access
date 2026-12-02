@@ -24,7 +24,7 @@ title-block-banner: true
 :::
 :::
 
-[Read the analysis →](analysis/01-data.ipynb){.btn-hero}
+[See the main finding →](#findings){.btn-hero}
 :::::
 ::::: {.column width="4%"}
 :::::
@@ -58,6 +58,8 @@ Do residents of lower-income areas with limited off-street parking face longer w
 ## Key findings {#findings}
 
 **Main result.** Among Philadelphia block groups where few residential parcels have a garage, lower-income block groups have a median walk to the nearest public Level 2 station about 770 m longer than higher-income ones (95% CI 404 to 1,104 m). The gap follows where these neighborhoods are rather than income itself: lower-income, few-garage block groups lie farther from Center City, where public chargers cluster, and among block groups at a similar distance from City Hall the gap is close to zero. Within the few-garage group, lower-income block groups face the longest walks, which points to where new public charging could help most.
+
+The median walk was 770 m longer. We also compared the share of block groups with a charger within an 800 m walk, which is the measure in the chart below:
 
 ![The coverage gap before and after comparing block groups in similar locations. Orange: raw difference; teal: estimates among block groups at similar distance from City Hall, density, and distance to major roads.](images/gap_adjustment.png){fig-alt="Dot-and-interval chart: raw coverage gap of minus 20.6 percentage points; stratified estimate plus 0.3 and regression estimate plus 2.4 percentage points, both with 95 percent intervals spanning zero."}
 

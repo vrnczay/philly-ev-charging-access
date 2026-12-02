@@ -495,7 +495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="5495477e" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:08:12.514173Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:08:12.513939Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:08:13.053474Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:08:13.052431Z&quot;}" data-execution_count="1">
+<div id="11611f4a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:14:47.756003Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:14:47.755733Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:14:48.244592Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:14:48.243356Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -507,7 +507,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> config <span class="im">import</span> PROCESSED</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> utils <span class="im">import</span> load_bg, load_stations, group_summary</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> utils <span class="im">import</span> load_bg, load_stations, group_summary, fit_city</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> style <span class="im">import</span> SEQ, SEQ5, TEAL, ORANGE, BLUE, NAVY, GROUP_COLORS, PROFILE_COLORS, INCOME_COLORS</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.float_format"</span>, <span class="st">"</span><span class="sc">{:,.2f}</span><span class="st">"</span>.<span class="bu">format</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -520,7 +520,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="garage-income" class="level2">
 <h2 class="anchored" data-anchor-id="garage-income">Garage availability and income</h2>
-<div id="41b43784" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:08:13.055706Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:08:13.055422Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:08:13.134177Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:08:13.132964Z&quot;}" data-execution_count="2">
+<div id="7a4d4000" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:14:48.246653Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:14:48.246401Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:14:48.349146Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:14:48.348248Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
@@ -536,7 +536,7 @@ Lower income     613
 NaN               17</code></pre>
 </div>
 </div>
-<div id="5cd10d4f" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:08:13.135687Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:08:13.135508Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:08:13.151584Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:08:13.150673Z&quot;}" data-execution_count="3">
+<div id="ea73749b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:14:48.351079Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:14:48.350854Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:14:48.369089Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:14:48.368059Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"garage_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -612,7 +612,7 @@ NaN               17</code></pre>
 </section>
 <section id="housing-income" class="level2">
 <h2 class="anchored" data-anchor-id="housing-income">Housing type and income</h2>
-<div id="c41d161b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:08:13.152913Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:08:13.152751Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:08:13.164212Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:08:13.163116Z&quot;}" data-execution_count="4">
+<div id="4893e4fe" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:14:48.371110Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:14:48.370916Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:14:48.384944Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:14:48.384126Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>group_summary(bg, [<span class="st">"attached_grp"</span>, <span class="st">"income_grp"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -688,7 +688,7 @@ NaN               17</code></pre>
 <section id="income-gap" class="level2">
 <h2 class="anchored" data-anchor-id="income-gap">Income gap where few homes have a garage</h2>
 <p>Mann-Whitney U tests compare lower- and higher-income block groups within the few-garage group.</p>
-<div id="8fea6a3d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:08:13.165680Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:08:13.165513Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:08:13.677285Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:08:13.676029Z&quot;}" data-execution_count="5">
+<div id="9f75518b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:14:48.386620Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:14:48.386433Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:14:48.910971Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:14:48.910268Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
@@ -760,7 +760,7 @@ NaN               17</code></pre>
 </section>
 <section id="distribution" class="level2">
 <h2 class="anchored" data-anchor-id="distribution">Distribution by group</h2>
-<div id="212989a5" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:08:13.679416Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:08:13.679203Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:08:13.935877Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:08:13.934211Z&quot;}" data-execution_count="6">
+<div id="1d77e0b3" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:14:48.913353Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:14:48.913147Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:14:49.106441Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:14:49.105220Z&quot;}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>))</span>
@@ -789,7 +789,7 @@ NaN               17</code></pre>
 <section id="group-map" class="level2">
 <h2 class="anchored" data-anchor-id="group-map">Map of groups</h2>
 <p>Warm colors mark block groups where few residential parcels have a garage; orange is the lower-income subset, the main focus of this study. Cool colors mark block groups with more garages.</p>
-<div id="c87a0fcc" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:08:13.937581Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:08:13.937421Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:08:14.207241Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:08:14.205998Z&quot;}" data-execution_count="7">
+<div id="59a83236" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:14:49.108211Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:14:49.108047Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:14:49.418733Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:14:49.418248Z&quot;}" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
