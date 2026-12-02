@@ -42,7 +42,27 @@ def group_summary(df, by, cols=("walk_l2_m", "l2_ports_800", "drive_dcfc_min")):
 
 
 def fit_city(m, gdf):
-    """Zoom a folium map to the extent of a GeoDataFrame (e.g. the city's block groups)."""
+    """Zoom a folium map to the extent of a GeoDataFrame (e.g. the city's block groups).
+
+    The fit is repeated after the page loads and on resize, because maps embedded in
+    a web page can initialize before their container has its final size.
+    """
+    import folium
     minx, miny, maxx, maxy = gdf.to_crs(4326).total_bounds
-    m.fit_bounds([[miny, minx], [maxy, maxx]])
+    bounds = [[miny, minx], [maxy, maxx]]
+    m.fit_bounds(bounds)
+    name = m.get_name()
+    js = f"""
+    <script>
+    (function() {{
+      function refit() {{
+        if (typeof {name} === "undefined") return;
+        {name}.invalidateSize();
+        {name}.fitBounds({bounds});
+      }}
+      window.addEventListener("load", function() {{ setTimeout(refit, 200); setTimeout(refit, 1000); }});
+      window.addEventListener("resize", refit);
+    }})();
+    </script>"""
+    m.get_root().html.add_child(folium.Element(js))
     return m
