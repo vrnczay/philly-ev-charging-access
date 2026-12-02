@@ -115,7 +115,7 @@ CPLN 6720 / MUSA 5500 期末项目：费城公共电动车充电可达性
 ### 4.9 网站设计
 - 配色：深海军蓝 `#14213D`（顶栏、标题）、青绿 `#0F9D8A`（主色、距离色阶）、橙色 `#E8743B`（只用于"缺口"：低收入且车库少的组、候选区域），背景暖白 `#FBFAF7`。分组和聚类的分类色经过色盲安全检验（所有颜色两两可区分）。所有颜色定义在 `src/style.py` 和 `custom.scss`。
 - 首页：标题横幅、主题地图（步行距离 + 候选区域 + 站点）、3 张数字卡片、"Read the analysis"按钮。
-- 新增 Team 页：两人介绍和照片占位图（`images/photo-placeholder.svg`，换照片时替换 `team.qmd` 里的图片路径），Zhuosi 的项目和简介待补。分工暂不写。
+- Team 页：两人照片（`images/zhuosi.jpg`、`images/veronica.jpg`，已裁成圆形无白边）、Penn MCP Smart Cities 方向、GitHub 和 LinkedIn 链接。分工暂不写。
 
 
 ### 4.10 稳健性检验（站点可用性 + 地理调整）

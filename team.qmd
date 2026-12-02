@@ -4,27 +4,23 @@ title: "Team"
 
 ::: {.team-grid}
 ::: {.team-card}
-![](images/photo-placeholder.svg){fig-alt="Photo placeholder"}
+![](images/zhuosi.jpg){fig-alt="Photo of Zhuosi Yang"}
 
 [Zhuosi Yang]{.team-name}
 
-[[Program], University of Pennsylvania]{.team-role}
+[Master of City Planning, Smart Cities concentration, University of Pennsylvania]{.team-role}
 
-Short bio placeholder: research interests and background.
-
-[[GitHub](https://github.com/ZhuosiYang-01)]{.team-links}
+[[GitHub](https://github.com/ZhuosiYang-01) [LinkedIn](https://www.linkedin.com/in/zhuosi-yang-a07324340/)]{.team-links}
 :::
 
 ::: {.team-card}
-![](images/photo-placeholder.svg){fig-alt="Photo placeholder"}
+![](images/veronica.jpg){fig-alt="Photo of Veronica Zheng"}
 
 [Veronica Zheng]{.team-name}
 
 [Master of City Planning, Smart Cities concentration, University of Pennsylvania]{.team-role}
 
-Background in geography and GIS (UC Santa Barbara).
-
-[[GitHub](https://github.com/vrnczay) [LinkedIn](https://www.linkedin.com/in/muyanzheng) [Portfolio](https://vrnczay.github.io/CPLN-5920-Portfolio)]{.team-links}
+[[GitHub](https://github.com/vrnczay) [LinkedIn](https://www.linkedin.com/in/muyanzheng)]{.team-links}
 :::
 :::
 
