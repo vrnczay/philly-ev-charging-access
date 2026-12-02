@@ -495,7 +495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="e0bff4a0" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:55.544366Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:55.544171Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:56.017366Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:56.015893Z&quot;}" data-execution_count="1">
+<div id="8a4ab034" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:02:44.947024Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:02:44.946879Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:02:45.468941Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:02:45.466993Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -520,7 +520,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="station-access" class="level2">
 <h2 class="anchored" data-anchor-id="station-access">Station access rules</h2>
 <p>Access hours and restrictions come from the Alternative Fuel Stations API (snapshot of 2026-12-01), matched by station ID to the 195 Level 2 stations in the main analysis.</p>
-<div id="1f66f2d8" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:56.019968Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:56.019621Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:56.040781Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:56.039638Z&quot;}" data-execution_count="2">
+<div id="3238f668" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:02:45.471163Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:02:45.470852Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:02:45.490482Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:02:45.488868Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>acc <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"station_access.csv"</span>)</span>
@@ -570,7 +570,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="abdc6e36" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:56.043279Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:56.043035Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:56.053296Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:56.052058Z&quot;}" data-execution_count="3">
+<div id="a6c436da" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:02:45.492334Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:02:45.492127Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:02:45.503674Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:02:45.502758Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>acc[acc.access_category <span class="op">!=</span> <span class="st">"24/7 unrestricted"</span>][[<span class="st">"station_name"</span>, <span class="st">"ev_network"</span>, <span class="st">"l2_ports"</span>, <span class="st">"access_category"</span>, <span class="st">"access_note"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -710,7 +710,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Most stations (181 of 195) are listed as open 24 hours with no restriction. The 12 limited stations are mainly dealerships, Tesla-only hotel chargers, and garages with set hours. Every station that fails the J1772 connector rule is a Tesla-only station that is already excluded as limited, so scenario S2 is identical to S1.</p>
-<div id="c942e284" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:56.055795Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:56.055576Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:56.183178Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:56.182002Z&quot;}" data-execution_count="4">
+<div id="86935ed1" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:02:45.505204Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:02:45.505004Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:02:45.612655Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:02:45.611816Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
@@ -814,7 +814,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="spot-checks" class="level2">
 <h2 class="anchored" data-anchor-id="spot-checks">Spot checks of the nearest stations</h2>
 <p>A 24-hour listing describes opening hours only. We checked the six stations that are the nearest 24/7 option for the most few-garage block groups.</p>
-<div id="b3038406" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:56.185491Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:56.185235Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:56.196995Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:56.196161Z&quot;}" data-execution_count="5">
+<div id="b49efcf7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:02:45.614663Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:02:45.614413Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:02:45.623221Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:02:45.622430Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>near <span class="op">=</span> few.nearest_station_S1.value_counts().head(<span class="dv">6</span>).rename_axis(<span class="st">"id"</span>).reset_index(name<span class="op">=</span><span class="st">"few-garage block groups served"</span>)</span>
@@ -930,7 +930,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="adjusted" class="level2">
 <h2 class="anchored" data-anchor-id="adjusted">Comparing similar locations</h2>
 <p>Within few-garage block groups, lower-income block groups sit farther from Center City and at lower residential density:</p>
-<div id="62a21614" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:56.199144Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:56.198996Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:56.213777Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:56.212225Z&quot;}" data-execution_count="6">
+<div id="09d5be9f" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:02:45.624941Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:02:45.624778Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:02:45.640934Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:02:45.639983Z&quot;}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_covariates.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
@@ -988,7 +988,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>We estimate the gap two ways. <strong>Stratification</strong> places block groups in 27 cells by terciles of distance to City Hall, residential density, and distance to a major road, compares income groups within each cell, and averages the differences (weighted by lower-income block groups). <strong>Regression</strong> controls for the same three variables plus attached housing share. Confidence intervals come from 1,000 bootstrap samples that resample whole tracts, since block groups in a tract share one income estimate.</p>
-<div id="ed39f42c" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:56.215433Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:56.215260Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:41:03.933476Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:41:03.932535Z&quot;}" data-execution_count="7">
+<div id="6fea0301" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:02:45.642567Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:02:45.642400Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:03:55.065208Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:03:55.064172Z&quot;}" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
@@ -1094,21 +1094,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Coverage gaps are in percentage points and walk gaps in meters (lower minus higher income). The raw coverage gap of 20.6 points (95% CI 9.7 to 31.1) and the raw median walk gap of 770 m (95% CI 404 to 1,104) shrink to about zero among similar locations: the stratified coverage gap is 0.3 points and the regression estimate 2.4 points, both with intervals spanning zero.</p>
-<p>Which control matters? Adding one control at a time shows that distance to City Hall alone removes the gap:</p>
-<div id="57cb94cf" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:41:03.935348Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:41:03.935156Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:41:03.975324Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:41:03.974228Z&quot;}" data-execution_count="8">
+<div id="bf038f4e" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:03:55.067193Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:03:55.066941Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:03:55.320411Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:03:55.318925Z&quot;}" data-execution_count="8">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f, lab <span class="kw">in</span> [(<span class="st">"log_cc"</span>, <span class="st">"Distance to City Hall"</span>), (<span class="st">"log_dens"</span>, <span class="st">"Residential density"</span>),</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>               (<span class="st">"log_road"</span>, <span class="st">"Distance to major road"</span>), (<span class="st">"attached_share"</span>, <span class="st">"Attached share"</span>)]:</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> smf.ols(<span class="ss">f"any800 ~ lower + </span><span class="sc">{</span>f<span class="sc">}</span><span class="ss">"</span>, d).fit(cov_type<span class="op">=</span><span class="st">"cluster"</span>, cov_kwds<span class="op">=</span>{<span class="st">"groups"</span>: d.tract_geoid})</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    ci <span class="op">=</span> m.conf_int().loc[<span class="st">"lower"</span>] <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Control"</span>: lab, <span class="st">"Coverage gap (pp)"</span>: <span class="bu">round</span>(m.params[<span class="st">"lower"</span>] <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"95% CI low"</span>: <span class="bu">round</span>(ci[<span class="dv">0</span>], <span class="dv">1</span>), <span class="st">"95% CI high"</span>: <span class="bu">round</span>(ci[<span class="dv">1</span>], <span class="dv">1</span>)})</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Control"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> style <span class="im">import</span> TEAL, ORANGE, NAVY</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> [<span class="st">"Coverage gap, raw"</span>, <span class="st">"Coverage gap, stratified"</span>, <span class="st">"Coverage gap, regression"</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> [<span class="st">"Raw difference"</span>, <span class="st">"Similar locations</span><span class="ch">\n</span><span class="st">(stratified)"</span>, <span class="st">"Similar locations</span><span class="ch">\n</span><span class="st">(regression)"</span>]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> res.loc[rows]</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.4</span>))</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.arange(<span class="bu">len</span>(rows))[::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [ORANGE, TEAL, TEAL]</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> yi, (_, row), c <span class="kw">in</span> <span class="bu">zip</span>(y, r.iterrows(), colors):</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    ax.plot([row[<span class="st">"95% CI low"</span>], row[<span class="st">"95% CI high"</span>]], [yi, yi], color<span class="op">=</span>c, linewidth<span class="op">=</span><span class="fl">2.5</span>, solid_capstyle<span class="op">=</span><span class="st">"round"</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    ax.scatter(row[<span class="st">"Estimate"</span>], yi, s<span class="op">=</span><span class="dv">90</span>, color<span class="op">=</span>c, zorder<span class="op">=</span><span class="dv">3</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="ss">f"</span><span class="sc">{</span>row[<span class="st">'Estimate'</span>]<span class="sc">:+.1f}</span><span class="ss"> pp"</span>, (row[<span class="st">"Estimate"</span>], yi), xytext<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">11</span>), textcoords<span class="op">=</span><span class="st">"offset points"</span>,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>                ha<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span>NAVY, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"#9AA5B1"</span>, linewidth<span class="op">=</span><span class="dv">1</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>ax.set_yticks(y)<span class="op">;</span> ax.set_yticklabels(names, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Difference in share of block groups with a Level 2 port within 800 m</span><span class="ch">\n</span><span class="st">(lower minus higher income, percentage points; bars are 95% CIs)"</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">35</span>, <span class="dv">15</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="fl">0.6</span>, <span class="bu">len</span>(rows) <span class="op">-</span> <span class="fl">0.3</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>ax.spines[<span class="st">"left"</span>].set_visible(<span class="va">False</span>)<span class="op">;</span> ax.tick_params(axis<span class="op">=</span><span class="st">"y"</span>, length<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Among few-garage block groups, the income gap shrinks to about zero in similar locations"</span>, fontsize<span class="op">=</span><span class="dv">11</span>, loc<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> out <span class="kw">in</span> [Path.cwd().parent <span class="op">/</span> <span class="st">"images"</span> <span class="op">/</span> <span class="st">"gap_adjustment.png"</span>, Path.cwd().parent <span class="op">/</span> <span class="st">"outputs"</span> <span class="op">/</span> <span class="st">"figures"</span> <span class="op">/</span> <span class="st">"gap_adjustment.png"</span>]:</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    fig.savefig(out, dpi<span class="op">=</span><span class="dv">200</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06-robustness_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Coverage gaps are in percentage points and walk gaps in meters (lower minus higher income). The raw coverage gap of 20.6 points (95% CI 9.7 to 31.1) and the raw median walk gap of 770 m (95% CI 404 to 1,104) shrink to about zero among similar locations: the stratified coverage gap is 0.3 points and the regression estimate 2.4 points, both with intervals spanning zero.</p>
+<p>Which control matters? Adding one control at a time shows that distance to City Hall alone removes the gap:</p>
+<div id="691a5443" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:03:55.321941Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:03:55.321772Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:03:55.364018Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:03:55.363055Z&quot;}" data-execution_count="9">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f, lab <span class="kw">in</span> [(<span class="st">"log_cc"</span>, <span class="st">"Distance to City Hall"</span>), (<span class="st">"log_dens"</span>, <span class="st">"Residential density"</span>),</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>               (<span class="st">"log_road"</span>, <span class="st">"Distance to major road"</span>), (<span class="st">"attached_share"</span>, <span class="st">"Attached share"</span>)]:</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> smf.ols(<span class="ss">f"any800 ~ lower + </span><span class="sc">{</span>f<span class="sc">}</span><span class="ss">"</span>, d).fit(cov_type<span class="op">=</span><span class="st">"cluster"</span>, cov_kwds<span class="op">=</span>{<span class="st">"groups"</span>: d.tract_geoid})</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    ci <span class="op">=</span> m.conf_int().loc[<span class="st">"lower"</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Control"</span>: lab, <span class="st">"Coverage gap (pp)"</span>: <span class="bu">round</span>(m.params[<span class="st">"lower"</span>] <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"95% CI low"</span>: <span class="bu">round</span>(ci[<span class="dv">0</span>], <span class="dv">1</span>), <span class="st">"95% CI high"</span>: <span class="bu">round</span>(ci[<span class="dv">1</span>], <span class="dv">1</span>)})</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Control"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div>
 
 
@@ -1162,25 +1195,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="spatial" class="level2">
 <h2 class="anchored" data-anchor-id="spatial">Spatial autocorrelation</h2>
 <p>Neighboring block groups share nearby stations, so model errors may be spatially correlated. Moran’s I on regression residuals (six nearest neighbors, 999 permutations):</p>
-<div id="5dbd4239" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:41:03.977100Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:41:03.976918Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:41:04.431720Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:41:04.430811Z&quot;}" data-execution_count="9">
+<div id="624afeb3" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:03:55.365316Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:03:55.365073Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:03:55.904464Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:03:55.903818Z&quot;}" data-execution_count="10">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings, contextlib, io</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> libpysal.weights <span class="im">import</span> KNN</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> esda.moran <span class="im">import</span> Moran</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> spreg <span class="im">import</span> ML_Error</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>pts <span class="op">=</span> d.to_crs(<span class="dv">32618</span>)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> KNN.from_dataframe(pts.set_geometry(pts.centroid), k<span class="op">=</span><span class="dv">6</span>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>w.transform <span class="op">=</span> <span class="st">"r"</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lab, f <span class="kw">in</span> [(<span class="st">"Coverage, raw"</span>, <span class="st">"any800 ~ lower"</span>), (<span class="st">"Coverage, adjusted"</span>, <span class="ss">f"any800 ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>),</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>               (<span class="st">"Walk, raw"</span>, <span class="st">"walk_l2_m ~ lower"</span>), (<span class="st">"Walk, adjusted"</span>, <span class="ss">f"walk_l2_m ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>)]:</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    mi <span class="op">=</span> Moran(smf.ols(f, d).fit().resid.values, w, permutations<span class="op">=</span><span class="dv">999</span>)</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Model"</span>: lab, <span class="st">"Moran's I"</span>: <span class="bu">round</span>(mi.I, <span class="dv">3</span>), <span class="st">"p (permutation)"</span>: mi.p_sim})</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Model"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings, contextlib, io</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> libpysal.weights <span class="im">import</span> KNN</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> esda.moran <span class="im">import</span> Moran</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> spreg <span class="im">import</span> ML_Error</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>pts <span class="op">=</span> d.to_crs(<span class="dv">32618</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> KNN.from_dataframe(pts.set_geometry(pts.centroid), k<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>w.transform <span class="op">=</span> <span class="st">"r"</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lab, f <span class="kw">in</span> [(<span class="st">"Coverage, raw"</span>, <span class="st">"any800 ~ lower"</span>), (<span class="st">"Coverage, adjusted"</span>, <span class="ss">f"any800 ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>),</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>               (<span class="st">"Walk, raw"</span>, <span class="st">"walk_l2_m ~ lower"</span>), (<span class="st">"Walk, adjusted"</span>, <span class="ss">f"walk_l2_m ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>)]:</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    mi <span class="op">=</span> Moran(smf.ols(f, d).fit().resid.values, w, permutations<span class="op">=</span><span class="dv">999</span>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Model"</span>: lab, <span class="st">"Moran's I"</span>: <span class="bu">round</span>(mi.I, <span class="dv">3</span>), <span class="st">"p (permutation)"</span>: mi.p_sim})</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Model"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div>
 
 
@@ -1224,19 +1257,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="40cccb3e" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:41:04.433479Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:41:04.433277Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:41:04.745094Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:41:04.744083Z&quot;}" data-execution_count="10">
+<div id="dddce7ac" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:03:55.906297Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:03:55.906104Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:03:56.252136Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:03:56.250501Z&quot;}" data-execution_count="11">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> d[[<span class="st">"lower"</span>, <span class="st">"log_cc"</span>, <span class="st">"log_dens"</span>, <span class="st">"log_road"</span>, <span class="st">"attached_share"</span>]].values</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> y, lab <span class="kw">in</span> [(<span class="st">"any800"</span>, <span class="st">"Coverage (share, 0 to 1)"</span>), (<span class="st">"walk_l2_m"</span>, <span class="st">"Walk (m)"</span>)]:</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> contextlib.redirect_stdout(io.StringIO()):</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> ML_Error(d[[y]].values.astype(<span class="bu">float</span>), X, w<span class="op">=</span>w)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Outcome"</span>: lab, <span class="st">"Lower-income coefficient"</span>: <span class="bu">round</span>(m.betas[<span class="dv">1</span>][<span class="dv">0</span>], <span class="dv">3</span>),</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Std. error"</span>: <span class="bu">round</span>(m.std_err[<span class="dv">1</span>], <span class="dv">3</span>), <span class="st">"Spatial error parameter"</span>: <span class="bu">round</span>(m.lam, <span class="dv">3</span>)})</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Outcome"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> d[[<span class="st">"lower"</span>, <span class="st">"log_cc"</span>, <span class="st">"log_dens"</span>, <span class="st">"log_road"</span>, <span class="st">"attached_share"</span>]].values</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> y, lab <span class="kw">in</span> [(<span class="st">"any800"</span>, <span class="st">"Coverage (share, 0 to 1)"</span>), (<span class="st">"walk_l2_m"</span>, <span class="st">"Walk (m)"</span>)]:</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> contextlib.redirect_stdout(io.StringIO()):</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> ML_Error(d[[y]].values.astype(<span class="bu">float</span>), X, w<span class="op">=</span>w)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Outcome"</span>: lab, <span class="st">"Lower-income coefficient"</span>: <span class="bu">round</span>(m.betas[<span class="dv">1</span>][<span class="dv">0</span>], <span class="dv">3</span>),</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Std. error"</span>: <span class="bu">round</span>(m.std_err[<span class="dv">1</span>], <span class="dv">3</span>), <span class="st">"Spatial error parameter"</span>: <span class="bu">round</span>(m.lam, <span class="dv">3</span>)})</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Outcome"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="11">
 <div>
 
 

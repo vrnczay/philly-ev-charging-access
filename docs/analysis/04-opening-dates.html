@@ -57,7 +57,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -102,9 +102,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
-
-<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -495,7 +492,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="382be800" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:49.921205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:49.920958Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:50.413823Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:50.412447Z&quot;}" data-execution_count="1">
+<div id="3b3c42ee" class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -520,7 +517,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="by-income" class="level2">
 <h2 class="anchored" data-anchor-id="by-income">Stations by income group</h2>
-<div id="0fb7ffbd" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:50.415767Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:50.415500Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:50.541036Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:50.540086Z&quot;}" data-execution_count="2">
+<div id="f2d17b2f" class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> load_stations()</span>
@@ -537,65 +534,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                             l2_ports<span class="op">=</span>(<span class="st">"ev_level2_evse_num"</span>, <span class="st">"sum"</span>),</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>                             dcfc_ports<span class="op">=</span>(<span class="st">"ev_dc_fast_num"</span>, <span class="st">"sum"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="2">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">stations</th>
-<th data-quarto-table-cell-role="th">missing_date_share</th>
-<th data-quarto-table-cell-role="th">median_open</th>
-<th data-quarto-table-cell-role="th">l2_ports</th>
-<th data-quarto-table-cell-role="th">dcfc_ports</th>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">income_grp</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">Higher income</td>
-<td>114</td>
-<td>0.00</td>
-<td>2023-07-01</td>
-<td>236</td>
-<td>88</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">Income missing</td>
-<td>27</td>
-<td>0.00</td>
-<td>2023-02-01</td>
-<td>73</td>
-<td>32</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">Lower income</td>
-<td>41</td>
-<td>0.00</td>
-<td>2023-11-17</td>
-<td>77</td>
-<td>18</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
 </div>
 <p>Higher-income tracts hold 114 of the 182 stations inside the city, nearly three times as many as lower-income tracts (41). Another 27 stations sit in tracts without an income estimate. Every station has a recorded opening date.</p>
 </section>
 <section id="test" class="level2">
 <h2 class="anchored" data-anchor-id="test">Statistical test</h2>
-<div id="3693a053" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:50.542458Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:50.542302Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:50.978746Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:50.977960Z&quot;}" data-execution_count="3">
+<div id="efcfed1a" class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
@@ -605,114 +549,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Median opening date, lower income:  </span><span class="sc">{</span>lo<span class="sc">.</span>median()<span class="sc">:</span><span class="op">%</span>Y<span class="op">-%</span>m<span class="op">-%</span>d<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mann-Whitney p: </span><span class="sc">{</span>mannwhitneyu(lo.astype(<span class="st">'int64'</span>), hi.astype(<span class="st">'int64'</span>))<span class="sc">.</span>pvalue<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Median opening date, higher income: 2023-07-01
-Median opening date, lower income:  2023-11-17
-Mann-Whitney p: 0.009</code></pre>
-</div>
 </div>
 <p>Stations in higher-income tracts opened earlier: the median opening date is July 2023, compared with November 2023 in lower-income tracts (p = 0.009).</p>
 </section>
 <section id="timeline" class="level2">
 <h2 class="anchored" data-anchor-id="timeline">Cumulative openings</h2>
-<div id="af5ceabb" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:50.980499Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:50.980145Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:51.138386Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:51.137578Z&quot;}" data-execution_count="4">
+<div id="1fd1c690" class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cum <span class="op">=</span> (st.dropna(subset<span class="op">=</span>[<span class="st">"open_year"</span>])</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>         .groupby([<span class="st">"open_year"</span>, <span class="st">"income_grp"</span>]).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>).cumsum())</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"Lower income"</span>, <span class="st">"Higher income"</span>] <span class="cf">if</span> c <span class="kw">in</span> cum]</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> cum[cols].plot(marker<span class="op">=</span><span class="st">"o"</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>), color<span class="op">=</span>[INCOME_COLORS[c] <span class="cf">for</span> c <span class="kw">in</span> cols], linewidth<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Cumulative operating stations"</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"Recorded opening year"</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Currently operating stations by recorded opening year"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cum <span class="op">=</span> (st.dropna(subset<span class="op">=</span>[<span class="st">"open_year"</span>])</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>         .groupby([<span class="st">"open_year"</span>, <span class="st">"income_grp"</span>]).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>).cumsum())</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"Lower income"</span>, <span class="st">"Higher income"</span>] <span class="cf">if</span> c <span class="kw">in</span> cum]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> cum[cols].plot(marker<span class="op">=</span><span class="st">"o"</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>), color<span class="op">=</span>[INCOME_COLORS[c] <span class="cf">for</span> c <span class="kw">in</span> cols], linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Cumulative operating stations"</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"Recorded opening year"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Currently operating stations by recorded opening year"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="4">
-<pre><code>Text(0.5, 1.0, 'Currently operating stations by recorded opening year')</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="04-opening-dates_files/figure-html/cell-5-output-2.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
 </div>
 </section>
 <section id="network" class="level2">
 <h2 class="anchored" data-anchor-id="network">By charging network</h2>
 <p>ChargePoint accounts for most stations in both groups. Networks with at least five stations are shown.</p>
-<div id="7722beec" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-01T23:39:51.139869Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T23:39:51.139618Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T23:39:51.147818Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T23:39:51.146978Z&quot;}" data-execution_count="5">
+<div id="824ca2fe" class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>by_net <span class="op">=</span> st.groupby([<span class="st">"ev_network"</span>, <span class="st">"income_grp"</span>]).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>by_net[by_net.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&gt;=</span> <span class="dv">5</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>by_net <span class="op">=</span> st.groupby([<span class="st">"ev_network"</span>, <span class="st">"income_grp"</span>]).size().unstack(fill_value<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>by_net[by_net.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&gt;=</span> <span class="dv">5</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th">income_grp</th>
-<th data-quarto-table-cell-role="th">Higher income</th>
-<th data-quarto-table-cell-role="th">Income missing</th>
-<th data-quarto-table-cell-role="th">Lower income</th>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">ev_network</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">Blink Network</td>
-<td>6</td>
-<td>5</td>
-<td>6</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">ChargePoint Network</td>
-<td>73</td>
-<td>16</td>
-<td>29</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">Electrify America</td>
-<td>4</td>
-<td>1</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">FLASH</td>
-<td>14</td>
-<td>0</td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">Tesla</td>
-<td>4</td>
-<td>1</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">Tesla Destination</td>
-<td>3</td>
-<td>2</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">eVgo Network</td>
-<td>4</td>
-<td>0</td>
-<td>1</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
 </div>
 
 

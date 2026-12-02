@@ -133,6 +133,7 @@ CPLN 6720 / MUSA 5500 期末项目：费城公共电动车充电可达性
 - 政策含义：把充电扩展到中心以外才会缩小差距。
 - 新增数据和脚本：`scripts/05_access_sensitivity.py`、`scripts/06_geography_covariates.py`、`scripts/graph_to_npz.py`，`data/processed/station_access.csv`、`bg_access_scenarios.csv`、`bg_covariates.csv`。网站第 6 页"Robustness Checks"。
 - 额外依赖：`pip install statsmodels libpysal esda spreg`。
+- 关键图：`images/gap_adjustment.png`（也存于 `outputs/figures/`），800 m 覆盖率差距：原始 −20.6、分层 +0.3、回归 +2.4 个百分点，带 95% 置信区间。放在首页 Key findings，也建议作为 PPT 的核心结果页。
 
 ---
 
