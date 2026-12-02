@@ -38,6 +38,8 @@ website:
             href: index.qmd#policy
           - text: "Limitations"
             href: index.qmd#limitations
+          - text: "Repository"
+            href: index.qmd#repo
       - section: "1. Data"
         href: analysis/01-data.ipynb
         contents:
@@ -49,6 +51,8 @@ website:
             href: analysis/01-data.html#stations
           - text: "Neighborhood variables"
             href: analysis/01-data.html#variables
+          - text: "Data credits and tools"
+            href: analysis/01-data.html#credits
       - section: "2. Access to Public Charging"
         href: analysis/02-access.ipynb
         contents:

@@ -205,6 +205,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Limitations</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#repo" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repository</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -238,6 +244,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../analysis/01-data.html#variables" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Neighborhood variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#credits" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data credits and tools</span></a>
   </div>
 </li>
       </ul>
@@ -493,7 +505,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="4a4a9b8a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:54.646255Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:54.646007Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:55.073969Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:55.073152Z&quot;}" data-execution_count="1">
+<div id="62a6d460" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:25.432749Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:25.432583Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:25.909009Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:25.907851Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -518,7 +530,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="station-access" class="level2">
 <h2 class="anchored" data-anchor-id="station-access">Station access rules</h2>
 <p>Access hours and restrictions come from the Alternative Fuel Stations API (snapshot of 2026-12-01), matched by station ID to the 195 Level 2 stations in the main analysis.</p>
-<div id="8843c05a" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:55.076238Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:55.075947Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:55.092719Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:55.091531Z&quot;}" data-execution_count="2">
+<div id="67eb5689" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:25.911424Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:25.911125Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:25.929342Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:25.927824Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>acc <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"station_access.csv"</span>)</span>
@@ -568,7 +580,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="c78ad77f" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:55.094765Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:55.094581Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:55.104913Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:55.103613Z&quot;}" data-execution_count="3">
+<div id="c1d320a0" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:25.931397Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:25.931138Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:25.942698Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:25.941670Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>acc[acc.access_category <span class="op">!=</span> <span class="st">"24/7 unrestricted"</span>][[<span class="st">"station_name"</span>, <span class="st">"ev_network"</span>, <span class="st">"l2_ports"</span>, <span class="st">"access_category"</span>, <span class="st">"access_note"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -708,7 +720,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Most stations (181 of 195) are listed as open 24 hours with no restriction. The 12 limited stations are mainly dealerships, Tesla-only hotel chargers, and garages with set hours. Every station that fails the J1772 connector rule is a Tesla-only station that is already excluded as limited, so scenario S2 is identical to S1.</p>
-<div id="67abf079" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:55.107369Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:55.107146Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:55.272240Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:55.271320Z&quot;}" data-execution_count="4">
+<div id="341d76b0" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:25.944408Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:25.944178Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:26.100320Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:26.099284Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
@@ -812,7 +824,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="spot-checks" class="level2">
 <h2 class="anchored" data-anchor-id="spot-checks">Spot checks</h2>
 <p>A 24-hour listing describes opening hours only. We checked the six stations that are the nearest 24/7 option for the most few-garage block groups.</p>
-<div id="3167d41c" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:55.274271Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:55.274038Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:55.283627Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:55.282585Z&quot;}" data-execution_count="5">
+<div id="8936e2a5" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:26.102155Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:26.101961Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:26.113256Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:26.112094Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>near <span class="op">=</span> few.nearest_station_S1.value_counts().head(<span class="dv">6</span>).rename_axis(<span class="st">"id"</span>).reset_index(name<span class="op">=</span><span class="st">"few-garage block groups served"</span>)</span>
@@ -928,7 +940,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="adjusted" class="level2">
 <h2 class="anchored" data-anchor-id="adjusted">Similar locations</h2>
 <p>Within few-garage block groups, lower-income block groups sit farther from Center City and at lower residential density:</p>
-<div id="d1189fe3" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:55.285354Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:55.285186Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:34:55.301575Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:34:55.300937Z&quot;}" data-execution_count="6">
+<div id="afc221c4" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:26.115293Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:26.115083Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:26.132199Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:26.130532Z&quot;}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_covariates.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
@@ -986,7 +998,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>We estimate the gap two ways. <strong>Stratification</strong> places block groups in 27 cells by terciles of distance to City Hall, residential density, and distance to a major road, compares income groups within each cell, and averages the differences (weighted by lower-income block groups). <strong>Regression</strong> controls for the same three variables plus attached housing share. Confidence intervals come from 1,000 bootstrap samples that resample whole tracts, since block groups in a tract share one income estimate.</p>
-<div id="cf098d9d" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:34:55.303234Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:34:55.303049Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:35:58.397440Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:35:58.396149Z&quot;}" data-execution_count="7">
+<div id="71ac6bc8" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:26.134288Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:26.134018Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:36.605594Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:36.603951Z&quot;}" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
@@ -1092,7 +1104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="458d4669" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:35:58.400219Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:35:58.399875Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:35:58.679126Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:35:58.678636Z&quot;}" data-execution_count="8">
+<div id="e93a5a6b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:44:36.607783Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:44:36.607577Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:36.826713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:36.825488Z&quot;}" data-execution_count="8">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> style <span class="im">import</span> TEAL, ORANGE, NAVY</span>
@@ -1127,7 +1139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Coverage gaps are in percentage points and walk gaps in meters (lower minus higher income). The raw coverage gap of 20.6 points (95% CI 9.7 to 31.1) and the raw median walk gap of 770 m (95% CI 404 to 1,104) shrink to about zero among similar locations: the stratified coverage gap is 0.3 points and the regression estimate 2.4 points, both with intervals spanning zero.</p>
 <p>Which control matters? Adding one control at a time shows that distance to City Hall alone removes the gap:</p>
-<div id="5f728b35" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:35:58.681380Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:35:58.681233Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:35:58.718422Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:35:58.717486Z&quot;}" data-execution_count="9">
+<div id="6454ea67" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:44:36.828425Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:44:36.828228Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:36.872991Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:36.872098Z&quot;}" data-execution_count="9">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
@@ -1193,7 +1205,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="spatial" class="level2">
 <h2 class="anchored" data-anchor-id="spatial">Spatial autocorrelation</h2>
 <p>Neighboring block groups share nearby stations, so model errors may be spatially correlated. Moran’s I on regression residuals (six nearest neighbors, 999 permutations):</p>
-<div id="59052c65" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:35:58.720277Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:35:58.720048Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:35:59.198423Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:35:59.196770Z&quot;}" data-execution_count="10">
+<div id="88894434" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:44:36.874565Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:44:36.874392Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:37.419194Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:37.418368Z&quot;}" data-execution_count="10">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings, contextlib, io</span>
@@ -1255,7 +1267,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="e9810611" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:35:59.200579Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:35:59.200383Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:35:59.512243Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:35:59.511454Z&quot;}" data-execution_count="11">
+<div id="98b3812b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:44:37.421316Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:44:37.421068Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:37.712211Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:37.711343Z&quot;}" data-execution_count="11">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> d[[<span class="st">"lower"</span>, <span class="st">"log_cc"</span>, <span class="st">"log_dens"</span>, <span class="st">"log_road"</span>, <span class="st">"attached_share"</span>]].values</span>

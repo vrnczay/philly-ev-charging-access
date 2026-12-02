@@ -95,7 +95,7 @@ ChargePHL's public description does not lay out a formal method for choosing cha
 
 ## Repository {#repo}
 
-Code, notebooks, and processed data: [github.com/vrnczay/philly-ev-charging-access](https://github.com/vrnczay/philly-ev-charging-access)
+This project was completed for CPLN 6720 / MUSA 5500: Geospatial Data Science in Python at the University of Pennsylvania, Fall 2026. Code, notebooks, and processed data: [github.com/vrnczay/philly-ev-charging-access](https://github.com/vrnczay/philly-ev-charging-access)
 
 ::: {.page-nav}
 [1. Data →](analysis/01-data.ipynb){.nav-next}
