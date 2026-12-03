@@ -11,16 +11,16 @@ title-block-banner: true
 
 ::: {.stat-grid}
 ::: {.stat-card}
-[1.97 km]{.stat-num}
+[6,473 ft]{.stat-num}
 [median walk from a block group to the nearest public Level 2 station]{.stat-label}
 :::
 ::: {.stat-card .accent}
-[770 m]{.stat-num}
+[2,528 ft]{.stat-num}
 [longer median walk for lower-income, few-garage block groups, tied to distance from Center City]{.stat-label}
 :::
 ::: {.stat-card}
 [18.5%]{.stat-num}
-[of block groups have a Level 2 port within an 800 m walk]{.stat-label}
+[of block groups have a Level 2 port within a 2,625 ft (half-mile) walk]{.stat-label}
 :::
 :::
 
@@ -57,27 +57,27 @@ Do residents of lower-income areas with limited off-street parking face longer w
 
 ## Key findings {#findings}
 
-**Main result.** Among Philadelphia block groups where few residential parcels have a garage, lower-income block groups have a median walk to the nearest public Level 2 station about 770 m longer than higher-income ones (95% CI 404 to 1,104 m). The gap follows where these neighborhoods are rather than income itself: lower-income, few-garage block groups lie farther from Center City, where public chargers cluster, and among block groups at a similar distance from City Hall the gap is close to zero. Within the few-garage group, lower-income block groups face the longest walks, which points to where new public charging could help most.
+**Main result.** Among Philadelphia block groups where few residential parcels have a garage, lower-income block groups have a median walk to the nearest public Level 2 station about 2,528 ft longer than higher-income ones (95% CI 1,326 to 3,622 ft). The gap follows where these neighborhoods are rather than income itself: lower-income, few-garage block groups lie farther from Center City, where public chargers cluster, and among block groups at a similar distance from City Hall the gap is close to zero. Within the few-garage group, lower-income block groups face the longest walks, which points to where new public charging could help most.
 
-The median walk was 770 m longer. We also compared the share of block groups with a charger within an 800 m walk, which is the measure in the chart below:
+The median walk was 2,528 ft longer. We also compared the share of block groups with a charger within a 2,625 ft (half-mile) walk, which is the measure in the chart below:
 
 ![The coverage gap before and after comparing block groups in similar locations. Orange: raw difference; teal: estimates among block groups at similar distance from City Hall, density, and distance to major roads.](images/gap_adjustment.png){fig-alt="Dot-and-interval chart: raw coverage gap of minus 20.6 percentage points; stratified estimate plus 0.3 and regression estimate plus 2.4 percentage points, both with 95 percent intervals spanning zero."}
 
 Results cover 1,246 block groups with housing units, 195 public Level 2 stations, and 28 DC fast stations within one mile of the city. All measures are calculated once per block group, from its centroid.
 
-1. **Most block groups are not within walking distance of public Level 2 charging.** The median walk from a block group centroid to the nearest station is 1.97 km. For 61% of analyzed block groups the walk is more than a mile, and only 18.5% have any Level 2 port within 800 m.
+1. **Most block groups are not within walking distance of public Level 2 charging.** The median walk from a block group centroid to the nearest station is 6,473 ft (1.23 miles). For 61% of analyzed block groups the walk is more than a mile, and only 18.5% have any Level 2 port within 2,625 ft.
 
-2. **Among block groups with few garages, lower-income block groups are farther from charging.** Home charging may be more constrained in these areas. Lower-income block groups in this group have a median walk of 1,853 m, compared with 1,083 m in higher-income ones, and 17% have a Level 2 port within 800 m, compared with 38%. Both figures describe the same charging network, so they are two views of one gap rather than independent confirmations. The median drive to DC fast charging is also longer: 4.1 minutes compared with 2.3.
+2. **Among block groups with few garages, lower-income block groups are farther from charging.** Home charging may be more constrained in these areas. Lower-income block groups in this group have a median walk of 6,079 ft, compared with 3,552 ft in higher-income ones, and 17% have a Level 2 port within 2,625 ft, compared with 38%. Both figures describe the same charging network, so they are two views of one gap rather than independent confirmations. The median drive to DC fast charging is also longer: 4.1 minutes compared with 2.3.
 
-3. **Distance alone does not identify where alternatives are lacking.** Block groups with more garages are actually farther from public Level 2 charging (median 2.51 to 2.67 km), but many of their residents may be able to charge at home. Adding garage share separates places that are far from public charging from places that are far and also likely to have limited home charging.
+3. **Distance alone does not identify where alternatives are lacking.** Block groups with more garages are actually farther from public Level 2 charging (median 8,235 to 8,768 ft), but many of their residents may be able to charge at home. Adding garage share separates places that are far from public charging from places that are far and also likely to have limited home charging.
 
-4. **Lower-income block groups dominated by attached housing have the lowest coverage.** Only 3% have a Level 2 port within 800 m. The income gap itself is similar whether attached housing is common or not (9 and 10 percentage points in coverage), so the data do not show that attached housing widens the income gap.
+4. **Lower-income block groups dominated by attached housing have the lowest coverage.** Only 3% have a Level 2 port within 2,625 ft. The income gap itself is similar whether attached housing is common or not (9 and 10 percentage points in coverage), so the data do not show that attached housing widens the income gap.
 
-5. **The gap holds under stricter station rules, and location explains it.** Keeping only stations open 24 hours with no user restrictions leaves the gap unchanged (770 m; coverage gap 21.0 points). Spot checks of the nearest "24/7" stations found several with doubtful overnight public access, which, if anything, means the gap is understated. Comparing block groups at similar distance from City Hall, density, and distance to major roads reduces the coverage gap from 20.6 points to between 0.3 and 2.4 points, with confidence intervals spanning zero; a spatial error model gives the same result. Details on the [robustness page](analysis/06-robustness.ipynb).
+5. **The gap holds under stricter station rules, and location explains it.** Keeping only stations open 24 hours with no user restrictions leaves the gap unchanged (2,528 ft; coverage gap 21.0 points). Spot checks of the nearest "24/7" stations found several with doubtful overnight public access, which, if anything, means the gap is understated. Comparing block groups at similar distance from City Hall, density, and distance to major roads reduces the coverage gap from 20.6 points to between 0.3 and 2.4 points, with confidence intervals spanning zero; a spatial error model gives the same result. Details on the [robustness page](analysis/06-robustness.ipynb).
 
 6. **Stations in higher-income tracts tend to have opened earlier.** Among operating stations inside the city, the median recorded opening date is July 2023 in higher-income tracts and November 2023 in lower-income tracts. Every station has a recorded opening date. Closed stations are not in the inventory.
 
-7. **An exploratory typology flags candidate areas for review.** K-means groups block groups by the same access and neighborhood variables used above, so its profiles describe those variables rather than test the findings independently. One profile contains 434 block groups (about 224,000 housing units and about 122,000 households with a vehicle) where almost no parcels have a garage, most units are attached, tract income is the lowest of the five profiles, and the median walk to Level 2 charging is 2 km. These are areas worth reviewing first, not a definitive siting list.
+7. **An exploratory typology flags candidate areas for review.** K-means groups block groups by the same access and neighborhood variables used above, so its profiles describe those variables rather than test the findings independently. One profile contains 434 block groups (about 224,000 housing units and about 122,000 households with a vehicle) where almost no parcels have a garage, most units are attached, tract income is the lowest of the five profiles, and the median walk to Level 2 charging is 6,602 ft (1.25 miles). These are areas worth reviewing first, not a definitive siting list.
 
 ## Policy relevance {#policy}
 

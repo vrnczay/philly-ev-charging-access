@@ -25,8 +25,8 @@ CPLN 6720 / MUSA 5500 final project: access to public EV charging in Philadelphi
 8. **No vehicle means no charging need.** Use households with a vehicle, not the share without one, to describe potential demand.
 9. **ChargePHL:** describe it as introduced in City Council in April 2026; do not say it has passed unless a source confirms it.
 10. **Cite outside facts** with a link to the source.
-11. **Writing style:** plain, concise English; no em dashes.
-12. **The income gap is about location.** Among few-garage block groups the raw gap (770 m, 20.6 pp) disappears among block groups at similar distance from City Hall. Do not describe it as an income effect within similar locations; describe it as lower-income, few-garage neighborhoods being farther from where chargers cluster.
+11. **Writing style:** plain, concise English; no em dashes. **Units:** the website reports walking distances in feet and longer distances in miles (`src/utils.py` adds `walk_l2_ft`, `drive_dcfc_mi`). Analysis thresholds stay in meters internally (400/800/1,200 m = 1,312/2,625/3,937 ft).
+12. **The income gap is about location.** Among few-garage block groups the raw gap (2,528 ft / 770 m, 20.6 pp) disappears among block groups at similar distance from City Hall. Do not describe it as an income effect within similar locations; describe it as lower-income, few-garage neighborhoods being farther from where chargers cluster.
 13. **Post hoc results stay labeled.** Scenario S3 (spot-check removals) is exploratory; the pre-registered rules are in `analysis/station_access_rules.md`.
 14. **Navigation stays in sync.** Page titles and `##` headings must match the sidebar labels in `_quarto.yml` exactly. Quarto's own page navigation is off because it steps through sidebar anchors; the previous/next links at the bottom of each page come from `src/page_nav.json`.
 15. **Colors:** use the palette in `src/style.py`. Orange is reserved for the gap (lower-income, few-garage block groups and candidate areas).

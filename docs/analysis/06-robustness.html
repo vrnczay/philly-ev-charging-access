@@ -505,7 +505,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="62a6d460" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:25.432749Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:25.432583Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:25.909009Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:25.907851Z&quot;}" data-execution_count="1">
+<div id="2d3ea23e" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:06:53.479669Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:06:53.479507Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:06:53.900831Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:06:53.899785Z&quot;}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -530,7 +530,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="station-access" class="level2">
 <h2 class="anchored" data-anchor-id="station-access">Station access rules</h2>
 <p>Access hours and restrictions come from the Alternative Fuel Stations API (snapshot of 2026-12-01), matched by station ID to the 195 Level 2 stations in the main analysis.</p>
-<div id="67eb5689" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:25.911424Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:25.911125Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:25.929342Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:25.927824Z&quot;}" data-execution_count="2">
+<div id="0b7dad50" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:06:53.903141Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:06:53.902843Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:06:53.919100Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:06:53.918271Z&quot;}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>acc <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"station_access.csv"</span>)</span>
@@ -580,7 +580,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="c1d320a0" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:25.931397Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:25.931138Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:25.942698Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:25.941670Z&quot;}" data-execution_count="3">
+<div id="ca0db0a7" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:06:53.920604Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:06:53.920436Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:06:53.928042Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:06:53.927101Z&quot;}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>acc[acc.access_category <span class="op">!=</span> <span class="st">"24/7 unrestricted"</span>][[<span class="st">"station_name"</span>, <span class="st">"ev_network"</span>, <span class="st">"l2_ports"</span>, <span class="st">"access_category"</span>, <span class="st">"access_note"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -720,27 +720,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Most stations (181 of 195) are listed as open 24 hours with no restriction. The 12 limited stations are mainly dealerships, Tesla-only hotel chargers, and garages with set hours. Every station that fails the J1772 connector rule is a Tesla-only station that is already excluded as limited, so scenario S2 is identical to S1.</p>
-<div id="341d76b0" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:25.944408Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:25.944178Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:26.100320Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:26.099284Z&quot;}" data-execution_count="4">
+<div id="980b31c6" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:06:53.929275Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:06:53.929138Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:06:54.031346Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:06:54.030705Z&quot;}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sc <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_access_scenarios.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> bg.merge(sc, on<span class="op">=</span><span class="st">"GEOID"</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>few <span class="op">=</span> b[(b.garage_grp <span class="op">==</span> <span class="st">"Few garages"</span>) <span class="op">&amp;</span> b.income_grp.notna()]</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> {<span class="st">"S0"</span>: <span class="st">"All public Level 2 (baseline)"</span>, <span class="st">"S1"</span>: <span class="st">"24/7 and unrestricted"</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>          <span class="st">"S1u"</span>: <span class="st">"24/7 plus unknown hours"</span>, <span class="st">"S2"</span>: <span class="st">"24/7, unrestricted, J1772"</span>,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>          <span class="st">"S3"</span>: <span class="st">"S1 minus spot-check failures (post hoc)"</span>}</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s, lab <span class="kw">in</span> labels.items():</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> few[few.income_grp <span class="op">==</span> <span class="st">"Lower income"</span>], few[few.income_grp <span class="op">==</span> <span class="st">"Higher income"</span>]</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Scenario"</span>: lab,</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Median walk, lower income (m)"</span>: <span class="bu">round</span>(lo[<span class="ss">f"walk_l2_m_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>].median()),</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Median walk, higher income (m)"</span>: <span class="bu">round</span>(hi[<span class="ss">f"walk_l2_m_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>].median()),</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Walk gap (m)"</span>: <span class="bu">round</span>(lo[<span class="ss">f"walk_l2_m_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>].median() <span class="op">-</span> hi[<span class="ss">f"walk_l2_m_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>].median()),</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Port within 800 m, lower (%)"</span>: <span class="bu">round</span>((lo[<span class="ss">f"l2_ports_800_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).mean() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Port within 800 m, higher (%)"</span>: <span class="bu">round</span>((hi[<span class="ss">f"l2_ports_800_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).mean() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Coverage gap (pp)"</span>: <span class="bu">round</span>(((lo[<span class="ss">f"l2_ports_800_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).mean() <span class="op">-</span> (hi[<span class="ss">f"l2_ports_800_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).mean()) <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>)})</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Scenario"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>FT <span class="op">=</span> <span class="fl">3.28084</span>  <span class="co"># feet per meter</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>bg <span class="op">=</span> load_bg()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>sc <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_access_scenarios.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> bg.merge(sc, on<span class="op">=</span><span class="st">"GEOID"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>few <span class="op">=</span> b[(b.garage_grp <span class="op">==</span> <span class="st">"Few garages"</span>) <span class="op">&amp;</span> b.income_grp.notna()]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> {<span class="st">"S0"</span>: <span class="st">"All public Level 2 (baseline)"</span>, <span class="st">"S1"</span>: <span class="st">"24/7 and unrestricted"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>          <span class="st">"S1u"</span>: <span class="st">"24/7 plus unknown hours"</span>, <span class="st">"S2"</span>: <span class="st">"24/7, unrestricted, J1772"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>          <span class="st">"S3"</span>: <span class="st">"S1 minus spot-check failures (post hoc)"</span>}</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s, lab <span class="kw">in</span> labels.items():</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> few[few.income_grp <span class="op">==</span> <span class="st">"Lower income"</span>], few[few.income_grp <span class="op">==</span> <span class="st">"Higher income"</span>]</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Scenario"</span>: lab,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Median walk, lower income (ft)"</span>: <span class="bu">round</span>(lo[<span class="ss">f"walk_l2_m_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>].median() <span class="op">*</span> FT),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Median walk, higher income (ft)"</span>: <span class="bu">round</span>(hi[<span class="ss">f"walk_l2_m_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>].median() <span class="op">*</span> FT),</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Walk gap (ft)"</span>: <span class="bu">round</span>((lo[<span class="ss">f"walk_l2_m_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>].median() <span class="op">-</span> hi[<span class="ss">f"walk_l2_m_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>].median()) <span class="op">*</span> FT),</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Port within 2,625 ft, lower (%)"</span>: <span class="bu">round</span>((lo[<span class="ss">f"l2_ports_800_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).mean() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Port within 2,625 ft, higher (%)"</span>: <span class="bu">round</span>((hi[<span class="ss">f"l2_ports_800_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).mean() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Coverage gap (pp)"</span>: <span class="bu">round</span>(((lo[<span class="ss">f"l2_ports_800_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).mean() <span class="op">-</span> (hi[<span class="ss">f"l2_ports_800_</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">"</span>] <span class="op">&gt;</span> <span class="dv">0</span>).mean()) <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>)})</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Scenario"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
@@ -750,11 +751,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Median walk, lower income (m)</th>
-<th data-quarto-table-cell-role="th">Median walk, higher income (m)</th>
-<th data-quarto-table-cell-role="th">Walk gap (m)</th>
-<th data-quarto-table-cell-role="th">Port within 800 m, lower (%)</th>
-<th data-quarto-table-cell-role="th">Port within 800 m, higher (%)</th>
+<th data-quarto-table-cell-role="th">Median walk, lower income (ft)</th>
+<th data-quarto-table-cell-role="th">Median walk, higher income (ft)</th>
+<th data-quarto-table-cell-role="th">Walk gap (ft)</th>
+<th data-quarto-table-cell-role="th">Port within 2,625 ft, lower (%)</th>
+<th data-quarto-table-cell-role="th">Port within 2,625 ft, higher (%)</th>
 <th data-quarto-table-cell-role="th">Coverage gap (pp)</th>
 </tr>
 <tr class="even">
@@ -770,45 +771,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">All public Level 2 (baseline)</td>
-<td>1853</td>
-<td>1083</td>
-<td>770</td>
+<td>6079</td>
+<td>3552</td>
+<td>2528</td>
 <td>17.00</td>
 <td>37.60</td>
 <td>-20.60</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">24/7 and unrestricted</td>
-<td>1853</td>
-<td>1083</td>
-<td>770</td>
+<td>6079</td>
+<td>3552</td>
+<td>2528</td>
 <td>16.20</td>
 <td>37.20</td>
 <td>-21.00</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">24/7 plus unknown hours</td>
-<td>1853</td>
-<td>1083</td>
-<td>770</td>
+<td>6079</td>
+<td>3552</td>
+<td>2528</td>
 <td>16.20</td>
 <td>37.20</td>
 <td>-21.00</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">24/7, unrestricted, J1772</td>
-<td>1853</td>
-<td>1083</td>
-<td>770</td>
+<td>6079</td>
+<td>3552</td>
+<td>2528</td>
 <td>16.20</td>
 <td>37.20</td>
 <td>-21.00</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">S1 minus spot-check failures (post hoc)</td>
-<td>2184</td>
-<td>1192</td>
-<td>992</td>
+<td>7167</td>
+<td>3912</td>
+<td>3254</td>
 <td>13.70</td>
 <td>35.70</td>
 <td>-22.00</td>
@@ -819,12 +820,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Under the pre-registered rules the gap barely moves: the median walk gap stays at 770 m and the coverage gap goes from 20.6 to 21.0 percentage points. Removing limited stations mainly lengthens walks in parts of the Far Northeast that relied on dealership chargers, which are mostly block groups with more garages.</p>
+<p>Under the pre-registered rules the gap barely moves: the median walk gap stays at 2,528 ft and the coverage gap goes from 20.6 to 21.0 percentage points. Removing limited stations mainly lengthens walks in parts of the Far Northeast that relied on dealership chargers, which are mostly block groups with more garages.</p>
 </section>
 <section id="spot-checks" class="level2">
 <h2 class="anchored" data-anchor-id="spot-checks">Spot checks</h2>
 <p>A 24-hour listing describes opening hours only. We checked the six stations that are the nearest 24/7 option for the most few-garage block groups.</p>
-<div id="8936e2a5" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:26.102155Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:26.101961Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:26.113256Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:26.112094Z&quot;}" data-execution_count="5">
+<div id="25ee682f" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:06:54.033292Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:06:54.033125Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:06:54.041590Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:06:54.040720Z&quot;}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>near <span class="op">=</span> few.nearest_station_S1.value_counts().head(<span class="dv">6</span>).rename_axis(<span class="st">"id"</span>).reset_index(name<span class="op">=</span><span class="st">"few-garage block groups served"</span>)</span>
@@ -935,12 +936,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Only one of the six clearly allows overnight public parking. As an exploratory check added after these findings, scenario S3 removes the three doubtful sites (Temple Carlisle West, Oxford Mills, Einstein). The walk gap widens to 992 m and the coverage gap to 22.0 points, because those sites were serving few-garage, lower-income areas. This suggests the baseline may understate how far these block groups are from charging they can actually use overnight; a full check of all stations would be needed to confirm it.</p>
+<p>Only one of the six clearly allows overnight public parking. As an exploratory check added after these findings, scenario S3 removes the three doubtful sites (Temple Carlisle West, Oxford Mills, Einstein). The walk gap widens to 3,255 ft and the coverage gap to 22.0 points, because those sites were serving few-garage, lower-income areas. This suggests the baseline may understate how far these block groups are from charging they can actually use overnight; a full check of all stations would be needed to confirm it.</p>
 </section>
 <section id="adjusted" class="level2">
 <h2 class="anchored" data-anchor-id="adjusted">Similar locations</h2>
 <p>Within few-garage block groups, lower-income block groups sit farther from Center City and at lower residential density:</p>
-<div id="afc221c4" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:26.115293Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:26.115083Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:43:26.132199Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:43:26.130532Z&quot;}" data-execution_count="6">
+<div id="133014f9" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:06:54.043205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:06:54.043004Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:06:54.058338Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:06:54.057527Z&quot;}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_covariates.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
@@ -951,9 +952,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"log_cc"</span>] <span class="op">=</span> np.log(d.dist_cityhall_m)</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"log_dens"</span>] <span class="op">=</span> np.log1p(d.res_density)</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"log_road"</span>] <span class="op">=</span> np.log1p(d.dist_major_road_m)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>d.groupby(<span class="st">"income_grp"</span>)[[<span class="st">"dist_cityhall_m"</span>, <span class="st">"res_density"</span>, <span class="st">"dist_major_road_m"</span>, <span class="st">"attached_share"</span>]].median().<span class="bu">round</span>(<span class="dv">2</span>).rename(</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>{<span class="st">"dist_cityhall_m"</span>: <span class="st">"Distance to City Hall (m)"</span>, <span class="st">"res_density"</span>: <span class="st">"Housing units per km²"</span>,</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>             <span class="st">"dist_major_road_m"</span>: <span class="st">"Distance to major road (m)"</span>, <span class="st">"attached_share"</span>: <span class="st">"Attached share"</span>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>tab <span class="op">=</span> d.groupby(<span class="st">"income_grp"</span>)[[<span class="st">"dist_cityhall_m"</span>, <span class="st">"res_density"</span>, <span class="st">"dist_major_road_m"</span>, <span class="st">"attached_share"</span>]].median()</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"Distance to City Hall (mi)"</span>: (tab.dist_cityhall_m <span class="op">/</span> <span class="fl">1609.344</span>).<span class="bu">round</span>(<span class="dv">1</span>),</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Housing units per sq mi"</span>: (tab.res_density <span class="op">*</span> <span class="fl">2.58999</span>).<span class="bu">round</span>(<span class="dv">0</span>),</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Distance to major road (ft)"</span>: (tab.dist_major_road_m <span class="op">*</span> <span class="fl">3.28084</span>).<span class="bu">round</span>(<span class="dv">0</span>),</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Attached share"</span>: tab.attached_share.<span class="bu">round</span>(<span class="dv">2</span>)})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
@@ -963,9 +966,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Distance to City Hall (m)</th>
-<th data-quarto-table-cell-role="th">Housing units per km²</th>
-<th data-quarto-table-cell-role="th">Distance to major road (m)</th>
+<th data-quarto-table-cell-role="th">Distance to City Hall (mi)</th>
+<th data-quarto-table-cell-role="th">Housing units per sq mi</th>
+<th data-quarto-table-cell-role="th">Distance to major road (ft)</th>
 <th data-quarto-table-cell-role="th">Attached share</th>
 </tr>
 <tr class="even">
@@ -979,16 +982,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">Higher income</td>
-<td>3,222.47</td>
-<td>5,902.18</td>
-<td>223.09</td>
+<td>2.00</td>
+<td>15,287.00</td>
+<td>732.00</td>
 <td>0.61</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">Lower income</td>
-<td>5,878.33</td>
-<td>4,402.06</td>
-<td>273.41</td>
+<td>3.70</td>
+<td>11,401.00</td>
+<td>897.00</td>
 <td>0.72</td>
 </tr>
 </tbody>
@@ -998,7 +1001,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>We estimate the gap two ways. <strong>Stratification</strong> places block groups in 27 cells by terciles of distance to City Hall, residential density, and distance to a major road, compares income groups within each cell, and averages the differences (weighted by lower-income block groups). <strong>Regression</strong> controls for the same three variables plus attached housing share. Confidence intervals come from 1,000 bootstrap samples that resample whole tracts, since block groups in a tract share one income estimate.</p>
-<div id="71ac6bc8" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:43:26.134288Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:43:26.134018Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:36.605594Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:36.603951Z&quot;}" data-execution_count="7">
+<div id="91fd6e39" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:06:54.059744Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:06:54.059583Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:07:53.536385Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:07:53.535572Z&quot;}" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
@@ -1010,20 +1013,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    lo, hi <span class="op">=</span> df[df.lower <span class="op">==</span> <span class="dv">1</span>], df[df.lower <span class="op">==</span> <span class="dv">0</span>]</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> {<span class="st">"Coverage gap, raw"</span>: lo.any800.mean() <span class="op">-</span> hi.any800.mean(),</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Coverage gap, stratified"</span>: <span class="va">None</span>, <span class="st">"Coverage gap, regression"</span>: <span class="va">None</span>,</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Walk gap, raw median"</span>: lo.walk_l2_m.median() <span class="op">-</span> hi.walk_l2_m.median(),</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Walk gap, raw mean"</span>: lo.walk_l2_m.mean() <span class="op">-</span> hi.walk_l2_m.mean(),</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Walk gap, raw median"</span>: lo.walk_l2_ft.median() <span class="op">-</span> hi.walk_l2_ft.median(),</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Walk gap, raw mean"</span>: lo.walk_l2_ft.mean() <span class="op">-</span> hi.walk_l2_ft.mean(),</span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Walk gap, stratified"</span>: <span class="va">None</span>, <span class="st">"Walk gap, regression"</span>: <span class="va">None</span>}</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> []</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _, g <span class="kw">in</span> df.groupby(<span class="st">"stratum"</span>):</span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> g.lower.nunique() <span class="op">&lt;</span> <span class="dv">2</span>:</span>
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        a, b_ <span class="op">=</span> g[g.lower <span class="op">==</span> <span class="dv">1</span>], g[g.lower <span class="op">==</span> <span class="dv">0</span>]</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        r.append((a.any800.mean() <span class="op">-</span> b_.any800.mean(), a.walk_l2_m.mean() <span class="op">-</span> b_.walk_l2_m.mean(), <span class="bu">len</span>(a)))</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        r.append((a.any800.mean() <span class="op">-</span> b_.any800.mean(), a.walk_l2_ft.mean() <span class="op">-</span> b_.walk_l2_ft.mean(), <span class="bu">len</span>(a)))</span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> np.array(r)</span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">"Coverage gap, stratified"</span>] <span class="op">=</span> (r[:, <span class="dv">0</span>] <span class="op">*</span> r[:, <span class="dv">2</span>]).<span class="bu">sum</span>() <span class="op">/</span> r[:, <span class="dv">2</span>].<span class="bu">sum</span>()</span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">"Walk gap, stratified"</span>] <span class="op">=</span> (r[:, <span class="dv">1</span>] <span class="op">*</span> r[:, <span class="dv">2</span>]).<span class="bu">sum</span>() <span class="op">/</span> r[:, <span class="dv">2</span>].<span class="bu">sum</span>()</span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">"Coverage gap, regression"</span>] <span class="op">=</span> smf.ols(<span class="ss">f"any800 ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>, df).fit().params[<span class="st">"lower"</span>]</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">"Walk gap, regression"</span>] <span class="op">=</span> smf.ols(<span class="ss">f"walk_l2_m ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>, df).fit().params[<span class="st">"lower"</span>]</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    out[<span class="st">"Walk gap, regression"</span>] <span class="op">=</span> smf.ols(<span class="ss">f"walk_l2_ft ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>, df).fit().params[<span class="st">"lower"</span>]</span>
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out</span>
 <span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>point <span class="op">=</span> estimates(d)</span>
@@ -1076,27 +1079,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">Walk gap, raw median</td>
-<td>770.50</td>
-<td>404.00</td>
-<td>1,103.90</td>
+<td>2,527.80</td>
+<td>1,325.60</td>
+<td>3,621.70</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">Walk gap, raw mean</td>
-<td>526.00</td>
-<td>283.90</td>
-<td>768.30</td>
+<td>1,725.80</td>
+<td>931.30</td>
+<td>2,520.60</td>
 </tr>
 <tr class="even">
 <td data-quarto-table-cell-role="th">Walk gap, stratified</td>
-<td>93.30</td>
-<td>-308.90</td>
-<td>393.30</td>
+<td>306.10</td>
+<td>-1,013.30</td>
+<td>1,290.50</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">Walk gap, regression</td>
-<td>0.10</td>
-<td>-252.30</td>
-<td>268.00</td>
+<td>0.40</td>
+<td>-827.70</td>
+<td>879.10</td>
 </tr>
 </tbody>
 </table>
@@ -1104,7 +1107,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="e93a5a6b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:44:36.607783Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:44:36.607577Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:36.826713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:36.825488Z&quot;}" data-execution_count="8">
+<div id="a86a30db" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:07:53.537910Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:07:53.537734Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:07:53.742512Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:07:53.741211Z&quot;}" data-execution_count="8">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> style <span class="im">import</span> TEAL, ORANGE, NAVY</span>
@@ -1121,7 +1124,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>                ha<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span>NAVY, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"#9AA5B1"</span>, linewidth<span class="op">=</span><span class="dv">1</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>ax.set_yticks(y)<span class="op">;</span> ax.set_yticklabels(names, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Difference in share of block groups with a Level 2 port within 800 m</span><span class="ch">\n</span><span class="st">(lower minus higher income, percentage points; bars are 95% CIs)"</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Difference in share of block groups with a Level 2 port within 2,625 ft</span><span class="ch">\n</span><span class="st">(lower minus higher income, percentage points; bars are 95% CIs)"</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">35</span>, <span class="dv">15</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="fl">0.6</span>, <span class="bu">len</span>(rows) <span class="op">-</span> <span class="fl">0.3</span>)</span>
 <span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>ax.spines[<span class="st">"left"</span>].set_visible(<span class="va">False</span>)<span class="op">;</span> ax.tick_params(axis<span class="op">=</span><span class="st">"y"</span>, length<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Among few-garage block groups, the income gap shrinks to about zero in similar locations"</span>, fontsize<span class="op">=</span><span class="dv">11</span>, loc<span class="op">=</span><span class="st">"left"</span>)</span>
@@ -1137,9 +1140,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Coverage gaps are in percentage points and walk gaps in meters (lower minus higher income). The raw coverage gap of 20.6 points (95% CI 9.7 to 31.1) and the raw median walk gap of 770 m (95% CI 404 to 1,104) shrink to about zero among similar locations: the stratified coverage gap is 0.3 points and the regression estimate 2.4 points, both with intervals spanning zero.</p>
+<p>Coverage gaps are in percentage points and walk gaps in feet (lower minus higher income). The raw coverage gap of 20.6 points (95% CI 9.7 to 31.1) and the raw median walk gap of 2,528 ft (95% CI 1,326 to 3,622) shrink to about zero among similar locations: the stratified coverage gap is 0.3 points and the regression estimate 2.4 points, both with intervals spanning zero.</p>
 <p>Which control matters? Adding one control at a time shows that distance to City Hall alone removes the gap:</p>
-<div id="6454ea67" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:44:36.828425Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:44:36.828228Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:36.872991Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:36.872098Z&quot;}" data-execution_count="9">
+<div id="3d887040" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:07:53.744746Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:07:53.744514Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:07:53.781150Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:07:53.780796Z&quot;}" data-execution_count="9">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
@@ -1205,7 +1208,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="spatial" class="level2">
 <h2 class="anchored" data-anchor-id="spatial">Spatial autocorrelation</h2>
 <p>Neighboring block groups share nearby stations, so model errors may be spatially correlated. Moran’s I on regression residuals (six nearest neighbors, 999 permutations):</p>
-<div id="88894434" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:44:36.874565Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:44:36.874392Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:37.419194Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:37.418368Z&quot;}" data-execution_count="10">
+<div id="1c61c9c0" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:07:53.783630Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:07:53.783419Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:07:54.204387Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:07:54.203335Z&quot;}" data-execution_count="10">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings, contextlib, io</span>
@@ -1218,7 +1221,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>w.transform <span class="op">=</span> <span class="st">"r"</span></span>
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lab, f <span class="kw">in</span> [(<span class="st">"Coverage, raw"</span>, <span class="st">"any800 ~ lower"</span>), (<span class="st">"Coverage, adjusted"</span>, <span class="ss">f"any800 ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>),</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>               (<span class="st">"Walk, raw"</span>, <span class="st">"walk_l2_m ~ lower"</span>), (<span class="st">"Walk, adjusted"</span>, <span class="ss">f"walk_l2_m ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>)]:</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>               (<span class="st">"Walk, raw"</span>, <span class="st">"walk_l2_ft ~ lower"</span>), (<span class="st">"Walk, adjusted"</span>, <span class="ss">f"walk_l2_ft ~ </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>)]:</span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    mi <span class="op">=</span> Moran(smf.ols(f, d).fit().resid.values, w, permutations<span class="op">=</span><span class="dv">999</span>)</span>
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Model"</span>: lab, <span class="st">"Moran's I"</span>: <span class="bu">round</span>(mi.I, <span class="dv">3</span>), <span class="st">"p (permutation)"</span>: mi.p_sim})</span>
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Model"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1267,12 +1270,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="98b3812b" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-02T00:44:37.421316Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-02T00:44:37.421068Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-02T00:44:37.712211Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-02T00:44:37.711343Z&quot;}" data-execution_count="11">
+<div id="cf04fb8f" class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:07:54.205522Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:07:54.205376Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:07:54.455799Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:07:54.455093Z&quot;}" data-execution_count="11">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> d[[<span class="st">"lower"</span>, <span class="st">"log_cc"</span>, <span class="st">"log_dens"</span>, <span class="st">"log_road"</span>, <span class="st">"attached_share"</span>]].values</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> y, lab <span class="kw">in</span> [(<span class="st">"any800"</span>, <span class="st">"Coverage (share, 0 to 1)"</span>), (<span class="st">"walk_l2_m"</span>, <span class="st">"Walk (m)"</span>)]:</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> y, lab <span class="kw">in</span> [(<span class="st">"any800"</span>, <span class="st">"Coverage (share, 0 to 1)"</span>), (<span class="st">"walk_l2_ft"</span>, <span class="st">"Walk (ft)"</span>)]:</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> contextlib.redirect_stdout(io.StringIO()):</span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> ML_Error(d[[y]].values.astype(<span class="bu">float</span>), X, w<span class="op">=</span>w)</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Outcome"</span>: lab, <span class="st">"Lower-income coefficient"</span>: <span class="bu">round</span>(m.betas[<span class="dv">1</span>][<span class="dv">0</span>], <span class="dv">3</span>),</span>
@@ -1306,9 +1309,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>0.78</td>
 </tr>
 <tr class="even">
-<td data-quarto-table-cell-role="th">Walk (m)</td>
-<td>19.54</td>
-<td>54.32</td>
+<td data-quarto-table-cell-role="th">Walk (ft)</td>
+<td>64.11</td>
+<td>178.21</td>
 <td>0.89</td>
 </tr>
 </tbody>

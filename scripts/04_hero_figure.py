@@ -30,7 +30,7 @@ st = load_stations()
 st = st[st.in_main_buffer & st.has_l2].to_crs(32618)
 city_hall = gpd.GeoSeries([Point(-75.1636, 39.9524)], crs=4326).to_crs(32618).iloc[0]
 
-labels = ["800 m or less", "800 m to 1 mile", "1 to 2 miles", "More than 2 miles"]
+labels = ["2,625 ft or less", "2,625 ft to 1 mile", "1 to 2 miles", "More than 2 miles"]
 teal4 = [to_hex(SEQ(x)) for x in (0.15, 0.45, 0.7, 0.95)]
 cls = pd.cut(bg.walk_l2_m, [0, 800, 1609, 3219, np.inf], labels=labels)
 

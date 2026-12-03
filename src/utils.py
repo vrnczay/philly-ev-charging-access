@@ -5,12 +5,20 @@ import pandas as pd
 
 from config import PROCESSED
 
+FT_PER_M = 3.28084
+M_PER_MI = 1609.344
+
 
 def load_bg(universe_only=True):
     """Block groups with access metrics and median-split groups."""
     bg = gpd.read_file(PROCESSED / "bg_access.geojson")
     if universe_only:
         bg = bg[bg.in_universe].copy()
+
+    # Display units: feet for walking distances, miles for driving distance
+    bg["walk_l2_ft"] = bg.walk_l2_m * FT_PER_M
+    bg["walk_l2_wide_ft"] = bg.walk_l2_wide_m * FT_PER_M
+    bg["drive_dcfc_mi"] = bg.drive_dcfc_m / M_PER_MI
 
     inc_med = bg.med_income.median()
     gar_med = bg.garage_share.median()
@@ -31,13 +39,13 @@ def load_stations():
     return st
 
 
-def group_summary(df, by, cols=("walk_l2_m", "l2_ports_800", "drive_dcfc_min")):
+def group_summary(df, by, cols=("walk_l2_ft", "l2_ports_800", "drive_dcfc_min")):
     """Median of access metrics and block group count per group."""
     g = df.groupby(by)
     out = g[list(cols)].median().round(1)
     out = out.rename(columns={c: f"{c} (median)" for c in cols})
     out.insert(0, "n_blockgroups", g.size())
-    out["share with L2 port within 800 m"] = g["l2_ports_800"].apply(lambda s: (s > 0).mean()).round(3)
+    out["share with L2 port within 2,625 ft"] = g["l2_ports_800"].apply(lambda s: (s > 0).mean()).round(3)
     return out
 
 
