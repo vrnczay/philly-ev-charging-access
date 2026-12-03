@@ -1,7 +1,8 @@
 """Build the home page hero map: walking distance to Level 2 (same classes as page 2),
-candidate areas outlined and hatched in orange, public Level 2 stations, and City Hall.
+public Level 2 stations, the first 100 need-targeted corridor sites (orange), and City Hall.
 
-Run after the notebooks (needs data/processed/bg_clusters.csv). Output: images/hero_map.png
+Run after scripts/07_need_supply_siting.py (needs data/processed/siting_sites.csv).
+Output: images/hero_map.png
 """
 import sys
 from pathlib import Path
@@ -21,11 +22,11 @@ from config import PROCESSED
 from utils import load_bg, load_stations
 from style import SEQ, ORANGE, NAVY
 
-plt.rcParams["hatch.linewidth"] = 0.8
 all_bg = load_bg(universe_only=False).to_crs(32618)
 bg = load_bg().to_crs(32618)
-cl = pd.read_csv(PROCESSED / "bg_clusters.csv", dtype={"GEOID": str})
-bg = bg.merge(cl[["GEOID", "profile"]], on="GEOID", how="left")
+ss = pd.read_csv(PROCESSED / "siting_sites.csv")
+ss = ss[(ss.rule == "Need-targeted, corridors") & (ss["rank"] <= 100)]
+new_sites = gpd.GeoDataFrame(geometry=gpd.points_from_xy(ss.lon, ss.lat), crs=4326).to_crs(32618)
 st = load_stations()
 st = st[st.in_main_buffer & st.has_l2].to_crs(32618)
 city_hall = gpd.GeoSeries([Point(-75.1636, 39.9524)], crs=4326).to_crs(32618).iloc[0]
@@ -38,9 +39,7 @@ fig, ax = plt.subplots(figsize=(7, 8.4))
 all_bg.plot(ax=ax, color="#ECECEA", edgecolor="white", linewidth=0.15)
 for lab, col in zip(labels, teal4):
     bg[cls == lab].plot(ax=ax, color=col, edgecolor="white", linewidth=0.15)
-cand = bg[bg.profile == "Far, few garages, lower income"]
-cand.plot(ax=ax, facecolor="none", edgecolor=ORANGE, hatch="////", linewidth=0)
-cand.dissolve().boundary.plot(ax=ax, color=ORANGE, linewidth=1.3)
+new_sites.plot(ax=ax, color=ORANGE, markersize=22, marker="D", edgecolor="white", linewidth=0.6, zorder=6)
 st.plot(ax=ax, color=NAVY, markersize=6, edgecolor="white", linewidth=0.4, zorder=5)
 ax.scatter(city_hall.x, city_hall.y, marker="*", s=260, color="#FFD23F", edgecolor=NAVY,
            linewidth=1.2, zorder=6)
@@ -52,7 +51,8 @@ minx, miny, maxx, maxy = all_bg.total_bounds
 ax.set_xlim(minx - 500, maxx + 500); ax.set_ylim(miny - 500, maxy + 500)
 ax.set_axis_off()
 handles = ([Patch(facecolor=c, label=f"Walk to Level 2: {l}") for l, c in zip(labels, teal4)]
-           + [Patch(facecolor="white", edgecolor=ORANGE, hatch="////", label="Candidate areas for review"),
+           + [Line2D([0], [0], marker="D", color="none", markerfacecolor=ORANGE, markeredgecolor="white",
+                     markersize=7, label="First 100 need-targeted sites"),
               Patch(facecolor="#ECECEA", label="Not analyzed (few or no homes)"),
               Line2D([0], [0], marker="o", color="none", markerfacecolor=NAVY, markeredgecolor="white",
                      markersize=6, label="Public Level 2 station"),

@@ -7,7 +7,9 @@ Website: https://vrnczay.github.io/philly-ev-charging-access
 Full workflow, decisions, and results: [PROJECT_WORKFLOW.md](PROJECT_WORKFLOW.md). Rules for AI assistants: [AGENTS.md](AGENTS.md)
 
 ## Question
-Do residents of lower-income areas with limited off-street parking face longer walks to the nearest public Level 2 charger? We also measure driving time to DC fast chargers and compare recorded opening dates of operating stations by tract income.
+Is public Level 2 charging located where home charging may be constrained, and which rule for siting new curbside chargers covers the most of that need for a given budget?
+
+Need is defined without charger locations (households with a vehicle on parcels without a garage). The existing network is tested against random and need-targeted placements of the same number of sites, and six siting rules (need-targeted, revenue-targeted, farthest-first, lowest-income-first, random) are compared on need covered, who benefits, and payback. We also measure driving time to DC fast chargers and compare opening dates of operating stations by tract income.
 
 ## Data
 | Source | Access | Use |
@@ -17,14 +19,16 @@ Do residents of lower-income areas with limited off-street parking face longer w
 | OPA property assessments | Carto SQL API | Garage spaces per residential parcel, aggregated to garage share |
 | TIGER/Line block groups | pygris | 1,338 block group boundaries |
 | OpenStreetMap | OSMnx | Walking and driving networks (city + 3.5 km buffer) |
+| Commercial corridors (City of Philadelphia) | Carto SQL API | 274 corridor boundaries, candidate locations for curbside sites |
 
 ## Repository
 ```
 proposal/                 project proposal (docx) and earlier draft
 run_pipeline.bat          runs scripts 01-03 in the `geospatial` conda env
-scripts/                  01 collect data, 02 build networks, 03 access metrics
+scripts/                  01 collect data, 02 build networks, 03 access metrics, 04 hero map,
+                          05 station access scenarios, 07 need, 2SFCA, benchmark, siting rules
 src/                      config.py (paths, parameters), utils.py (shared helpers)
-analysis/                 notebooks 01-05, rendered as website pages
+analysis/                 notebooks 01-06, rendered as website pages
 _quarto.yml, index.qmd    Quarto website config and home page (builds to docs/)
 data/raw/                 downloaded inputs: OPA records, OSM graphs (git-ignored)
 data/processed/           pipeline outputs used by the notebooks
@@ -37,5 +41,7 @@ archive/                  2026-11-17 data feasibility check, reference only
 ## Reproduce
 1. Put a Census API key in `census_key.txt` (git-ignored).
 2. Run `run_pipeline.bat` (or the three scripts in order) in the course `geospatial` environment.
-3. Run `scripts/graph_to_npz.py data/raw/walk_buffered.graphml data/raw/walk_buffered.npz`, then `scripts/05_access_sensitivity.py` and `scripts/06_geography_covariates.py`.
-4. Run the notebooks in `analysis/` (page 6 also needs `pip install statsmodels libpysal esda spreg`), then `quarto render`. The site builds to `docs/` for GitHub Pages.
+3. Run `scripts/graph_to_npz.py data/raw/walk_buffered.graphml data/raw/walk_buffered.npz`, then `scripts/05_access_sensitivity.py`, `scripts/07_need_supply_siting.py` (about one minute), and `scripts/04_hero_figure.py`.
+4. Run the notebooks in `analysis/`, then `quarto render`. The site builds to `docs/` for GitHub Pages.
+
+`scripts/06_geography_covariates.py` and `data/processed/bg_covariates.csv` belong to an earlier location adjustment that the site no longer uses (see page 6).

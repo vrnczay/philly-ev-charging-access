@@ -66,47 +66,53 @@ website:
             href: analysis/02-access.html#interactive
           - text: "Sensitivity checks"
             href: analysis/02-access.html#sensitivity
-      - section: "3. Income, Garages, and Housing"
-        href: analysis/03-equity.ipynb
+      - section: "3. Need and Supply"
+        href: analysis/03-need-supply.ipynb
         contents:
-          - text: "Grouping method"
-            href: analysis/03-equity.html#grouping
-          - text: "Garage availability and income"
-            href: analysis/03-equity.html#garage-income
-          - text: "Housing type and income"
-            href: analysis/03-equity.html#housing-income
-          - text: "Income gap among few-garage block groups"
-            href: analysis/03-equity.html#income-gap
-          - text: "Distribution by group"
-            href: analysis/03-equity.html#distribution
-          - text: "Map of groups"
-            href: analysis/03-equity.html#group-map
-      - section: "4. Station Opening Dates"
-        href: analysis/04-opening-dates.ipynb
+          - text: "Why a different question"
+            href: analysis/03-need-supply.html#why
+          - text: "Defining need"
+            href: analysis/03-need-supply.html#need
+          - text: "Where need is covered"
+            href: analysis/03-need-supply.html#coverage
+          - text: "Ports per household in need"
+            href: analysis/03-need-supply.html#ratio
+          - text: "Benchmark: does the network follow need?"
+            href: analysis/03-need-supply.html#benchmark
+          - text: "What this shows"
+            href: analysis/03-need-supply.html#takeaways
+      - section: "4. Siting under a Budget"
+        href: analysis/04-siting.ipynb
+        contents:
+          - text: "Siting rules"
+            href: analysis/04-siting.html#rules
+          - text: "Need covered by each rule"
+            href: analysis/04-siting.html#curves
+          - text: "Who benefits"
+            href: analysis/04-siting.html#who
+          - text: "Budget and payback"
+            href: analysis/04-siting.html#budget
+          - text: "Benefit versus revenue"
+            href: analysis/04-siting.html#tradeoff
+          - text: "Ranked corridors"
+            href: analysis/04-siting.html#ranking
+          - text: "Map of sites"
+            href: analysis/04-siting.html#map
+          - text: "Takeaways"
+            href: analysis/04-siting.html#takeaways
+      - section: "5. Station Opening Dates"
+        href: analysis/05-opening-dates.ipynb
         contents:
           - text: "Method"
-            href: analysis/04-opening-dates.html#method
+            href: analysis/05-opening-dates.html#method
           - text: "Stations by income group"
-            href: analysis/04-opening-dates.html#by-income
+            href: analysis/05-opening-dates.html#by-income
           - text: "Statistical test"
-            href: analysis/04-opening-dates.html#test
+            href: analysis/05-opening-dates.html#test
           - text: "Cumulative openings"
-            href: analysis/04-opening-dates.html#timeline
+            href: analysis/05-opening-dates.html#timeline
           - text: "By charging network"
-            href: analysis/04-opening-dates.html#network
-      - section: "5. Access Profiles"
-        href: analysis/05-clusters.ipynb
-        contents:
-          - text: "Features"
-            href: analysis/05-clusters.html#features
-          - text: "Choosing k"
-            href: analysis/05-clusters.html#choosing-k
-          - text: "Cluster profiles"
-            href: analysis/05-clusters.html#profiles
-          - text: "Map of profiles"
-            href: analysis/05-clusters.html#profile-map
-          - text: "Takeaways"
-            href: analysis/05-clusters.html#takeaways
+            href: analysis/05-opening-dates.html#network
       - section: "6. Robustness Checks"
         href: analysis/06-robustness.ipynb
         contents:
@@ -116,10 +122,14 @@ website:
             href: analysis/06-robustness.html#station-access
           - text: "Spot checks"
             href: analysis/06-robustness.html#spot-checks
-          - text: "Similar locations"
-            href: analysis/06-robustness.html#adjusted
-          - text: "Spatial autocorrelation"
-            href: analysis/06-robustness.html#spatial
+          - text: "Need definitions and catchments"
+            href: analysis/06-robustness.html#need-defs
+          - text: "Station rules and coverage of need"
+            href: analysis/06-robustness.html#station-need
+          - text: "Revenue index without income weighting"
+            href: analysis/06-robustness.html#revenue-weight
+          - text: "Earlier location adjustment"
+            href: analysis/06-robustness.html#location
           - text: "What this means"
             href: analysis/06-robustness.html#meaning
       - text: "Team"
