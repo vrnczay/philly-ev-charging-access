@@ -1,0 +1,37 @@
+catchment_m,chosen_by,evaluated_on,new_share_of_uncovered
+400,No garage (main),No garage (main),0.4598173266837437
+400,No garage (main),Attached housing,0.3313423367274341
+400,No garage (main),All vehicle households,0.3147143642627108
+400,Attached housing,No garage (main),0.36057464409902734
+400,Attached housing,Attached housing,0.4166827110749367
+400,Attached housing,All vehicle households,0.3268175544508904
+400,All vehicle households,No garage (main),0.3924738511913332
+400,All vehicle households,Attached housing,0.37917470335940706
+400,All vehicle households,All vehicle households,0.35888999854124354
+400,Random corridor (mean),No garage (main),0.10460348367198391
+400,Random corridor (mean),Attached housing,0.08020461473280432
+400,Random corridor (mean),All vehicle households,0.08852798007114242
+800,No garage (main),No garage (main),0.834014920272048
+800,No garage (main),Attached housing,0.7242793898553113
+800,No garage (main),All vehicle households,0.6855252511546328
+800,Attached housing,No garage (main),0.7613139001071388
+800,Attached housing,Attached housing,0.8125596318764289
+800,Attached housing,All vehicle households,0.7114347601027233
+800,All vehicle households,No garage (main),0.7822397499180862
+800,All vehicle households,Attached housing,0.7827952475561016
+800,All vehicle households,All vehicle households,0.7410833195129183
+800,Random corridor (mean),No garage (main),0.30052313671956044
+800,Random corridor (mean),Attached housing,0.2821917188482562
+800,Random corridor (mean),All vehicle households,0.27963494001939876
+1200,No garage (main),No garage (main),0.982912654989151
+1200,No garage (main),Attached housing,0.9689845549390972
+1200,No garage (main),All vehicle households,0.9514387718059609
+1200,Attached housing,No garage (main),0.9713720107161147
+1200,Attached housing,Attached housing,0.9789159360973675
+1200,Attached housing,All vehicle households,0.9524277755704637
+1200,All vehicle households,No garage (main),0.9818906523943524
+1200,All vehicle households,Attached housing,0.9751079007774401
+1200,All vehicle households,All vehicle households,0.9610343950355441
+1200,Random corridor (mean),No garage (main),0.5158239466902838
+1200,Random corridor (mean),Attached housing,0.49645274685428076
+1200,Random corridor (mean),All vehicle households,0.4797474610329657

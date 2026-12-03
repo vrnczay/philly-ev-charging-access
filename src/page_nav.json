@@ -1,10 +1,10 @@
 {
- "index.qmd": "::: {.page-nav}\n[1. Data \u2192](analysis/01-data.ipynb){.nav-next}\n:::",
- "analysis/01-data.ipynb": "::: {.page-nav}\n[\u2190 Home](../index.qmd){.nav-prev} [2. Access to Public Charging \u2192](02-access.ipynb){.nav-next}\n:::",
- "analysis/02-access.ipynb": "::: {.page-nav}\n[\u2190 1. Data](01-data.ipynb){.nav-prev} [3. Income, Garages, and Housing \u2192](03-equity.ipynb){.nav-next}\n:::",
- "analysis/03-equity.ipynb": "::: {.page-nav}\n[\u2190 2. Access to Public Charging](02-access.ipynb){.nav-prev} [4. Station Opening Dates \u2192](04-opening-dates.ipynb){.nav-next}\n:::",
- "analysis/04-opening-dates.ipynb": "::: {.page-nav}\n[\u2190 3. Income, Garages, and Housing](03-equity.ipynb){.nav-prev} [5. Access Profiles \u2192](05-clusters.ipynb){.nav-next}\n:::",
- "analysis/05-clusters.ipynb": "::: {.page-nav}\n[\u2190 4. Station Opening Dates](04-opening-dates.ipynb){.nav-prev} [6. Robustness Checks \u2192](06-robustness.ipynb){.nav-next}\n:::",
- "analysis/06-robustness.ipynb": "::: {.page-nav}\n[\u2190 5. Access Profiles](05-clusters.ipynb){.nav-prev} [Team \u2192](../team.qmd){.nav-next}\n:::",
- "team.qmd": "::: {.page-nav}\n[\u2190 6. Robustness Checks](analysis/06-robustness.ipynb){.nav-prev}\n:::"
+ "index.qmd": "::: {.page-nav}\n[1. Data →](analysis/01-data.ipynb){.nav-next}\n:::",
+ "analysis/01-data.ipynb": "::: {.page-nav}\n[← Home](../index.qmd){.nav-prev} [2. Access to Public Charging →](02-access.ipynb){.nav-next}\n:::",
+ "analysis/02-access.ipynb": "::: {.page-nav}\n[← 1. Data](01-data.ipynb){.nav-prev} [3. Need and Supply →](03-need-supply.ipynb){.nav-next}\n:::",
+ "analysis/03-need-supply.ipynb": "::: {.page-nav}\n[← 2. Access to Public Charging](02-access.ipynb){.nav-prev} [4. Siting under a Budget →](04-siting.ipynb){.nav-next}\n:::",
+ "analysis/04-siting.ipynb": "::: {.page-nav}\n[← 3. Need and Supply](03-need-supply.ipynb){.nav-prev} [5. Station Opening Dates →](05-opening-dates.ipynb){.nav-next}\n:::",
+ "analysis/05-opening-dates.ipynb": "::: {.page-nav}\n[← 4. Siting under a Budget](04-siting.ipynb){.nav-prev} [6. Robustness Checks →](06-robustness.ipynb){.nav-next}\n:::",
+ "analysis/06-robustness.ipynb": "::: {.page-nav}\n[← 5. Station Opening Dates](05-opening-dates.ipynb){.nav-prev} [Team →](../team.qmd){.nav-next}\n:::",
+ "team.qmd": "::: {.page-nav}\n[← 6. Robustness Checks](analysis/06-robustness.ipynb){.nav-prev}\n:::"
 }
