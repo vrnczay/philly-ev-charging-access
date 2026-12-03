@@ -975,7 +975,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="need-defs" class="level2">
 <h2 class="anchored" data-anchor-id="need-defs">Need definitions and catchments</h2>
-<p>Corridor sites (100) were chosen to maximize one need definition and catchment, then evaluated on every definition. The three definitions are need (vehicle households without a garage, the main measure), vehicle households weighted by attached housing share, and all vehicle households. Values are the share of currently uncovered need that the new sites cover.</p>
+<p>The model chooses 100 corridor placements using one proxy and catchment at a time, then evaluates them on each proxy. The three proxies use vehicle households weighted by the share without garages, vehicle households weighted by attached housing share, and all vehicle households. Values are the share of previously uncovered proxy weight reached by the new placements. All three measures share the same vehicle data, so the comparison checks sensitivity to weighting and walking distance. A separate validation would require observations of charging or household parking constraints.</p>
 <p>At 2,625 ft, sites chosen with the main definition cover 83.4% of uncovered need on that definition and 72.4% and 68.6% on the other two, against 28.0% to 30.1% for random corridor sites. The choice of definition moves results by several points, but every need-targeted version covers far more than random placement on every definition and catchment: for example 31.5% to 46.0% against 8.0% to 10.5% at 1,312 ft, and 95.1% to 98.3% against 48.0% to 51.6% at 3,937 ft.</p>
 <div id="873f8c41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:33:33.181147Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:33:33.181147Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:33:33.244790Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:33:33.242899Z&quot;}}" data-execution_count="6">
 <details class="code-fold">
@@ -1173,7 +1173,7 @@ First 100 need-targeted sites in the top revenue quartile (unweighted): 68%; bot
 </section>
 <section id="location" class="level2">
 <h2 class="anchored" data-anchor-id="location">Earlier location adjustment</h2>
-<p>Earlier versions of this site compared income groups among block groups at similar distance from City Hall and found that the income gap disappeared. We no longer use that check. Public chargers cluster in Center City, so distance to City Hall is nearly a measure of distance to chargers; controlling for it removes the gap by construction and does not show what causes it. Pages 3 and 4 replace it with comparisons against neutral placements and with siting rules evaluated on outcomes they do not target.</p>
+<p>Earlier versions compared income groups in block groups at similar distances from City Hall. The estimated coverage gap was much smaller in that comparison. Distance to City Hall describes a strong center-to-periphery pattern, and the adjusted comparison cannot determine the causes of station placement. The main analysis now measures how the existing network overlaps with a potential-need proxy built independently of charger locations. The earlier comparison remains context for the original income gap.</p>
 </section>
 <section id="meaning" class="level2">
 <h2 class="anchored" data-anchor-id="meaning">What this means</h2>

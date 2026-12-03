@@ -7,9 +7,9 @@ Website: https://vrnczay.github.io/philly-ev-charging-access
 Full workflow, decisions, and results: [PROJECT_WORKFLOW.md](PROJECT_WORKFLOW.md). Rules for AI assistants: [AGENTS.md](AGENTS.md)
 
 ## Question
-Is public Level 2 charging located where home charging may be constrained, and which rule for siting new curbside chargers covers the most of that need for a given budget?
+How much of Philadelphia's estimated potential need for public Level 2 charging is within walking distance of the existing network? Under the same modeled budget, how would different curbside siting rules change coverage, and who would gain access?
 
-Need is defined without charger locations (households with a vehicle on parcels without a garage). The existing network is tested against random and need-targeted placements of the same number of sites, and six siting rules (need-targeted, revenue-targeted, farthest-first, lowest-income-first, random) are compared on need covered, who benefits, and payback. We also measure driving time to DC fast chargers and compare opening dates of operating stations by tract income.
+The potential-need proxy combines vehicle households and the parcel-level no-garage share without using charger locations. We compare current coverage with alternative layouts of the same size, then model how six curbside siting rules would change coverage and who would benefit. The simulations use stated cost and location assumptions. We also measure driving time to DC fast chargers and compare opening dates of operating stations by tract income.
 
 ## Data
 | Source | Access | Use |

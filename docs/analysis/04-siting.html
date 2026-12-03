@@ -567,7 +567,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="rules" class="level2">
 <h2 class="anchored" data-anchor-id="rules">Siting rules</h2>
-<p>Page 3 showed that the current network covers little need. This page asks the forward-looking question: <strong>if the City or its partners add new curbside Level 2 sites, which siting rule covers the most need for the money, and who benefits?</strong> Each rule adds sites one at a time to today’s network. A site is one dual-port pedestal.</p>
+<p>Page 3 measured how much estimated potential need the current network reaches. This page models how coverage would change under different rules for allocating the same number of dual-port pedestals. A candidate is a walking-network node. The operator-index rule can allocate more than one pedestal to a single node, so equal pedestal counts can represent different numbers of distinct locations.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -610,7 +610,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p><strong>Revenue potential</strong> of a site is the number of vehicle households within a 2,625 ft walk, weighted by tract income relative to the citywide median (EV purchase is more likely in higher-income households; <a href="https://nrel.gov/docs/fy24osti/90696.pdf">NREL 2024</a>), and multiplied by the share of demand a new two-port site would capture given the ports already in reach. It is a relative index for ranking candidates, not a revenue forecast. Page 6 repeats the comparison without the income weight.</p>
-<p>The rules are evaluated on outcomes they do not all target: need covered, the coverage gap between lower- and higher-income few-garage block groups (the gap reported in earlier versions of this site), and the share of new coverage going to lower-income block groups. The need-targeted rules maximize the first outcome by design, so the informative comparisons are how much the corridor limit costs, how close simpler rules come, and who benefits, which none of the need or revenue rules targets.</p>
+<p>The need-targeted rules are designed to increase coverage of the same proxy used to score them. Their modeled coverage is a comparison of how the rules perform under a common objective. We also report the geographic restriction’s cost and the change in coverage by income under the need-targeted rule, which does not use income. Page 6 checks sensitivity to other proxies and walking thresholds.</p>
 </section>
 <section id="curves" class="level2">
 <h2 class="anchored" data-anchor-id="curves">Need covered by each rule</h2>
@@ -831,7 +831,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="who" class="level2">
 <h2 class="anchored" data-anchor-id="who">Who benefits</h2>
-<p>The need-targeted rules do not use income, yet they close most of the income gap: with 100 corridor sites the few-garage gap falls from −20.6 to −2.5 percentage points, and lower-income block groups receive 51.5% of new coverage. The revenue-targeted rule widens the gap to −54.7 points, because the income weight and the competition term both steer sites toward higher-income corridors; only 29.8% of its new coverage goes to lower-income block groups. Lowest-income-first overshoots to +40.7 points and covers less need. Farthest-first, the logic implied by ranking places by distance alone, covers little need early on (49.0% at 100 sites).</p>
+<p>Income is absent from the need-targeted rules. In the model, 100 need-targeted corridor placements move the few-garage coverage gap from −20.6 to −2.5 percentage points, and lower-income block groups receive 51.5% of newly covered estimated need. The operator-index rule yields a gap of −54.7 points and a 29.8% share of newly covered need in lower-income block groups. Its result depends on the assumed demand and competition terms. Lowest-income-first yields a gap of +40.7 points. Farthest-first covers 49.0% of modeled need at 100 placements.</p>
 </section>
 <section id="budget" class="level2">
 <h2 class="anchored" data-anchor-id="budget">Budget and payback</h2>
@@ -1947,10 +1947,10 @@ Need-targeted sites within 2,625 ft (straight line) of a revenue-targeted site: 
 <section id="takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
 <ul>
-<li><strong>A need-targeted rule on commercial corridors covers far more need per dollar than the alternatives.</strong> With 100 sites it reaches 87.1% of need, compared with 64.7% for revenue-targeted siting and 46.1% for random corridor sites. Limiting sites to corridors costs little compared with siting anywhere (89.2%).</li>
-<li><strong>Targeting need also closes the income gap, although income is not in the rule.</strong> The few-garage coverage gap falls from −20.6 to −2.5 points. Revenue-targeted siting widens it to −54.7.</li>
+<li><strong>The corridor restriction has a small modeled coverage cost at 100 placements.</strong> Need-targeted coverage reaches 87.1% on corridors and 89.2% over all eligible city street nodes. Both rules prioritize the same coverage metric.</li>
+<li><strong>The need-targeted corridor rule narrows the modeled income gap without using income.</strong> The few-garage coverage gap moves from −20.6 to −2.5 points. Under the operator-index rule it moves to −54.7 points.</li>
 <li><strong>At typical use, curbside Level 2 charging does not pay back.</strong> Break-even needs 3.8 to 9.4 times the median use observed in New York, so public funding or a public-private partnership is needed for broad coverage.</li>
-<li><strong>The best public sites are often good commercial sites too.</strong> Over half of the first 100 need-targeted sites rank in the top revenue quartile. A partnership could start there and use public money for high-benefit, lower-revenue corridors.</li>
+<li><strong>The two modeled rankings often overlap.</strong> Over half of the first 100 need-targeted placements rank in the top quartile of the operator index. Site-specific costs and actual charging demand would determine commercial feasibility.</li>
 </ul>
 <div class="page-nav">
 <p><a href="../analysis/03-need-supply.html" class="nav-prev">← 3. Need and Supply</a> <a href="../analysis/05-opening-dates.html" class="nav-next">5. Station Opening Dates →</a></p>
