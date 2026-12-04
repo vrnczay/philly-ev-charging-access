@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-31ae52d1386bb2daa9770862552ed400.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9263fff0eaf357311246edb3efb4c4c9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -176,8 +176,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html#background" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+  <a href="../index.html#findings" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key findings</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -189,13 +189,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html#approach" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Approach</span></a>
+ <span class="menu-text">How we tested it</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html#findings" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Key findings</span></a>
+  <a href="../index.html#background" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Background</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -349,8 +349,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../analysis/04-siting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Siting under a Budget</span></a>
+            <a href="../analysis/04-station-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Station Location Model</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -358,50 +358,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#rules" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Siting rules</span></a>
+  <a href="../analysis/04-station-model.html#result" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main result</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#curves" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Need covered by each rule</span></a>
+  <a href="../analysis/04-station-model.html#why" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why a statistical model</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#who" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Who benefits</span></a>
+  <a href="../analysis/04-station-model.html#model" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#budget" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Budget and payback</span></a>
+  <a href="../analysis/04-station-model.html#spatial" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial dependence</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Benefit versus revenue</span></a>
+  <a href="../analysis/04-station-model.html#sensitivity" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sensitivity checks</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#ranking" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ranked corridors</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#map" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Map of sites</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#takeaways" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Takeaways</span></a>
+  <a href="../analysis/04-station-model.html#inequality" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coverage inequality with uncertainty</span></a>
   </div>
 </li>
       </ul>
@@ -482,6 +470,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#ev-share" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Current EV adoption</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../analysis/06-robustness.html#station-need" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Station rules and coverage of need</span></a>
   </div>
@@ -502,6 +496,65 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../analysis/06-robustness.html#meaning" class="sidebar-item-text sidebar-link">
  <span class="menu-text">What this means</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/07-siting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Siting under a Budget</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#rules" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Siting rules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#curves" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Need covered by each rule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#who" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Who benefits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#budget" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Budget and payback</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benefit versus revenue</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#ranking" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ranked corridors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#map" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map of sites</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#takeaways" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Takeaways</span></a>
   </div>
 </li>
       </ul>
@@ -540,7 +593,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="2d3ea23e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:33:27.327519Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:33:27.327519Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:33:30.733930Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:33:30.730049Z&quot;}}" data-execution_count="1">
+<div id="2d3ea23e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T00:19:06.457107Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T00:19:06.457107Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T00:19:09.627454Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T00:19:09.624374Z&quot;}}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -565,7 +618,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="station-access" class="level2">
 <h2 class="anchored" data-anchor-id="station-access">Station access rules</h2>
 <p>Access hours and restrictions come from the Alternative Fuel Stations API (snapshot of 2026-12-01), matched by station ID to the 195 Level 2 stations in the main analysis.</p>
-<div id="0b7dad50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:33:30.745107Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:33:30.743428Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:33:30.814385Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:33:30.812062Z&quot;}}" data-execution_count="2">
+<div id="0b7dad50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T00:19:09.637570Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T00:19:09.635598Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T00:19:09.721317Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T00:19:09.717228Z&quot;}}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>acc <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"station_access.csv"</span>)</span>
@@ -615,7 +668,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="ca0db0a7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:33:30.817781Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:33:30.817781Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:33:30.862484Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:33:30.859310Z&quot;}}" data-execution_count="3">
+<div id="ca0db0a7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T00:19:09.727426Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T00:19:09.727426Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T00:19:09.766449Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T00:19:09.763487Z&quot;}}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>acc[acc.access_category <span class="op">!=</span> <span class="st">"24/7 unrestricted"</span>][[<span class="st">"station_name"</span>, <span class="st">"ev_network"</span>, <span class="st">"l2_ports"</span>, <span class="st">"access_category"</span>, <span class="st">"access_note"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -755,7 +808,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Most stations (181 of 195) are listed as open 24 hours with no restriction. The 12 limited stations are mainly dealerships, Tesla-only hotel chargers, and garages with set hours. Every station that fails the J1772 connector rule is a Tesla-only station that is already excluded as limited, so scenario S2 is identical to S1.</p>
-<div id="980b31c6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:33:30.867584Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:33:30.867584Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:33:33.132149Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:33:33.130225Z&quot;}}" data-execution_count="4">
+<div id="980b31c6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T00:19:09.772065Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T00:19:09.771008Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T00:19:11.623397Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T00:19:11.622394Z&quot;}}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>FT <span class="op">=</span> <span class="fl">3.28084</span>  <span class="co"># feet per meter</span></span>
@@ -860,7 +913,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="spot-checks" class="level2">
 <h2 class="anchored" data-anchor-id="spot-checks">Spot checks</h2>
 <p>A 24-hour listing describes opening hours only. We checked the six stations that are the nearest 24/7 option for the most few-garage block groups.</p>
-<div id="25ee682f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:33:33.136825Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:33:33.136825Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:33:33.173415Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:33:33.170496Z&quot;}}" data-execution_count="5">
+<div id="25ee682f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T00:19:11.626397Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T00:19:11.626397Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T00:19:11.655447Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T00:19:11.653449Z&quot;}}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>near <span class="op">=</span> few.nearest_station_S1.value_counts().head(<span class="dv">6</span>).rename_axis(<span class="st">"id"</span>).reset_index(name<span class="op">=</span><span class="st">"few-garage block groups served"</span>)</span>
@@ -975,16 +1028,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="need-defs" class="level2">
 <h2 class="anchored" data-anchor-id="need-defs">Need definitions and catchments</h2>
-<p>The model chooses 100 corridor placements using one proxy and catchment at a time, then evaluates them on each proxy. The three proxies use vehicle households weighted by the share without garages, vehicle households weighted by attached housing share, and all vehicle households. Values are the share of previously uncovered proxy weight reached by the new placements. All three measures share the same vehicle data, so the comparison checks sensitivity to weighting and walking distance. A separate validation would require observations of charging or household parking constraints.</p>
+<p>The model chooses 100 corridor placements using one proxy and catchment at a time, then evaluates them on each proxy. The three proxies use vehicle households weighted by the share without garages, vehicle households weighted by attached housing share, and all vehicle households. Values are the share of previously uncovered proxy weight reached by the new placements. A fourth column and row weight the main measure by current plug-in vehicle registrations; the next section discusses them. All four measures share the same vehicle data, so the comparison checks sensitivity to weighting and walking distance. A separate validation would require observations of charging or household parking constraints.</p>
 <p>At 2,625 ft, sites chosen with the main definition cover 83.4% of uncovered need on that definition and 72.4% and 68.6% on the other two, against 28.0% to 30.1% for random corridor sites. The choice of definition moves results by several points, but every need-targeted version covers far more than random placement on every definition and catchment: for example 31.5% to 46.0% against 8.0% to 10.5% at 1,312 ft, and 95.1% to 98.3% against 48.0% to 51.6% at 3,937 ft.</p>
-<div id="873f8c41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:33:33.181147Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:33:33.181147Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:33:33.244790Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:33:33.242899Z&quot;}}" data-execution_count="6">
+<div id="873f8c41" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T00:19:11.658445Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T00:19:11.658445Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T00:19:11.749825Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T00:19:11.745883Z&quot;}}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rob <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"robustness_need.csv"</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ft <span class="op">=</span> {<span class="dv">400</span>: <span class="st">"1,312 ft"</span>, <span class="dv">800</span>: <span class="st">"2,625 ft"</span>, <span class="dv">1200</span>: <span class="st">"3,937 ft"</span>}</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>tab <span class="op">=</span> rob.assign(catchment<span class="op">=</span>rob.catchment_m.<span class="bu">map</span>(ft)).pivot_table(</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>[<span class="st">"catchment"</span>, <span class="st">"chosen_by"</span>], columns<span class="op">=</span><span class="st">"evaluated_on"</span>, values<span class="op">=</span><span class="st">"new_share_of_uncovered"</span>, sort<span class="op">=</span><span class="va">False</span>) <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>tab <span class="op">=</span> tab[[<span class="st">"No garage (main)"</span>, <span class="st">"Attached housing"</span>, <span class="st">"All vehicle households"</span>]]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>tab <span class="op">=</span> tab[[<span class="st">"No garage (main)"</span>, <span class="st">"Attached housing"</span>, <span class="st">"All vehicle households"</span>, <span class="st">"Current EV share, no garage"</span>]]</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>tab.columns <span class="op">=</span> [<span class="ss">f"Newly covered, </span><span class="sc">{</span>c<span class="sc">}</span><span class="ss"> (%)"</span> <span class="cf">for</span> c <span class="kw">in</span> tab.columns]</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>tab.<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -1000,6 +1053,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <th data-quarto-table-cell-role="th">Newly covered, No garage (main) (%)</th>
 <th data-quarto-table-cell-role="th">Newly covered, Attached housing (%)</th>
 <th data-quarto-table-cell-role="th">Newly covered, All vehicle households (%)</th>
+<th data-quarto-table-cell-role="th">Newly covered, Current EV share, no garage (%)</th>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">catchment</th>
@@ -1007,83 +1061,260 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">1,312 ft</th>
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">1,312 ft</th>
 <th data-quarto-table-cell-role="th">No garage (main)</th>
 <td>46.00</td>
 <td>33.10</td>
 <td>31.50</td>
+<td>49.80</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Attached housing</th>
 <td>36.10</td>
 <td>41.70</td>
 <td>32.70</td>
+<td>35.00</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">All vehicle households</th>
 <td>39.20</td>
 <td>37.90</td>
 <td>35.90</td>
+<td>43.50</td>
 </tr>
 <tr class="even">
+<th data-quarto-table-cell-role="th">Current EV share, no garage</th>
+<td>41.20</td>
+<td>27.20</td>
+<td>28.40</td>
+<td>56.80</td>
+</tr>
+<tr class="odd">
 <th data-quarto-table-cell-role="th">Random corridor (mean)</th>
 <td>10.50</td>
 <td>8.00</td>
 <td>8.90</td>
+<td>13.30</td>
 </tr>
-<tr class="odd">
-<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">2,625 ft</th>
+<tr class="even">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">2,625 ft</th>
 <th data-quarto-table-cell-role="th">No garage (main)</th>
 <td>83.40</td>
 <td>72.40</td>
 <td>68.60</td>
+<td>82.50</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <th data-quarto-table-cell-role="th">Attached housing</th>
 <td>76.10</td>
 <td>81.30</td>
 <td>71.10</td>
+<td>70.90</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <th data-quarto-table-cell-role="th">All vehicle households</th>
 <td>78.20</td>
 <td>78.30</td>
 <td>74.10</td>
+<td>77.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Current EV share, no garage</th>
+<td>82.10</td>
+<td>69.60</td>
+<td>67.90</td>
+<td>84.90</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Random corridor (mean)</th>
 <td>30.10</td>
 <td>28.20</td>
 <td>28.00</td>
+<td>32.30</td>
 </tr>
 <tr class="odd">
-<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">3,937 ft</th>
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">3,937 ft</th>
 <th data-quarto-table-cell-role="th">No garage (main)</th>
 <td>98.30</td>
 <td>96.90</td>
 <td>95.10</td>
+<td>97.60</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Attached housing</th>
 <td>97.10</td>
 <td>97.90</td>
 <td>95.20</td>
+<td>96.30</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">All vehicle households</th>
 <td>98.20</td>
 <td>97.50</td>
 <td>96.10</td>
+<td>97.70</td>
 </tr>
 <tr class="even">
+<th data-quarto-table-cell-role="th">Current EV share, no garage</th>
+<td>98.40</td>
+<td>97.30</td>
+<td>95.80</td>
+<td>97.90</td>
+</tr>
+<tr class="odd">
 <th data-quarto-table-cell-role="th">Random corridor (mean)</th>
 <td>51.60</td>
 <td>49.60</td>
 <td>48.00</td>
+<td>51.60</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="ev-share" class="level2">
+<h2 class="anchored" data-anchor-id="ev-share">Current EV adoption</h2>
+<p>The main need measure describes potential demand, not current electric vehicles. As a check, we weight it by the share of registered vehicles that are plug-in (battery electric or plug-in hybrid) in each ZIP code, from PennDOT’s quarterly registration counts for the first quarter of 2026 (<a href="https://www.pa.gov/agencies/penndot/research-planning-and-innovation/electric-vehicles-and-alternative-fuels">PennDOT</a>; <a href="https://imagery.pasda.psu.edu/ArcGIS/rest/services/pasda/PennDOT/MapServer/30">PASDA layer</a>). ZIP shares are assigned to block groups by overlapping area, so block groups in the same ZIP code get nearly the same rate. This version is not the main definition: current adoption may itself respond to where chargers already are, so targeting it would partly reward existing placement.</p>
+<p>Plug-in vehicles are a small share of registrations (block group median 1.5%) and are more common in higher-income areas (rank correlation 0.49 with tract income). Weighting by them shifts need toward higher-income block groups, which hold 69.0% of EV-weighted need compared with 54.5% of the main measure.</p>
+<p>The existing network does better on this measure: it covers 38.1% of EV-weighted need, compared with 22.2% of the main measure. Random placement of the same 129 sites on the street network still covers more on average (49.0%; 90% of draws between 41.9% and 55.3%), and 3 of 300 random draws covered less. The income gap remains: 19.8% of lower-income and 46.5% of higher-income EV-weighted need is covered. The network overlaps more with where plug-in vehicles are registered today than with where potential need is. This comparison cannot say which came first: stations may have followed EV owners, nearby stations may have encouraged EV purchases, or both may follow income. Any such feedback would make the existing network look better on this measure, so the fact that it still covers less than random placement on average makes the main comparison conservative rather than circular.</p>
+<p>The siting comparison does not depend on this choice. At 2,625 ft, 100 corridor sites chosen with the main definition reach 82.5% of uncovered EV-weighted need, close to the 84.9% reached when sites are chosen with the EV-weighted measure itself, and well above the 32.3% for random corridor sites (last column of the table above).</p>
+<div id="b6eae04d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T00:19:11.759846Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T00:19:11.758864Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T00:19:11.954512Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T00:19:11.950028Z&quot;}}" data-execution_count="7">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>bd <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"benchmark_draws.csv"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>nd <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_need.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> nd.income_grp <span class="op">==</span> <span class="st">"Lower income"</span>, nd.income_grp <span class="op">==</span> <span class="st">"Higher income"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Plug-in share of registrations, block group median: </span><span class="sc">{</span>nd<span class="sc">.</span>ev_share<span class="sc">.</span>median()<span class="sc">:.1%}</span><span class="ss">; "</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"mean in lower-income </span><span class="sc">{</span>nd<span class="sc">.</span>ev_share[lo]<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">, higher-income </span><span class="sc">{</span>nd<span class="sc">.</span>ev_share[hi]<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rank correlation of plug-in share with tract income: </span><span class="sc">{</span>nd[[<span class="st">'ev_share'</span>, <span class="st">'med_income'</span>]]<span class="sc">.</span>corr(method<span class="op">=</span><span class="st">'spearman'</span>)<span class="sc">.</span>iloc[<span class="dv">0</span>, <span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Higher-income share of need: main </span><span class="sc">{</span>nd<span class="sc">.</span>need[hi]<span class="sc">.</span><span class="bu">sum</span>() <span class="op">/</span> nd<span class="sc">.</span>need<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.1%}</span><span class="ss">, "</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"EV-weighted </span><span class="sc">{</span>nd<span class="sc">.</span>need_ev[hi]<span class="sc">.</span><span class="bu">sum</span>() <span class="op">/</span> nd<span class="sc">.</span>need_ev<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> w, lab <span class="kw">in</span> [(<span class="st">"need"</span>, <span class="st">"main"</span>), (<span class="st">"need_ev"</span>, <span class="st">"EV-weighted"</span>)]:</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    cov <span class="op">=</span> nd.covered_800</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Need covered today (</span><span class="sc">{</span>lab<span class="sc">}</span><span class="ss">): lower-income </span><span class="sc">{</span>nd[w][cov <span class="op">&amp;</span> lo]<span class="sc">.</span><span class="bu">sum</span>() <span class="op">/</span> nd[w][lo]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.1%}</span><span class="ss">, "</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"higher-income </span><span class="sc">{</span>nd[w][cov <span class="op">&amp;</span> hi]<span class="sc">.</span><span class="bu">sum</span>() <span class="op">/</span> nd[w][hi]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.1%}</span><span class="ss">"</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>ex <span class="op">=</span> bd[bd.placement <span class="op">==</span> <span class="st">"Existing stations"</span>].iloc[<span class="dv">0</span>]</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> pl <span class="kw">in</span> [<span class="st">"Existing stations"</span>, <span class="st">"Random, any street"</span>, <span class="st">"Random, corridors"</span>,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Need-targeted, any street"</span>, <span class="st">"Need-targeted, corridors"</span>]:</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> bd[bd.placement <span class="op">==</span> pl]</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> col, lab <span class="kw">in</span> [(<span class="st">"need_cov_share"</span>, <span class="st">"Main need"</span>), (<span class="st">"ev_need_cov_share"</span>, <span class="st">"EV-weighted need"</span>)]:</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"Placement (129 sites)"</span>: pl, <span class="st">"Measure"</span>: lab,</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Mean (%)"</span>: <span class="dv">100</span> <span class="op">*</span> s[col].mean(),</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"5th pct (%)"</span>: <span class="dv">100</span> <span class="op">*</span> s[col].quantile(<span class="fl">0.05</span>) <span class="cf">if</span> <span class="bu">len</span>(s) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"95th pct (%)"</span>: <span class="dv">100</span> <span class="op">*</span> s[col].quantile(<span class="fl">0.95</span>) <span class="cf">if</span> <span class="bu">len</span>(s) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Draws below existing"</span>: <span class="bu">int</span>((s[col] <span class="op">&lt;</span> ex[col]).<span class="bu">sum</span>()) <span class="cf">if</span> <span class="bu">len</span>(s) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="va">None</span>})</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).pivot_table(index<span class="op">=</span><span class="st">"Placement (129 sites)"</span>, columns<span class="op">=</span><span class="st">"Measure"</span>,</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>                               values<span class="op">=</span>[<span class="st">"Mean (%)"</span>, <span class="st">"5th pct (%)"</span>, <span class="st">"95th pct (%)"</span>, <span class="st">"Draws below existing"</span>],</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>                               sort<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Plug-in share of registrations, block group median: 1.5%; mean in lower-income 1.4%, higher-income 2.5%
+Rank correlation of plug-in share with tract income: 0.49
+Higher-income share of need: main 54.5%, EV-weighted 69.0%
+Need covered today (main): lower-income 12.8%, higher-income 30.5%
+Need covered today (EV-weighted): lower-income 19.8%, higher-income 46.5%</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">Mean (%)</th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">5th pct (%)</th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">95th pct (%)</th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">Draws below existing</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Measure</th>
+<th data-quarto-table-cell-role="th">Main need</th>
+<th data-quarto-table-cell-role="th">EV-weighted need</th>
+<th data-quarto-table-cell-role="th">Main need</th>
+<th data-quarto-table-cell-role="th">EV-weighted need</th>
+<th data-quarto-table-cell-role="th">Main need</th>
+<th data-quarto-table-cell-role="th">EV-weighted need</th>
+<th data-quarto-table-cell-role="th">Main need</th>
+<th data-quarto-table-cell-role="th">EV-weighted need</th>
+</tr>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Placement (129 sites)</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Existing stations</th>
+<td>22.20</td>
+<td>38.10</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Random, any street</th>
+<td>42.50</td>
+<td>49.00</td>
+<td>37.60</td>
+<td>41.90</td>
+<td>47.60</td>
+<td>55.30</td>
+<td>0.00</td>
+<td>3.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random, corridors</th>
+<td>43.60</td>
+<td>53.30</td>
+<td>39.00</td>
+<td>48.50</td>
+<td>47.50</td>
+<td>57.90</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Need-targeted, any street</th>
+<td>91.30</td>
+<td>92.90</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Need-targeted, corridors</th>
+<td>88.00</td>
+<td>89.70</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
 </tr>
 </tbody>
 </table>
@@ -1095,19 +1326,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="station-need" class="level2">
 <h2 class="anchored" data-anchor-id="station-need">Station rules and coverage of need</h2>
 <p>Limiting stations to those open 24 hours with no restriction barely changes coverage of need: 22.2% with all public Level 2 stations and 21.7% with 24/7 unrestricted stations. Lower-income need coverage goes from 12.8% to 12.1%.</p>
-<div id="d113b4eb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:33:33.250935Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:33:33.250935Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:33:33.310832Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:33:33.308432Z&quot;}}" data-execution_count="7">
+<div id="d113b4eb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T00:19:11.961044Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T00:19:11.960027Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T00:19:12.046159Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T00:19:12.042182Z&quot;}}" data-execution_count="8">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>nd <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_need.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col, lab <span class="kw">in</span> [(<span class="st">"covered_800"</span>, <span class="st">"All public Level 2 (S0)"</span>), (<span class="st">"covered_800_S1"</span>, <span class="st">"24/7 and unrestricted (S1)"</span>)]:</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> nd[col]</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Station set"</span>: lab, <span class="st">"Need covered (%)"</span>: <span class="bu">round</span>(nd.need[c].<span class="bu">sum</span>() <span class="op">/</span> nd.need.<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Lower-income need covered (%)"</span>: <span class="bu">round</span>(nd.need[c <span class="op">&amp;</span> (nd.income_grp <span class="op">==</span> <span class="st">"Lower income"</span>)].<span class="bu">sum</span>() <span class="op">/</span> nd.need[nd.income_grp <span class="op">==</span> <span class="st">"Lower income"</span>].<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Higher-income need covered (%)"</span>: <span class="bu">round</span>(nd.need[c <span class="op">&amp;</span> (nd.income_grp <span class="op">==</span> <span class="st">"Higher income"</span>)].<span class="bu">sum</span>() <span class="op">/</span> nd.need[nd.income_grp <span class="op">==</span> <span class="st">"Higher income"</span>].<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>)})</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Station set"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>nd <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_need.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col, lab <span class="kw">in</span> [(<span class="st">"covered_800"</span>, <span class="st">"All public Level 2 (S0)"</span>), (<span class="st">"covered_800_S1"</span>, <span class="st">"24/7 and unrestricted (S1)"</span>)]:</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> nd[col]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Station set"</span>: lab, <span class="st">"Need covered (%)"</span>: <span class="bu">round</span>(nd.need[c].<span class="bu">sum</span>() <span class="op">/</span> nd.need.<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Lower-income need covered (%)"</span>: <span class="bu">round</span>(nd.need[c <span class="op">&amp;</span> (nd.income_grp <span class="op">==</span> <span class="st">"Lower income"</span>)].<span class="bu">sum</span>() <span class="op">/</span> nd.need[nd.income_grp <span class="op">==</span> <span class="st">"Lower income"</span>].<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>),</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Higher-income need covered (%)"</span>: <span class="bu">round</span>(nd.need[c <span class="op">&amp;</span> (nd.income_grp <span class="op">==</span> <span class="st">"Higher income"</span>)].<span class="bu">sum</span>() <span class="op">/</span> nd.need[nd.income_grp <span class="op">==</span> <span class="st">"Higher income"</span>].<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span>, <span class="dv">1</span>)})</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Station set"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div>
 
 
@@ -1149,19 +1380,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="revenue-weight" class="level2">
 <h2 class="anchored" data-anchor-id="revenue-weight">Revenue index without income weighting</h2>
 <p>Dropping the income weight from the revenue index changes rankings little (rank correlation 0.88) and makes revenue and benefit agree more (0.83 instead of 0.67). Without the weight, 68% of the first 100 need-targeted sites are in the top revenue quartile and 2% in the bottom half. The income weight is the main reason some high-benefit sites look commercially weak, so the share of sites that would need public support depends on how much an operator expects income to drive use.</p>
-<div id="2553f91b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:33:33.317825Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:33:33.316589Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:33:36.009068Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:33:36.005061Z&quot;}}" data-execution_count="8">
+<div id="2553f91b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T00:19:12.054715Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T00:19:12.053713Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T00:19:14.879838Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T00:19:14.877774Z&quot;}}" data-execution_count="9">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> spearmanr</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>cand <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"candidate_scores.csv"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sites <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"siting_sites.csv"</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rank correlation, revenue index with and without income weight: </span><span class="sc">{</span>spearmanr(cand.revenue, cand.revenue_flat)[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rank correlation with benefit: weighted </span><span class="sc">{</span>spearmanr(cand.benefit, cand.revenue)[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, unweighted </span><span class="sc">{</span>spearmanr(cand.benefit, cand.revenue_flat)[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>pn <span class="op">=</span> sites[(sites.rule <span class="op">==</span> <span class="st">"Need-targeted, corridors"</span>) <span class="op">&amp;</span> (sites[<span class="st">"rank"</span>] <span class="op">&lt;=</span> <span class="dv">100</span>)].merge(cand, on<span class="op">=</span><span class="st">"node"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col, lab <span class="kw">in</span> [(<span class="st">"revenue"</span>, <span class="st">"weighted"</span>), (<span class="st">"revenue_flat"</span>, <span class="st">"unweighted"</span>)]:</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    pct <span class="op">=</span> cand[col].rank(pct<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> pn.node.<span class="bu">map</span>(<span class="bu">dict</span>(<span class="bu">zip</span>(cand.node, pct)))</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"First 100 need-targeted sites in the top revenue quartile (</span><span class="sc">{</span>lab<span class="sc">}</span><span class="ss">): </span><span class="sc">{</span>(p <span class="op">&gt;=</span> <span class="fl">0.75</span>)<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">; bottom half: </span><span class="sc">{</span>(p <span class="op">&lt;</span> <span class="fl">0.5</span>)<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> spearmanr</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>cand <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"candidate_scores.csv"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>sites <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"siting_sites.csv"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rank correlation, revenue index with and without income weight: </span><span class="sc">{</span>spearmanr(cand.revenue, cand.revenue_flat)[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Rank correlation with benefit: weighted </span><span class="sc">{</span>spearmanr(cand.benefit, cand.revenue)[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, unweighted </span><span class="sc">{</span>spearmanr(cand.benefit, cand.revenue_flat)[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>pn <span class="op">=</span> sites[(sites.rule <span class="op">==</span> <span class="st">"Need-targeted, corridors"</span>) <span class="op">&amp;</span> (sites[<span class="st">"rank"</span>] <span class="op">&lt;=</span> <span class="dv">100</span>)].merge(cand, on<span class="op">=</span><span class="st">"node"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col, lab <span class="kw">in</span> [(<span class="st">"revenue"</span>, <span class="st">"weighted"</span>), (<span class="st">"revenue_flat"</span>, <span class="st">"unweighted"</span>)]:</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    pct <span class="op">=</span> cand[col].rank(pct<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> pn.node.<span class="bu">map</span>(<span class="bu">dict</span>(<span class="bu">zip</span>(cand.node, pct)))</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"First 100 need-targeted sites in the top revenue quartile (</span><span class="sc">{</span>lab<span class="sc">}</span><span class="ss">): </span><span class="sc">{</span>(p <span class="op">&gt;=</span> <span class="fl">0.75</span>)<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">; bottom half: </span><span class="sc">{</span>(p <span class="op">&lt;</span> <span class="fl">0.5</span>)<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rank correlation, revenue index with and without income weight: 0.88
@@ -1180,10 +1411,11 @@ First 100 need-targeted sites in the top revenue quartile (unweighted): 68%; bot
 <ul>
 <li>The station-use rules leave the main results unchanged. Spot checks suggest that, if anything, today’s network is farther from charging that can be used overnight than the baseline shows.</li>
 <li>The siting results hold across three need definitions and three walking catchments: need-targeted corridor sites always cover far more need than random corridor sites.</li>
+<li>Weighting need by current plug-in registrations narrows the gap between the existing network and random placement but does not reverse it, and sites chosen with the main definition still reach most EV-weighted need.</li>
 <li>How many high-benefit sites look commercially weak depends on the income weight in the revenue index; with or without it, most early need-targeted sites rank high on revenue potential.</li>
 </ul>
 <div class="page-nav">
-<p><a href="../analysis/05-opening-dates.html" class="nav-prev">← 5. Station Opening Dates</a> <a href="../team.html" class="nav-next">Team →</a></p>
+<p><a href="../analysis/05-opening-dates.html" class="nav-prev">← 5. Station Opening Dates</a> <a href="../analysis/07-siting.html" class="nav-next">7. Siting under a Budget →</a></p>
 </div>
 
 

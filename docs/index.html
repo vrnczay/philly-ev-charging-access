@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-31ae52d1386bb2daa9770862552ed400.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9263fff0eaf357311246edb3efb4c4c9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -161,8 +161,8 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html#background" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+  <a href="./index.html#findings" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key findings</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -174,13 +174,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html#approach" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Approach</span></a>
+ <span class="menu-text">How we tested it</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html#findings" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Key findings</span></a>
+  <a href="./index.html#background" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Background</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -334,8 +334,8 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./analysis/04-siting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Siting under a Budget</span></a>
+            <a href="./analysis/04-station-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Station Location Model</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -343,50 +343,38 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#rules" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Siting rules</span></a>
+  <a href="./analysis/04-station-model.html#result" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main result</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#curves" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Need covered by each rule</span></a>
+  <a href="./analysis/04-station-model.html#why" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why a statistical model</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#who" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Who benefits</span></a>
+  <a href="./analysis/04-station-model.html#model" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#budget" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Budget and payback</span></a>
+  <a href="./analysis/04-station-model.html#spatial" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial dependence</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Benefit versus revenue</span></a>
+  <a href="./analysis/04-station-model.html#sensitivity" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sensitivity checks</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#ranking" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ranked corridors</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#map" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Map of sites</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#takeaways" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Takeaways</span></a>
+  <a href="./analysis/04-station-model.html#inequality" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coverage inequality with uncertainty</span></a>
   </div>
 </li>
       </ul>
@@ -467,6 +455,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./analysis/06-robustness.html#ev-share" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Current EV adoption</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./analysis/06-robustness.html#station-need" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Station rules and coverage of need</span></a>
   </div>
@@ -487,6 +481,65 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./analysis/06-robustness.html#meaning" class="sidebar-item-text sidebar-link">
  <span class="menu-text">What this means</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./analysis/07-siting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Siting under a Budget</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#rules" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Siting rules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#curves" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Need covered by each rule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#who" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Who benefits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#budget" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Budget and payback</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benefit versus revenue</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#ranking" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ranked corridors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#map" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map of sites</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#takeaways" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Takeaways</span></a>
   </div>
 </li>
       </ul>
@@ -512,78 +565,108 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="hero">
 <div class="columns">
-<div class="column" style="width:52%;">
-<p><span class="hero-lead">Where does Philadelphia’s public charging network reach households that may have limited options at home? We estimate potential need from vehicle ownership and garage records, compare that estimate with existing Level 2 access, and model how new curbside chargers could change coverage.</span></p>
+<div class="column" style="width:50%;">
+<p><span class="hero-lead">Philadelphia’s public Level 2 network covers less of the households that may lack home charging than a random layout of the same number of sites would. Statistically, stations track jobs and commercial corridors, and lower-income block groups have clearly less of their need covered.</span></p>
 <div class="stat-grid">
 <div class="stat-card">
-<p><span class="stat-num">22.2%</span> <span class="stat-label">of estimated potential need is in block groups within a 2,625 ft walk of a public Level 2 port</span></p>
+<p><span class="stat-num">22.2%</span> <span class="stat-label">of estimated potential need is within a 2,625 ft walk of a public Level 2 port</span></p>
 </div>
 <div class="stat-card">
-<p><span class="stat-num">42.5%</span> <span class="stat-label">average coverage if the same 129 station sites were placed at random</span></p>
+<p><span class="stat-num">42.5%</span> <span class="stat-label">average coverage if the same 129 sites were placed at random; all 300 random layouts did better than today</span></p>
 </div>
 <div class="stat-card accent">
-<p><span class="stat-num">87.1%</span> <span class="stat-label">coverage with 100 new curbside sites on commercial corridors, chosen to target need</span></p>
+<p><span class="stat-num">87.1%</span> <span class="stat-label">coverage after 100 new curbside sites on commercial corridors, chosen to target need</span></p>
 </div>
 </div>
-<p><a href="#findings" class="btn-hero">See the main finding →</a></p>
-</div><div class="column" style="width:4%;">
+<p><a href="#findings" class="btn-hero">See the findings step by step →</a></p>
+</div><div class="column" style="width:3%;">
 
-</div><div class="column hero-map" style="width:44%;">
-<p><img src="images/hero_map.png" class="img-fluid" alt="Map of Philadelphia block groups shaded by walking distance to the nearest public Level 2 station, with existing stations as dots and the first 100 need-targeted curbside sites as orange diamonds."></p>
+</div><div class="column hero-map" style="width:47%;">
+<div class="tabset-margin-container"></div><div class="panel-tabset step-maps">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1. Need</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2. Today</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">3. Random</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4. Why</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">5. Fix</a></li></ul>
+<div class="tab-content step-maps">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p><img src="images/steps/step1.png" class="img-fluid" alt="Map of Philadelphia block groups shaded in teal by need households per square kilometer; need is densest in rowhouse neighborhoods of North, West, and South Philadelphia."></p>
+<p><span class="step-caption">Where households with a vehicle but no garage are</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p><img src="images/steps/step2.png" class="img-fluid" alt="Map showing block groups covered by today's stations in teal, concentrated in Center City and a few clusters, with most high-need block groups in grey."></p>
+<p><span class="step-caption">Block groups within a 2,625 ft walk of today’s stations: 22.2% of need</span></p>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p><img src="images/steps/step3.png" class="img-fluid" alt="Map with random sites marked by navy crosses spread across the city and covered block groups in mustard, covering far more of the city than today's network."></p>
+<p><span class="step-caption">The same number of sites placed at random: 42.5% on average</span></p>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<p><img src="images/steps/step4.png" class="img-fluid" alt="Map of block groups shaded by jobs per square kilometer, with commercial corridors outlined in teal and stations as navy dots clustered in Center City and along corridors."></p>
+<p><span class="step-caption">Stations follow jobs and commercial corridors</span></p>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<p><img src="images/steps/step5.png" class="img-fluid" alt="Map with today's covered block groups in teal and block groups newly covered by 100 need-targeted corridor sites in orange across North, West, South, and Northeast Philadelphia."></p>
+<p><span class="step-caption">Adding 100 need-targeted corridor sites: 87.1% of need</span></p>
 </div>
 </div>
 </div>
-<section id="background" class="level2">
-<h2 class="anchored" data-anchor-id="background">Background</h2>
-<p>Electric vehicle owners charge in two main ways. <strong>Level 2</strong> charging uses a 240 V circuit at home or a 208 V circuit at commercial sites, typically delivers about 7.2 kW, and adds roughly 25 miles of range per hour. It suits long stops: overnight at home, or several hours parked at work or near home. <strong>DC fast charging</strong> delivers much higher power and adds roughly 100 to 200 or more miles of range in 30 minutes, so it serves short stops, usually reached by car. (Source: U.S. Department of Energy, <a href="https://afdc.energy.gov/fuels/electricity-stations">Alternative Fuels Data Center</a>.)</p>
-<p>Charging at home requires a driveway or garage where a charger can be installed. Philadelphia is a rowhouse city: single-family attached homes account for 56% of housing units in the 2023 American Community Survey, and in areas where these homes are common, many residents have limited space for off-street parking or a home charger. For these residents, a public Level 2 station within walking distance is the practical substitute for a home charger: park the car, walk home, and come back hours later.</p>
-<p>The City is now planning a large expansion of public charging. Under <strong>ChargePHL</strong>, a 10-year public-private partnership introduced in City Council in April 2026, two vendors would install more than 800 public charging stations: Level 2 chargers at curbside locations along neighborhood commercial corridors and at municipal buildings, and Level 2 and DC fast chargers in City-owned and Philadelphia Parking Authority lots. The City cites dense housing areas where many residents cannot charge at home as a key gap, and the first stations are targeted for January 2027. The public description does not lay out a formal method for choosing sites. (Source: City of Philadelphia, <a href="https://www.phila.gov/2026-05-01-chargephl-the-city-of-philadelphias-public-ev-charging-initiative/">ChargePHL announcement</a>.)</p>
-</section>
-<section id="question" class="level2">
-<h2 class="anchored" data-anchor-id="question">Question</h2>
-<p>How much of Philadelphia’s estimated potential need for public Level 2 charging is within walking distance of the existing network? Under the same modeled budget, how would different curbside siting rules change coverage, and who would gain access?</p>
-</section>
-<section id="approach" class="level2">
-<h2 class="anchored" data-anchor-id="approach">Approach</h2>
-<ol type="1">
-<li><strong>Estimate potential need using housing and vehicle data.</strong> Multiply households with a vehicle by the share of residential parcels without a garage in each block group (ACS 2023 and OPA records). Station locations, walking distances, and income are absent from this measure.</li>
-<li><strong>Measure supply against need.</strong> Walking distance on the OSMnx street network from each block group to public Level 2 ports; coverage within 2,625 ft (half a mile) and ports per need household (two-step floating catchment).</li>
-<li><strong>Compare the existing network with alternative layouts.</strong> Keep the same number of network locations and measure coverage under specified random-placement and need-targeted scenarios.</li>
-<li><strong>Compare siting rules under a budget.</strong> Add new curbside sites by six rules, including need-targeted, revenue-targeted (an operator’s view), and random, and evaluate need covered, who benefits, and payback.</li>
-</ol>
-</section>
+</div>
+</div>
+</div>
 <section id="findings" class="level2">
 <h2 class="anchored" data-anchor-id="findings">Key findings</h2>
-<p><strong>Main result.</strong> The existing network covers 22.2% of estimated potential need, compared with 42.5% on average when the same number of locations are drawn from the city’s walking network. That comparison quantifies the difference under the chosen benchmark. In a separate simulation, a rule that targets previously uncovered need would bring the few-garage income coverage gap from −20.6 to −2.5 percentage points after 100 new corridor placements. The rule uses vehicle and garage data, so the income comparison shows who benefits beyond the coverage objective.</p>
+<p>Results cover 1,246 block groups with housing units and 195 public Level 2 stations within one mile of the city. Each finding follows one step of the analysis; all measures are calculated once per block group, from its centroid.</p>
+<ol type="1">
+<li><p><strong>Need is estimated without charger locations.</strong> Using household, vehicle, and parcel records only, we estimate 293,306 vehicle households that may lack a garage under our block-group proxy. Charger locations and income are not part of this estimate, so the comparisons that follow could have come out either way. (<a href="./analysis/03-need-supply.html">Page 3</a>)</p></li>
+<li><p><strong>Coverage: most need is not within walking distance.</strong> 22.2% of need is in block groups with a public Level 2 port within 2,625 ft. The median walk from a block group centroid to the nearest station is 6,473 ft (1.23 miles), and only 18.5% of block groups have a port within 2,625 ft. Coverage is 12.8% of lower-income need and 30.5% of higher-income need. (<a href="./analysis/02-access.html">Pages 2</a> and <a href="./analysis/03-need-supply.html">3</a>)</p></li>
+<li><p><strong>Benchmark: today’s layout covers less need than every random layout we drew.</strong> 300 random placements of the same 129 sites covered 42.5% of need on average, and none covered less than today’s network. The difference also appears when all households are counted (19.7% compared with 40.8%), and when need is weighted by current plug-in vehicle registrations (38.1% compared with 49.0%). (<a href="./analysis/03-need-supply.html">Pages 3</a> and <a href="./analysis/06-robustness.html">6</a>)</p></li>
+<li><p><strong>Statistical model: stations follow commercial activity, and the income gap is clear.</strong> In a pre-specified negative binomial model of station density, each doubling of job density is associated with 1.83 times the density (95% CI 1.50 to 2.23) and a commercial corridor with 4.05 times (1.09 to 15.10). Stations are not less dense where need is higher (1.32, 1.00 to 1.76), and the income estimate is imprecise (1.41, 0.72 to 2.79). The coverage gap is not: lower-income block groups have 17.7 percentage points less of their need covered (95% interval −25.7 to −9.9). (<a href="./analysis/04-station-model.html">Page 4</a>)</p></li>
+<li><p><strong>Timing: higher-income tracts got stations earlier.</strong> They hold 114 of the 182 stations inside the city, compared with 41 in lower-income tracts, and their median opening date is July 2023, compared with November 2023. (<a href="./analysis/05-opening-dates.html">Page 5</a>)</p></li>
+<li><p><strong>Robustness: the results hold under stricter station rules, other need definitions, and other walking distances.</strong> Limiting stations to those open 24/7 without restriction changes coverage from 22.2% to 21.7%. (<a href="./analysis/06-robustness.html">Page 6</a>)</p></li>
+<li><p><strong>Siting: targeting need closes most of the income gap; targeting revenue widens it.</strong> With 100 new corridor sites, a need-targeted rule reaches 87.1% of need, close to the 89.2% possible with no location limit; revenue-targeted siting reaches 64.7% and random corridor sites 46.1%. Among few-garage block groups, the coverage gap between lower- and higher-income block groups moves from −20.6 percentage points today to −2.5 under need-targeted siting and −54.7 under revenue-targeted siting. The need-targeted rule is designed to raise coverage, so the income comparison is the outcome it does not target. (<a href="./analysis/07-siting.html">Page 7</a>)</p></li>
+</ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/siting_outcomes.png" class="img-fluid figure-img" alt="Two line charts. Left: share of need households covered rises fastest under need-targeted rules, reaching about 87 to 89 percent at 100 sites, compared with about 65 percent for revenue-targeted and 46 percent for random corridor sites. Right: the income coverage gap among few-garage block groups moves toward zero under need-targeted rules and widens to about minus 55 points under revenue-targeted siting at 100 sites."></p>
 <figcaption>Need covered (left) and the coverage gap between lower- and higher-income few-garage block groups (right) as new curbside sites are added under each rule.</figcaption>
 </figure>
 </div>
-<p>Results cover 1,246 block groups with housing units and 195 public Level 2 stations within one mile of the city. All measures are calculated once per block group, from its centroid.</p>
-<ol type="1">
-<li><p><strong>Most block groups are not within walking distance of public Level 2 charging.</strong> The median walk from a block group centroid to the nearest station is 6,473 ft (1.23 miles), and only 18.5% of block groups have a Level 2 port within 2,625 ft.</p></li>
-<li><p><strong>Most need is not covered.</strong> Of the estimated 293,306 vehicle households that may lack a garage under our block-group proxy, 22.2% are in block groups with a port within 2,625 ft. Lower-income block groups hold 44.0% of this need but 28.1% of the accessible ports per need household.</p></li>
-<li><p><strong>The existing network covers less need than every random placement we drew.</strong> Its 129 distinct sites cover 22.2% of need; 300 random placements of 129 sites covered 42.5% on average and never less, and a need-targeted placement would cover 91.3%. The difference also appears when all households are counted (19.7% compared with 40.8%). The benchmark describes a spatial pattern under the assumed candidate pool. It covers 12.8% of lower-income need and 30.5% of higher-income need.</p></li>
-<li><p><strong>The commercial-corridor restriction has a small modeled coverage cost at 100 placements.</strong> The need-targeted rule is designed to raise this coverage measure, so its advantage on that measure reflects its objective. With 100 new sites it reaches 87.1% of need, close to the 89.2% possible with no location limit. Revenue-targeted siting reaches 64.7%, farthest-first 49.0%, and random corridor sites 46.1%.</p></li>
-<li><p><strong>Targeting need closes most of the income gap; targeting revenue widens it.</strong> Among few-garage block groups, the coverage gap between lower- and higher-income block groups is −20.6 percentage points today. After 100 need-targeted corridor sites it is −2.5 points; after 100 revenue-targeted sites it is −54.7.</p></li>
-<li><p><strong>Example budgets and usage assumptions imply different outcomes.</strong> $1M buys 142 sites at a low cost estimate or 56 at a high one, covering 93.5% or 72.7% of need under the need-targeted rule. To pay back in 10 years a port must deliver 5.6 to 14.1 kWh per day, 3.8 to 9.4 times the median observed in a New York program, under these cost and price assumptions.</p></li>
-<li><p><strong>Many of the best public sites are also strong commercial sites.</strong> Benefit and revenue potential are correlated across candidate corridor locations (rank correlation 0.67), and 58% of the first 100 need-targeted sites fall in the top revenue quartile. These high-benefit, lower-index corridors warrant a closer look at their actual costs and usage potential.</p></li>
-<li><p><strong>Results hold under stricter station rules, other need definitions, and other walking distances.</strong> Details on the <a href="./analysis/06-robustness.html">robustness page</a>.</p></li>
+<ol start="8" type="1">
+<li><strong>Budget: payback depends heavily on usage.</strong> $1M buys 142 sites at a low cost estimate or 56 at a high one, covering 93.5% or 72.7% of need under the need-targeted rule. To pay back in 10 years a port must deliver 5.6 to 14.1 kWh per day, 3.8 to 9.4 times the median observed in a New York program. Benefit and revenue potential are correlated across candidate corridor locations (rank correlation 0.67), and 58% of the first 100 need-targeted sites fall in the top revenue quartile. (<a href="./analysis/07-siting.html">Page 7</a>)</li>
 </ol>
+</section>
+<section id="question" class="level2">
+<h2 class="anchored" data-anchor-id="question">Question</h2>
+<p>How much of Philadelphia’s estimated potential need for public Level 2 charging is within walking distance of the existing network? Is the network located where need is, once we account for where stations can plausibly be built? Under a fixed budget, how would different curbside siting rules change coverage, and who would gain access?</p>
+</section>
+<section id="approach" class="level2">
+<h2 class="anchored" data-anchor-id="approach">How we tested it</h2>
+<p>Each step checks the previous one in a way that could have failed.</p>
+<ol type="1">
+<li><strong>Define need without chargers.</strong> Multiply households with a vehicle by the share of residential parcels without a garage in each block group (ACS 2023 and OPA records).</li>
+<li><strong>Measure coverage.</strong> Walking distance on the OSMnx street network from each block group to public Level 2 ports; coverage within 2,625 ft (half a mile) and ports per need household (two-step floating catchment).</li>
+<li><strong>Compare with random layouts.</strong> Place the same number of sites at random 300 times and compare need covered.</li>
+<li><strong>Fit a statistical model.</strong> Random layouts ignore where chargers can be built, so we model station density with zoning, corridors, City facilities, jobs, and parking as controls, using a specification written before fitting. Bootstrap intervals give the uncertainty of the income gap.</li>
+<li><strong>Check timing.</strong> Compare opening dates by tract income.</li>
+<li><strong>Check robustness.</strong> Station access rules, four need definitions (including current plug-in registrations), and three walking distances.</li>
+<li><strong>Compare siting rules under a budget.</strong> Add new curbside sites by six rules, including need-targeted, revenue-targeted (an operator’s view), and random, and evaluate need covered, who benefits, and payback.</li>
+</ol>
+</section>
+<section id="background" class="level2">
+<h2 class="anchored" data-anchor-id="background">Background</h2>
+<p>Electric vehicle owners charge in two main ways. <strong>Level 2</strong> charging uses a 240 V circuit at home or a 208 V circuit at commercial sites, typically delivers about 7.2 kW, and adds roughly 25 miles of range per hour. It suits long stops: overnight at home, or several hours parked at work or near home. <strong>DC fast charging</strong> delivers much higher power and adds roughly 100 to 200 or more miles of range in 30 minutes, so it serves short stops, usually reached by car. (Source: U.S. Department of Energy, <a href="https://afdc.energy.gov/fuels/electricity-stations">Alternative Fuels Data Center</a>.)</p>
+<p>Charging at home requires a driveway or garage where a charger can be installed. Philadelphia is a rowhouse city: single-family attached homes account for 56% of housing units in the 2023 American Community Survey, and in areas where these homes are common, many residents have limited space for off-street parking or a home charger. For these residents, a public Level 2 station within walking distance is the practical substitute for a home charger: park the car, walk home, and come back hours later.</p>
+<p>The City is now planning a large expansion of public charging. Under <strong>ChargePHL</strong>, a 10-year public-private partnership introduced in City Council in April 2026, two vendors would install more than 800 public charging stations: Level 2 chargers at curbside locations along neighborhood commercial corridors and at municipal buildings, and Level 2 and DC fast chargers in City-owned and Philadelphia Parking Authority lots. The City cites dense housing areas where many residents cannot charge at home as a key gap, and the first stations are targeted for January 2027. The public description does not lay out a formal method for choosing sites. (Source: City of Philadelphia, <a href="https://www.phila.gov/2026-05-01-chargephl-the-city-of-philadelphias-public-ev-charging-initiative/">ChargePHL announcement</a>.)</p>
 </section>
 <section id="policy" class="level2">
 <h2 class="anchored" data-anchor-id="policy">Policy relevance</h2>
-<p>ChargePHL plans curbside Level 2 charging along neighborhood commercial corridors but has not published how sites will be chosen. At a fixed budget of 100 modeled placements, different rules reach different block groups. The scenarios can help planners decide which corridors to investigate. Household parking and charging surveys, actual usage, site costs, and curb and electrical checks would be needed to establish local demand and feasibility. The ranked corridors on the <a href="./analysis/04-siting.html">siting page</a> are candidates for review; each would still need checks of curb space, electrical service, parking rules, and residents’ interest.</p>
+<p>The statistical model suggests that stations have followed commercial activity, which is concentrated in higher-income areas. If new sites are chosen the same way, the coverage gap by income is likely to persist. ChargePHL plans curbside Level 2 charging along neighborhood commercial corridors but has not published how sites will be chosen. Our scenarios show that restricting sites to corridors costs little coverage if sites within corridors are chosen by need. The ranked corridors on the <a href="./analysis/07-siting.html">siting page</a> are candidates for review; each would still need checks of curb space, electrical service, parking rules, and residents’ interest. Household parking and charging surveys, actual usage, and site costs would be needed to establish local demand and feasibility.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
 <li><strong>Block groups, not residents.</strong> Distances are measured from block group centroids, and each block group counts once. Need is summed over block groups, so coverage describes neighborhoods, not individual households.</li>
-<li><strong>Garage share is a proxy.</strong> It is the share of residential parcels with a garage. It does not measure whether each household has a parking space, can install a charger, or where it charges. The proxy applies a parcel-level rate to vehicle households and cannot show whether those households occupy the parcels counted. Driveways without a garage are missing from the records.</li>
+<li><strong>Garage share is a proxy.</strong> It is the share of residential parcels with a garage. It does not measure whether each household has a parking space, can install a charger, or where it charges. Driveways without a garage are missing from the records.</li>
 <li><strong>Coverage is proximity, not capacity.</strong> A block group counts as covered if any port is within 2,625 ft. Two ports cannot serve every need household in reach; the ports-per-need measure on page 3 partly addresses this.</li>
-<li><strong>No neighborhood EV ownership or charger usage data.</strong> Need describes potential demand from vehicle households, not current EV owners. Revenue potential is a relative index built on assumptions, and payback uses national and out-of-state cost and usage benchmarks.</li>
+<li><strong>The model shows associations.</strong> Only 50 block groups contain a station, so single estimates are uncertain. Feasibility is proxied by zoning, corridors, City facilities, jobs, and parking; electric grid capacity is not included.</li>
+<li><strong>No neighborhood charger usage data.</strong> Need describes potential demand from vehicle households. Plug-in registrations are available only by ZIP code and may themselves respond to where chargers are, so they are used only as a robustness check. Revenue potential is a relative index, and payback uses national and out-of-state benchmarks.</li>
 <li><strong>Siting rules are simplified.</strong> Sites are street nodes on corridors; they do not account for curb space, power, parking rules, or community input. Random placement is a reference, not a feasible plan.</li>
 <li><strong>Income is measured at the tract level</strong>; 17 block groups lack a tract income estimate.</li>
 </ul>

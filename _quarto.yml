@@ -26,14 +26,14 @@ website:
       - section: "Home"
         href: index.qmd
         contents:
-          - text: "Background"
-            href: index.qmd#background
-          - text: "Question"
-            href: index.qmd#question
-          - text: "Approach"
-            href: index.qmd#approach
           - text: "Key findings"
             href: index.qmd#findings
+          - text: "Question"
+            href: index.qmd#question
+          - text: "How we tested it"
+            href: index.qmd#approach
+          - text: "Background"
+            href: index.qmd#background
           - text: "Policy relevance"
             href: index.qmd#policy
           - text: "Limitations"
@@ -81,25 +81,21 @@ website:
             href: analysis/03-need-supply.html#benchmark
           - text: "What this shows"
             href: analysis/03-need-supply.html#takeaways
-      - section: "4. Siting under a Budget"
-        href: analysis/04-siting.ipynb
+      - section: "4. Station Location Model"
+        href: analysis/04-station-model.ipynb
         contents:
-          - text: "Siting rules"
-            href: analysis/04-siting.html#rules
-          - text: "Need covered by each rule"
-            href: analysis/04-siting.html#curves
-          - text: "Who benefits"
-            href: analysis/04-siting.html#who
-          - text: "Budget and payback"
-            href: analysis/04-siting.html#budget
-          - text: "Benefit versus revenue"
-            href: analysis/04-siting.html#tradeoff
-          - text: "Ranked corridors"
-            href: analysis/04-siting.html#ranking
-          - text: "Map of sites"
-            href: analysis/04-siting.html#map
-          - text: "Takeaways"
-            href: analysis/04-siting.html#takeaways
+          - text: "Main result"
+            href: analysis/04-station-model.html#result
+          - text: "Why a statistical model"
+            href: analysis/04-station-model.html#why
+          - text: "Model"
+            href: analysis/04-station-model.html#model
+          - text: "Spatial dependence"
+            href: analysis/04-station-model.html#spatial
+          - text: "Sensitivity checks"
+            href: analysis/04-station-model.html#sensitivity
+          - text: "Coverage inequality with uncertainty"
+            href: analysis/04-station-model.html#inequality
       - section: "5. Station Opening Dates"
         href: analysis/05-opening-dates.ipynb
         contents:
@@ -124,6 +120,8 @@ website:
             href: analysis/06-robustness.html#spot-checks
           - text: "Need definitions and catchments"
             href: analysis/06-robustness.html#need-defs
+          - text: "Current EV adoption"
+            href: analysis/06-robustness.html#ev-share
           - text: "Station rules and coverage of need"
             href: analysis/06-robustness.html#station-need
           - text: "Revenue index without income weighting"
@@ -132,6 +130,25 @@ website:
             href: analysis/06-robustness.html#location
           - text: "What this means"
             href: analysis/06-robustness.html#meaning
+      - section: "7. Siting under a Budget"
+        href: analysis/07-siting.ipynb
+        contents:
+          - text: "Siting rules"
+            href: analysis/07-siting.html#rules
+          - text: "Need covered by each rule"
+            href: analysis/07-siting.html#curves
+          - text: "Who benefits"
+            href: analysis/07-siting.html#who
+          - text: "Budget and payback"
+            href: analysis/07-siting.html#budget
+          - text: "Benefit versus revenue"
+            href: analysis/07-siting.html#tradeoff
+          - text: "Ranked corridors"
+            href: analysis/07-siting.html#ranking
+          - text: "Map of sites"
+            href: analysis/07-siting.html#map
+          - text: "Takeaways"
+            href: analysis/07-siting.html#takeaways
       - text: "Team"
         href: team.qmd
 

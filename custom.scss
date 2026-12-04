@@ -42,6 +42,16 @@ thead th { background: #EAF6F3; color: $navy; }
   border-radius: 999px; text-decoration: none; font-weight: 600; }
 .btn-hero:hover { background: $teal-dark; }
 .hero-map img { width: 100%; }
+
+/* Step-by-step maps (home hero tabs) */
+.step-maps .nav-tabs { border-bottom: 2px solid rgba($teal, 0.25); flex-wrap: nowrap; }
+.step-maps .nav-tabs .nav-link { color: $navy; font-size: .82rem; font-weight: 600; padding: .35rem .55rem;
+  border: none; border-bottom: 3px solid transparent; background: none; white-space: nowrap; }
+.step-maps .nav-tabs .nav-link:hover { color: $teal-dark; }
+.step-maps .nav-tabs .nav-link.active { color: $orange; border-bottom-color: $orange; background: none; }
+.step-maps .tab-content { border: none; padding: .6rem 0 0; }
+.step-maps figure, .step-maps p { margin-bottom: .2rem; }
+.step-caption { display: block; text-align: center; font-size: .85rem; color: #52606D; }
 @media (max-width: 768px) { .stat-grid { grid-template-columns: 1fr; } }
 
 /* Team */

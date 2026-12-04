@@ -25,5 +25,5 @@ title: "Team"
 :::
 
 ::: {.page-nav}
-[← 6. Robustness Checks](analysis/06-robustness.ipynb){.nav-prev}
+[← 7. Siting under a Budget](analysis/07-siting.ipynb){.nav-prev}
 :::
