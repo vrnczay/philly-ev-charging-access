@@ -9,7 +9,7 @@ CPLN 6720 / MUSA 5500 final project: whether public Level 2 charging in Philadel
 - `index.qmd`: home page, written as full-width scenes in raw HTML (hero, question, how the analysis runs, scroll-driven step maps, three key findings, background and policy, limitations, repository); it uses `page-layout: custom` with no sidebar
 - `analysis/01-06*.ipynb` and `analysis/appendix-opening-dates.ipynb`: analysis pages in the order of the argument (data, access, need and supply, station location model, robustness, siting; station opening dates are an appendix page); the narrative text is in markdown cells
 - `_quarto.yml`: site config, including the sidebar table of contents
-- `scripts/`, `src/`: data pipeline and shared helpers; `scripts/07_need_supply_siting.py` computes need, 2SFCA, the benchmark, and siting rules; `scripts/08_feasibility_covariates.py` builds the page 4 model covariates; `scripts/09_step_maps.py` draws the step maps; `scripts/10_hero_map.py` draws the dark home hero map; `src/style.py` holds the site color palette
+- `scripts/`, `src/`: data pipeline and shared helpers; `scripts/07_need_supply_siting.py` computes need, 2SFCA, the benchmark, and siting rules; `scripts/08_feasibility_covariates.py` builds the page 4 model covariates; `scripts/09_step_maps.py` draws the step maps; `src/style.py` holds the site color palette
 - `team.qmd`, `custom.scss`, `images/`: team page, site theme, figures
 - `_includes/site.html`: script on every page (reading progress bar, the page rail in each analysis page banner, top-navigation highlight, reveal on scroll); its page list must match the analysis pages
 - `data/processed/`: pipeline outputs the notebooks read

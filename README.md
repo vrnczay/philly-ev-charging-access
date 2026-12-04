@@ -41,7 +41,7 @@ archive/                  2026-11-17 data feasibility check, reference only
 ## Reproduce
 1. Put a Census API key in `census_key.txt` (git-ignored).
 2. Run `run_pipeline.bat` (or the three scripts in order) in the course `geospatial` environment.
-3. Run `scripts/graph_to_npz.py data/raw/walk_buffered.graphml data/raw/walk_buffered.npz`, then `scripts/05_access_sensitivity.py`, `scripts/07_need_supply_siting.py` (about one minute), `scripts/08_feasibility_covariates.py` (zoning, City facilities, LODES jobs, OpenStreetMap parking and substations, ACS renter share), `scripts/09_step_maps.py` (the step-by-step maps in `images/steps/`), and `scripts/10_hero_map.py` (the home hero map).
+3. Run `scripts/graph_to_npz.py data/raw/walk_buffered.graphml data/raw/walk_buffered.npz`, then `scripts/05_access_sensitivity.py`, `scripts/07_need_supply_siting.py` (about one minute), `scripts/08_feasibility_covariates.py` (zoning, City facilities, LODES jobs, OpenStreetMap parking and substations, ACS renter share), and `scripts/09_step_maps.py` (the step-by-step maps in `images/steps/`).
 4. Run the notebooks in `analysis/`, then `quarto render`. The site builds to `docs/` for GitHub Pages.
 
 `scripts/06_geography_covariates.py` and `data/processed/bg_covariates.csv` belong to an earlier location adjustment that the site no longer uses (see `PROJECT_WORKFLOW.md`, section 4.12); `dist_cityhall_m` is reused only in sensitivity check S1 on page 4. The page 4 model specification, written before fitting, is `analysis/station_model_rules.md`.
