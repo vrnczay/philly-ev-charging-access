@@ -24,6 +24,7 @@ group centroid, as for l2_ports_800.
 Outputs (data/processed/):
   bg_need.csv, benchmark_draws.csv, siting_curves.csv, siting_sites.csv,
   candidate_scores.csv, bg_siting.csv, robustness_need.csv,
+  benchmark_example_sites.csv, benchmark_example_bg.csv (for the step maps),
   commercial_corridors.geojson (downloaded if missing)
 """
 import sys
@@ -73,7 +74,27 @@ nb = len(bg)
 bg["veh_hh"] = bg.households * (1 - bg.zero_veh_share)
 bg["need"] = bg.veh_hh * (1 - bg.garage_share)
 bg["need_attached"] = bg.veh_hh * bg.attached_share
-for c in ["veh_hh", "need", "need_attached"]:
+
+# Current EV adoption (sensitivity only): PennDOT plug-in registrations (BEV + PHEV)
+# as a share of all registrations by ZIP code, 2026 Q1, area-weighted to block groups.
+EV_ZIP = RAW.parent / "cache" / "penndot_ev_zip_191.geojson"
+if not EV_ZIP.exists():
+    q = urllib.parse.urlencode({"where": "IP LIKE '191%'", "outFields": "*", "outSR": 4326,
+                                "returnGeometry": "true", "f": "geojson"})
+    urllib.request.urlretrieve("https://imagery.pasda.psu.edu/ArcGIS/rest/services/pasda/"
+                               f"PennDOT/MapServer/30/query?{q}", EV_ZIP)
+ez = gpd.read_file(EV_ZIP)
+ez = ez[ez.REGISTRATI == "2026"].to_crs(CRS_M)
+ez = ez[ez.TOTAL_REG_ > 0]
+ez["ev_share"] = (ez.BEV_Q1 + ez.PHEV_Q1) / ez.TOTAL_REG_
+ov = gpd.overlay(bg[["GEOID", "geometry"]], ez[["ev_share", "geometry"]], how="intersection",
+                 keep_geom_type=True)
+ov["a"] = ov.geometry.area
+evs = ov.groupby("GEOID").apply(lambda g: np.average(g.ev_share, weights=g.a))
+bg["ev_share"] = bg.GEOID.map(evs)
+bg["ev_share"] = bg.ev_share.fillna(bg.ev_share.median())
+bg["need_ev"] = bg.veh_hh * (1 - bg.garage_share) * bg.ev_share
+for c in ["veh_hh", "need", "need_attached", "need_ev"]:
     bg[c] = bg[c].fillna(0)
 inc_med = bg.med_income.median()
 gar_med = bg.garage_share.median()
@@ -133,7 +154,7 @@ pop_j = np.asarray(CT[st_nodes] @ need).ravel()        # need within 800 m of ea
 R = np.where(pop_j > 0, ports_by_node.to_numpy() / np.where(pop_j > 0, pop_j, 1), 0)
 a2sfca = np.asarray(C[:, st_nodes] @ R).ravel() * 1000  # ports per 1,000 need households
 
-out = bg[["GEOID", "households", "veh_hh", "need", "need_attached", "garage_share",
+out = bg[["GEOID", "households", "veh_hh", "need", "need_attached", "ev_share", "need_ev", "garage_share",
           "attached_share", "med_income", "walk_l2_m"]].copy()
 out["covered_800"] = cov0
 out["covered_800_S1"] = covered_by(st_nodes_s1)
@@ -316,6 +337,7 @@ bs.to_csv(PROCESSED / "bg_siting.csv", index=False)
 # ---------------------------------------------------------------- B: benchmark
 K = len(st_nodes)
 hh = bg.households.fillna(0).to_numpy()
+need_ev = bg.need_ev.to_numpy()
 draws = []
 
 
@@ -323,26 +345,44 @@ def summarize(label, draw, cov):
     return {"placement": label, "draw": draw,
             "need_cov_share": need[cov].sum() / need.sum(),
             "hh_cov_share": hh[cov].sum() / hh.sum(),
+            "ev_need_cov_share": need_ev[cov].sum() / need_ev.sum(),
             "need_cov_lower": need[cov & lower].sum() / need[lower].sum(),
             "need_cov_higher": need[cov & higher].sum() / need[higher].sum()}
 
 
 draws.append(summarize("Existing stations", 0, cov0))
+rand_nodes = []
 for dr in range(N_DRAWS):
-    draws.append(summarize("Random, any street", dr, covered_by(RNG.choice(cand_city, K, replace=False))))
+    rn = RNG.choice(cand_city, K, replace=False); rand_nodes.append(rn)
+    draws.append(summarize("Random, any street", dr, covered_by(rn)))
     draws.append(summarize("Random, corridors", dr, covered_by(RNG.choice(cand_corr, K, replace=False))))
 _, s, _ = greedy_need(cand_city, need, np.zeros(nb, bool), K, MT=CT)
 draws.append(summarize("Need-targeted, any street", 0, s[-1]))
 _, s, _ = greedy_need(cand_corr, need, np.zeros(nb, bool), K, MT=CT)
 draws.append(summarize("Need-targeted, corridors", 0, s[-1]))
 pd.DataFrame(draws).assign(n_sites=K).to_csv(PROCESSED / "benchmark_draws.csv", index=False)
+
+# example for the step maps: the random draw closest to the median coverage, and
+# coverage after 100 need-targeted corridor sites added to the existing network
+rs = np.array([d["need_cov_share"] for d in draws if d["placement"] == "Random, any street"])
+ex = int(np.argmin(np.abs(rs - np.median(rs))))
+exn = rand_nodes[ex]
+exll = gpd.GeoSeries(gpd.points_from_xy(nx[exn], ny[exn]), crs=CRS_M).to_crs(4326)
+pd.DataFrame({"draw": ex, "node": exn, "lon": exll.x, "lat": exll.y}).to_csv(
+    PROCESSED / "benchmark_example_sites.csv", index=False)
+pd.DataFrame({"GEOID": bg.GEOID, "covered_existing": cov0, "covered_random_example": covered_by(exn),
+              "covered_need100_corridors": rules["Need-targeted, corridors"][1][99]}).to_csv(
+    PROCESSED / "benchmark_example_bg.csv", index=False)
+print(f"example random draw {ex}: need covered {rs[ex]:.3f} (median {np.median(rs):.3f})", flush=True)
 print("benchmark done, K =", K, flush=True)
 
 # ---------------------------------------------------------------- robustness
 # Corridor need-targeted siting (100 sites) chosen under one need definition or
 # catchment, evaluated under each definition.
 rob = []
-need_defs = {"No garage (main)": need, "Attached housing": bg.need_attached.to_numpy(), "All vehicle households": veh}
+need_defs = {"No garage (main)": need, "Attached housing": bg.need_attached.to_numpy(), "All vehicle households": veh,
+             "Current EV share, no garage": bg.need_ev.to_numpy()}
+RNG_EV = np.random.default_rng(6721)   # separate stream for the EV definition's random reference
 for cut in [400, 800, 1200]:
     M = catch(cut); MT = M.T.tocsr()
     c0 = covered_by(st_nodes, M)
@@ -354,7 +394,8 @@ for cut in [400, 800, 1200]:
                         "new_share_of_uncovered": w2[new].sum() / w2[~c0].sum()})
     # random corridor reference for the same catchment
     for evald, w2 in need_defs.items():
-        vals = [w2[(covered_by(RNG.choice(cand_corr, 100, replace=False), M) | c0) & ~c0].sum() / w2[~c0].sum()
+        rg = RNG_EV if evald.startswith("Current EV") else RNG
+        vals = [w2[(covered_by(rg.choice(cand_corr, 100, replace=False), M) | c0) & ~c0].sum() / w2[~c0].sum()
                 for _ in range(100)]
         rob.append({"catchment_m": cut, "chosen_by": "Random corridor (mean)", "evaluated_on": evald,
                     "new_share_of_uncovered": float(np.mean(vals))})

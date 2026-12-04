@@ -6,33 +6,101 @@ title-block-banner: true
 
 ::: {.hero}
 :::: {.columns}
-::::: {.column width="52%"}
-[Where does Philadelphia's public charging network reach households that may have limited options at home? We estimate potential need from vehicle ownership and garage records, compare that estimate with existing Level 2 access, and model how new curbside chargers could change coverage.]{.hero-lead}
+::::: {.column width="50%"}
+[Philadelphia's public Level 2 network covers less of the households that may lack home charging than a random layout of the same number of sites would. Statistically, stations track jobs and commercial corridors, and lower-income block groups have clearly less of their need covered.]{.hero-lead}
 
 ::: {.stat-grid}
 ::: {.stat-card}
 [22.2%]{.stat-num}
-[of estimated potential need is in block groups within a 2,625 ft walk of a public Level 2 port]{.stat-label}
+[of estimated potential need is within a 2,625 ft walk of a public Level 2 port]{.stat-label}
 :::
 ::: {.stat-card}
 [42.5%]{.stat-num}
-[average coverage if the same 129 station sites were placed at random]{.stat-label}
+[average coverage if the same 129 sites were placed at random; all 300 random layouts did better than today]{.stat-label}
 :::
 ::: {.stat-card .accent}
 [87.1%]{.stat-num}
-[coverage with 100 new curbside sites on commercial corridors, chosen to target need]{.stat-label}
+[coverage after 100 new curbside sites on commercial corridors, chosen to target need]{.stat-label}
 :::
 :::
 
-[See the main finding →](#findings){.btn-hero}
+[See the findings step by step →](#findings){.btn-hero}
 :::::
-::::: {.column width="4%"}
+::::: {.column width="3%"}
 :::::
-::::: {.column width="44%" .hero-map}
-![](images/hero_map.png){fig-alt="Map of Philadelphia block groups shaded by walking distance to the nearest public Level 2 station, with existing stations as dots and the first 100 need-targeted curbside sites as orange diamonds."}
+::::: {.column width="47%" .hero-map}
+::: {.panel-tabset .step-maps}
+### 1. Need
+
+![](images/steps/step1.png){fig-alt="Map of Philadelphia block groups shaded in teal by need households per square kilometer; need is densest in rowhouse neighborhoods of North, West, and South Philadelphia."}
+
+[Where households with a vehicle but no garage are]{.step-caption}
+
+### 2. Today
+
+![](images/steps/step2.png){fig-alt="Map showing block groups covered by today's stations in teal, concentrated in Center City and a few clusters, with most high-need block groups in grey."}
+
+[Block groups within a 2,625 ft walk of today's stations: 22.2% of need]{.step-caption}
+
+### 3. Random
+
+![](images/steps/step3.png){fig-alt="Map with random sites marked by navy crosses spread across the city and covered block groups in mustard, covering far more of the city than today's network."}
+
+[The same number of sites placed at random: 42.5% on average]{.step-caption}
+
+### 4. Why
+
+![](images/steps/step4.png){fig-alt="Map of block groups shaded by jobs per square kilometer, with commercial corridors outlined in teal and stations as navy dots clustered in Center City and along corridors."}
+
+[Stations follow jobs and commercial corridors]{.step-caption}
+
+### 5. Fix
+
+![](images/steps/step5.png){fig-alt="Map with today's covered block groups in teal and block groups newly covered by 100 need-targeted corridor sites in orange across North, West, South, and Northeast Philadelphia."}
+
+[Adding 100 need-targeted corridor sites: 87.1% of need]{.step-caption}
+:::
 :::::
 ::::
 :::
+
+## Key findings {#findings}
+
+Results cover 1,246 block groups with housing units and 195 public Level 2 stations within one mile of the city. Each finding follows one step of the analysis; all measures are calculated once per block group, from its centroid.
+
+1. **Need is estimated without charger locations.** Using household, vehicle, and parcel records only, we estimate 293,306 vehicle households that may lack a garage under our block-group proxy. Charger locations and income are not part of this estimate, so the comparisons that follow could have come out either way. ([Page 3](analysis/03-need-supply.ipynb))
+
+2. **Coverage: most need is not within walking distance.** 22.2% of need is in block groups with a public Level 2 port within 2,625 ft. The median walk from a block group centroid to the nearest station is 6,473 ft (1.23 miles), and only 18.5% of block groups have a port within 2,625 ft. Coverage is 12.8% of lower-income need and 30.5% of higher-income need. ([Pages 2](analysis/02-access.ipynb) and [3](analysis/03-need-supply.ipynb))
+
+3. **Benchmark: today's layout covers less need than every random layout we drew.** 300 random placements of the same 129 sites covered 42.5% of need on average, and none covered less than today's network. The difference also appears when all households are counted (19.7% compared with 40.8%), and when need is weighted by current plug-in vehicle registrations (38.1% compared with 49.0%). ([Pages 3](analysis/03-need-supply.ipynb) and [6](analysis/06-robustness.ipynb))
+
+4. **Statistical model: stations follow commercial activity, and the income gap is clear.** In a pre-specified negative binomial model of station density, each doubling of job density is associated with 1.83 times the density (95% CI 1.50 to 2.23) and a commercial corridor with 4.05 times (1.09 to 15.10). Stations are not less dense where need is higher (1.32, 1.00 to 1.76), and the income estimate is imprecise (1.41, 0.72 to 2.79). The coverage gap is not: lower-income block groups have 17.7 percentage points less of their need covered (95% interval −25.7 to −9.9). ([Page 4](analysis/04-station-model.ipynb))
+
+5. **Timing: higher-income tracts got stations earlier.** They hold 114 of the 182 stations inside the city, compared with 41 in lower-income tracts, and their median opening date is July 2023, compared with November 2023. ([Page 5](analysis/05-opening-dates.ipynb))
+
+6. **Robustness: the results hold under stricter station rules, other need definitions, and other walking distances.** Limiting stations to those open 24/7 without restriction changes coverage from 22.2% to 21.7%. ([Page 6](analysis/06-robustness.ipynb))
+
+7. **Siting: targeting need closes most of the income gap; targeting revenue widens it.** With 100 new corridor sites, a need-targeted rule reaches 87.1% of need, close to the 89.2% possible with no location limit; revenue-targeted siting reaches 64.7% and random corridor sites 46.1%. Among few-garage block groups, the coverage gap between lower- and higher-income block groups moves from −20.6 percentage points today to −2.5 under need-targeted siting and −54.7 under revenue-targeted siting. The need-targeted rule is designed to raise coverage, so the income comparison is the outcome it does not target. ([Page 7](analysis/07-siting.ipynb))
+
+![Need covered (left) and the coverage gap between lower- and higher-income few-garage block groups (right) as new curbside sites are added under each rule.](images/siting_outcomes.png){fig-alt="Two line charts. Left: share of need households covered rises fastest under need-targeted rules, reaching about 87 to 89 percent at 100 sites, compared with about 65 percent for revenue-targeted and 46 percent for random corridor sites. Right: the income coverage gap among few-garage block groups moves toward zero under need-targeted rules and widens to about minus 55 points under revenue-targeted siting at 100 sites."}
+
+8. **Budget: payback depends heavily on usage.** $1M buys 142 sites at a low cost estimate or 56 at a high one, covering 93.5% or 72.7% of need under the need-targeted rule. To pay back in 10 years a port must deliver 5.6 to 14.1 kWh per day, 3.8 to 9.4 times the median observed in a New York program. Benefit and revenue potential are correlated across candidate corridor locations (rank correlation 0.67), and 58% of the first 100 need-targeted sites fall in the top revenue quartile. ([Page 7](analysis/07-siting.ipynb))
+
+## Question {#question}
+
+How much of Philadelphia's estimated potential need for public Level 2 charging is within walking distance of the existing network? Is the network located where need is, once we account for where stations can plausibly be built? Under a fixed budget, how would different curbside siting rules change coverage, and who would gain access?
+
+## How we tested it {#approach}
+
+Each step checks the previous one in a way that could have failed.
+
+1. **Define need without chargers.** Multiply households with a vehicle by the share of residential parcels without a garage in each block group (ACS 2023 and OPA records).
+2. **Measure coverage.** Walking distance on the OSMnx street network from each block group to public Level 2 ports; coverage within 2,625 ft (half a mile) and ports per need household (two-step floating catchment).
+3. **Compare with random layouts.** Place the same number of sites at random 300 times and compare need covered.
+4. **Fit a statistical model.** Random layouts ignore where chargers can be built, so we model station density with zoning, corridors, City facilities, jobs, and parking as controls, using a specification written before fitting. Bootstrap intervals give the uncertainty of the income gap.
+5. **Check timing.** Compare opening dates by tract income.
+6. **Check robustness.** Station access rules, four need definitions (including current plug-in registrations), and three walking distances.
+7. **Compare siting rules under a budget.** Add new curbside sites by six rules, including need-targeted, revenue-targeted (an operator's view), and random, and evaluate need covered, who benefits, and payback.
 
 ## Background {#background}
 
@@ -42,50 +110,16 @@ Charging at home requires a driveway or garage where a charger can be installed.
 
 The City is now planning a large expansion of public charging. Under **ChargePHL**, a 10-year public-private partnership introduced in City Council in April 2026, two vendors would install more than 800 public charging stations: Level 2 chargers at curbside locations along neighborhood commercial corridors and at municipal buildings, and Level 2 and DC fast chargers in City-owned and Philadelphia Parking Authority lots. The City cites dense housing areas where many residents cannot charge at home as a key gap, and the first stations are targeted for January 2027. The public description does not lay out a formal method for choosing sites. (Source: City of Philadelphia, [ChargePHL announcement](https://www.phila.gov/2026-05-01-chargephl-the-city-of-philadelphias-public-ev-charging-initiative/).)
 
-## Question {#question}
-
-How much of Philadelphia's estimated potential need for public Level 2 charging is within walking distance of the existing network? Under the same modeled budget, how would different curbside siting rules change coverage, and who would gain access?
-
-## Approach {#approach}
-
-1. **Estimate potential need using housing and vehicle data.** Multiply households with a vehicle by the share of residential parcels without a garage in each block group (ACS 2023 and OPA records). Station locations, walking distances, and income are absent from this measure.
-2. **Measure supply against need.** Walking distance on the OSMnx street network from each block group to public Level 2 ports; coverage within 2,625 ft (half a mile) and ports per need household (two-step floating catchment).
-3. **Compare the existing network with alternative layouts.** Keep the same number of network locations and measure coverage under specified random-placement and need-targeted scenarios.
-4. **Compare siting rules under a budget.** Add new curbside sites by six rules, including need-targeted, revenue-targeted (an operator's view), and random, and evaluate need covered, who benefits, and payback.
-
-## Key findings {#findings}
-
-**Main result.** The existing network covers 22.2% of estimated potential need, compared with 42.5% on average when the same number of locations are drawn from the city's walking network. That comparison quantifies the difference under the chosen benchmark. In a separate simulation, a rule that targets previously uncovered need would bring the few-garage income coverage gap from −20.6 to −2.5 percentage points after 100 new corridor placements. The rule uses vehicle and garage data, so the income comparison shows who benefits beyond the coverage objective.
-
-![Need covered (left) and the coverage gap between lower- and higher-income few-garage block groups (right) as new curbside sites are added under each rule.](images/siting_outcomes.png){fig-alt="Two line charts. Left: share of need households covered rises fastest under need-targeted rules, reaching about 87 to 89 percent at 100 sites, compared with about 65 percent for revenue-targeted and 46 percent for random corridor sites. Right: the income coverage gap among few-garage block groups moves toward zero under need-targeted rules and widens to about minus 55 points under revenue-targeted siting at 100 sites."}
-
-Results cover 1,246 block groups with housing units and 195 public Level 2 stations within one mile of the city. All measures are calculated once per block group, from its centroid.
-
-1. **Most block groups are not within walking distance of public Level 2 charging.** The median walk from a block group centroid to the nearest station is 6,473 ft (1.23 miles), and only 18.5% of block groups have a Level 2 port within 2,625 ft.
-
-2. **Most need is not covered.** Of the estimated 293,306 vehicle households that may lack a garage under our block-group proxy, 22.2% are in block groups with a port within 2,625 ft. Lower-income block groups hold 44.0% of this need but 28.1% of the accessible ports per need household.
-
-3. **The existing network covers less need than every random placement we drew.** Its 129 distinct sites cover 22.2% of need; 300 random placements of 129 sites covered 42.5% on average and never less, and a need-targeted placement would cover 91.3%. The difference also appears when all households are counted (19.7% compared with 40.8%). The benchmark describes a spatial pattern under the assumed candidate pool. It covers 12.8% of lower-income need and 30.5% of higher-income need.
-
-4. **The commercial-corridor restriction has a small modeled coverage cost at 100 placements.** The need-targeted rule is designed to raise this coverage measure, so its advantage on that measure reflects its objective. With 100 new sites it reaches 87.1% of need, close to the 89.2% possible with no location limit. Revenue-targeted siting reaches 64.7%, farthest-first 49.0%, and random corridor sites 46.1%.
-
-5. **Targeting need closes most of the income gap; targeting revenue widens it.** Among few-garage block groups, the coverage gap between lower- and higher-income block groups is −20.6 percentage points today. After 100 need-targeted corridor sites it is −2.5 points; after 100 revenue-targeted sites it is −54.7.
-
-6. **Example budgets and usage assumptions imply different outcomes.** $1M buys 142 sites at a low cost estimate or 56 at a high one, covering 93.5% or 72.7% of need under the need-targeted rule. To pay back in 10 years a port must deliver 5.6 to 14.1 kWh per day, 3.8 to 9.4 times the median observed in a New York program, under these cost and price assumptions.
-
-7. **Many of the best public sites are also strong commercial sites.** Benefit and revenue potential are correlated across candidate corridor locations (rank correlation 0.67), and 58% of the first 100 need-targeted sites fall in the top revenue quartile. These high-benefit, lower-index corridors warrant a closer look at their actual costs and usage potential.
-
-8. **Results hold under stricter station rules, other need definitions, and other walking distances.** Details on the [robustness page](analysis/06-robustness.ipynb).
-
 ## Policy relevance {#policy}
 
-ChargePHL plans curbside Level 2 charging along neighborhood commercial corridors but has not published how sites will be chosen. At a fixed budget of 100 modeled placements, different rules reach different block groups. The scenarios can help planners decide which corridors to investigate. Household parking and charging surveys, actual usage, site costs, and curb and electrical checks would be needed to establish local demand and feasibility. The ranked corridors on the [siting page](analysis/04-siting.ipynb) are candidates for review; each would still need checks of curb space, electrical service, parking rules, and residents' interest.
+The statistical model suggests that stations have followed commercial activity, which is concentrated in higher-income areas. If new sites are chosen the same way, the coverage gap by income is likely to persist. ChargePHL plans curbside Level 2 charging along neighborhood commercial corridors but has not published how sites will be chosen. Our scenarios show that restricting sites to corridors costs little coverage if sites within corridors are chosen by need. The ranked corridors on the [siting page](analysis/07-siting.ipynb) are candidates for review; each would still need checks of curb space, electrical service, parking rules, and residents' interest. Household parking and charging surveys, actual usage, and site costs would be needed to establish local demand and feasibility.
 
 ## Limitations {#limitations}
 - **Block groups, not residents.** Distances are measured from block group centroids, and each block group counts once. Need is summed over block groups, so coverage describes neighborhoods, not individual households.
-- **Garage share is a proxy.** It is the share of residential parcels with a garage. It does not measure whether each household has a parking space, can install a charger, or where it charges. The proxy applies a parcel-level rate to vehicle households and cannot show whether those households occupy the parcels counted. Driveways without a garage are missing from the records.
+- **Garage share is a proxy.** It is the share of residential parcels with a garage. It does not measure whether each household has a parking space, can install a charger, or where it charges. Driveways without a garage are missing from the records.
 - **Coverage is proximity, not capacity.** A block group counts as covered if any port is within 2,625 ft. Two ports cannot serve every need household in reach; the ports-per-need measure on page 3 partly addresses this.
-- **No neighborhood EV ownership or charger usage data.** Need describes potential demand from vehicle households, not current EV owners. Revenue potential is a relative index built on assumptions, and payback uses national and out-of-state cost and usage benchmarks.
+- **The model shows associations.** Only 50 block groups contain a station, so single estimates are uncertain. Feasibility is proxied by zoning, corridors, City facilities, jobs, and parking; electric grid capacity is not included.
+- **No neighborhood charger usage data.** Need describes potential demand from vehicle households. Plug-in registrations are available only by ZIP code and may themselves respond to where chargers are, so they are used only as a robustness check. Revenue potential is a relative index, and payback uses national and out-of-state benchmarks.
 - **Siting rules are simplified.** Sites are street nodes on corridors; they do not account for curb space, power, parking rules, or community input. Random placement is a reference, not a feasible plan.
 - **Income is measured at the tract level**; 17 block groups lack a tract income estimate.
 

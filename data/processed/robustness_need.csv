@@ -2,36 +2,60 @@ catchment_m,chosen_by,evaluated_on,new_share_of_uncovered
 400,No garage (main),No garage (main),0.4598173266837437
 400,No garage (main),Attached housing,0.3313423367274341
 400,No garage (main),All vehicle households,0.3147143642627108
+400,No garage (main),"Current EV share, no garage",0.49792197525392506
 400,Attached housing,No garage (main),0.36057464409902734
 400,Attached housing,Attached housing,0.4166827110749367
 400,Attached housing,All vehicle households,0.3268175544508904
+400,Attached housing,"Current EV share, no garage",0.3495409834270155
 400,All vehicle households,No garage (main),0.3924738511913332
 400,All vehicle households,Attached housing,0.37917470335940706
 400,All vehicle households,All vehicle households,0.35888999854124354
+400,All vehicle households,"Current EV share, no garage",0.4348552637348773
+400,"Current EV share, no garage",No garage (main),0.41226464229746707
+400,"Current EV share, no garage",Attached housing,0.2723722588742364
+400,"Current EV share, no garage",All vehicle households,0.28426001772950166
+400,"Current EV share, no garage","Current EV share, no garage",0.5676591771280755
 400,Random corridor (mean),No garage (main),0.10460348367198391
 400,Random corridor (mean),Attached housing,0.08020461473280432
 400,Random corridor (mean),All vehicle households,0.08852798007114242
+400,Random corridor (mean),"Current EV share, no garage",0.13295187279868406
 800,No garage (main),No garage (main),0.834014920272048
 800,No garage (main),Attached housing,0.7242793898553113
 800,No garage (main),All vehicle households,0.6855252511546328
+800,No garage (main),"Current EV share, no garage",0.8254563498304612
 800,Attached housing,No garage (main),0.7613139001071388
 800,Attached housing,Attached housing,0.8125596318764289
 800,Attached housing,All vehicle households,0.7114347601027233
+800,Attached housing,"Current EV share, no garage",0.7089262812207492
 800,All vehicle households,No garage (main),0.7822397499180862
 800,All vehicle households,Attached housing,0.7827952475561016
 800,All vehicle households,All vehicle households,0.7410833195129183
+800,All vehicle households,"Current EV share, no garage",0.7697272110283078
+800,"Current EV share, no garage",No garage (main),0.8214338516629447
+800,"Current EV share, no garage",Attached housing,0.6960593131281606
+800,"Current EV share, no garage",All vehicle households,0.679205552288912
+800,"Current EV share, no garage","Current EV share, no garage",0.849327157393436
 800,Random corridor (mean),No garage (main),0.30052313671956044
 800,Random corridor (mean),Attached housing,0.2821917188482562
 800,Random corridor (mean),All vehicle households,0.27963494001939876
+800,Random corridor (mean),"Current EV share, no garage",0.3233716291163992
 1200,No garage (main),No garage (main),0.982912654989151
 1200,No garage (main),Attached housing,0.9689845549390972
 1200,No garage (main),All vehicle households,0.9514387718059609
+1200,No garage (main),"Current EV share, no garage",0.9762736883510199
 1200,Attached housing,No garage (main),0.9713720107161147
 1200,Attached housing,Attached housing,0.9789159360973675
 1200,Attached housing,All vehicle households,0.9524277755704637
+1200,Attached housing,"Current EV share, no garage",0.9633740803866022
 1200,All vehicle households,No garage (main),0.9818906523943524
 1200,All vehicle households,Attached housing,0.9751079007774401
 1200,All vehicle households,All vehicle households,0.9610343950355441
+1200,All vehicle households,"Current EV share, no garage",0.9772534350227872
+1200,"Current EV share, no garage",No garage (main),0.9835710946754799
+1200,"Current EV share, no garage",Attached housing,0.9734064740328172
+1200,"Current EV share, no garage",All vehicle households,0.9576786423779537
+1200,"Current EV share, no garage","Current EV share, no garage",0.9786278585589271
 1200,Random corridor (mean),No garage (main),0.5158239466902838
 1200,Random corridor (mean),Attached housing,0.49645274685428076
 1200,Random corridor (mean),All vehicle households,0.4797474610329657
+1200,Random corridor (mean),"Current EV share, no garage",0.5157236642055318

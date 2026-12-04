@@ -28,7 +28,7 @@ run_pipeline.bat          runs scripts 01-03 in the `geospatial` conda env
 scripts/                  01 collect data, 02 build networks, 03 access metrics, 04 hero map,
                           05 station access scenarios, 07 need, 2SFCA, benchmark, siting rules
 src/                      config.py (paths, parameters), utils.py (shared helpers)
-analysis/                 notebooks 01-06, rendered as website pages
+analysis/                 notebooks 01-07, rendered as website pages
 _quarto.yml, index.qmd    Quarto website config and home page (builds to docs/)
 data/raw/                 downloaded inputs: OPA records, OSM graphs (git-ignored)
 data/processed/           pipeline outputs used by the notebooks
@@ -41,7 +41,7 @@ archive/                  2026-11-17 data feasibility check, reference only
 ## Reproduce
 1. Put a Census API key in `census_key.txt` (git-ignored).
 2. Run `run_pipeline.bat` (or the three scripts in order) in the course `geospatial` environment.
-3. Run `scripts/graph_to_npz.py data/raw/walk_buffered.graphml data/raw/walk_buffered.npz`, then `scripts/05_access_sensitivity.py`, `scripts/07_need_supply_siting.py` (about one minute), and `scripts/04_hero_figure.py`.
+3. Run `scripts/graph_to_npz.py data/raw/walk_buffered.graphml data/raw/walk_buffered.npz`, then `scripts/05_access_sensitivity.py`, `scripts/07_need_supply_siting.py` (about one minute), `scripts/08_feasibility_covariates.py` (zoning, City facilities, LODES jobs, OpenStreetMap parking and substations, ACS renter share), and `scripts/09_step_maps.py` (the step-by-step maps in `images/steps/`).
 4. Run the notebooks in `analysis/`, then `quarto render`. The site builds to `docs/` for GitHub Pages.
 
-`scripts/06_geography_covariates.py` and `data/processed/bg_covariates.csv` belong to an earlier location adjustment that the site no longer uses (see page 6).
+`scripts/06_geography_covariates.py` and `data/processed/bg_covariates.csv` belong to an earlier location adjustment that the site no longer uses (see page 6); `dist_cityhall_m` is reused only in sensitivity check S1 on page 4. The page 4 model specification, written before fitting, is `analysis/station_model_rules.md`.

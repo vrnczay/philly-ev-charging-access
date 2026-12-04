@@ -2,9 +2,10 @@
  "index.qmd": "::: {.page-nav}\n[1. Data →](analysis/01-data.ipynb){.nav-next}\n:::",
  "analysis/01-data.ipynb": "::: {.page-nav}\n[← Home](../index.qmd){.nav-prev} [2. Access to Public Charging →](02-access.ipynb){.nav-next}\n:::",
  "analysis/02-access.ipynb": "::: {.page-nav}\n[← 1. Data](01-data.ipynb){.nav-prev} [3. Need and Supply →](03-need-supply.ipynb){.nav-next}\n:::",
- "analysis/03-need-supply.ipynb": "::: {.page-nav}\n[← 2. Access to Public Charging](02-access.ipynb){.nav-prev} [4. Siting under a Budget →](04-siting.ipynb){.nav-next}\n:::",
- "analysis/04-siting.ipynb": "::: {.page-nav}\n[← 3. Need and Supply](03-need-supply.ipynb){.nav-prev} [5. Station Opening Dates →](05-opening-dates.ipynb){.nav-next}\n:::",
- "analysis/05-opening-dates.ipynb": "::: {.page-nav}\n[← 4. Siting under a Budget](04-siting.ipynb){.nav-prev} [6. Robustness Checks →](06-robustness.ipynb){.nav-next}\n:::",
- "analysis/06-robustness.ipynb": "::: {.page-nav}\n[← 5. Station Opening Dates](05-opening-dates.ipynb){.nav-prev} [Team →](../team.qmd){.nav-next}\n:::",
- "team.qmd": "::: {.page-nav}\n[← 6. Robustness Checks](analysis/06-robustness.ipynb){.nav-prev}\n:::"
+ "analysis/03-need-supply.ipynb": "::: {.page-nav}\n[← 2. Access to Public Charging](02-access.ipynb){.nav-prev} [4. Station Location Model →](04-station-model.ipynb){.nav-next}\n:::",
+ "analysis/04-station-model.ipynb": "::: {.page-nav}\n[← 3. Need and Supply](03-need-supply.ipynb){.nav-prev} [5. Station Opening Dates →](05-opening-dates.ipynb){.nav-next}\n:::",
+ "analysis/05-opening-dates.ipynb": "::: {.page-nav}\n[← 4. Station Location Model](04-station-model.ipynb){.nav-prev} [6. Robustness Checks →](06-robustness.ipynb){.nav-next}\n:::",
+ "analysis/06-robustness.ipynb": "::: {.page-nav}\n[← 5. Station Opening Dates](05-opening-dates.ipynb){.nav-prev} [7. Siting under a Budget →](07-siting.ipynb){.nav-next}\n:::",
+ "analysis/07-siting.ipynb": "::: {.page-nav}\n[← 6. Robustness Checks](06-robustness.ipynb){.nav-prev} [Team →](../team.qmd){.nav-next}\n:::",
+ "team.qmd": "::: {.page-nav}\n[← 7. Siting under a Budget](analysis/07-siting.ipynb){.nav-prev}\n:::"
 }

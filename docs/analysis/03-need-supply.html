@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-31ae52d1386bb2daa9770862552ed400.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9263fff0eaf357311246edb3efb4c4c9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -176,8 +176,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html#background" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+  <a href="../index.html#findings" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key findings</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -189,13 +189,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html#approach" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Approach</span></a>
+ <span class="menu-text">How we tested it</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html#findings" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Key findings</span></a>
+  <a href="../index.html#background" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Background</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -349,8 +349,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../analysis/04-siting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Siting under a Budget</span></a>
+            <a href="../analysis/04-station-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Station Location Model</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -358,50 +358,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#rules" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Siting rules</span></a>
+  <a href="../analysis/04-station-model.html#result" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main result</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#curves" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Need covered by each rule</span></a>
+  <a href="../analysis/04-station-model.html#why" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why a statistical model</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#who" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Who benefits</span></a>
+  <a href="../analysis/04-station-model.html#model" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#budget" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Budget and payback</span></a>
+  <a href="../analysis/04-station-model.html#spatial" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial dependence</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Benefit versus revenue</span></a>
+  <a href="../analysis/04-station-model.html#sensitivity" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sensitivity checks</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#ranking" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ranked corridors</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#map" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Map of sites</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../analysis/04-siting.html#takeaways" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Takeaways</span></a>
+  <a href="../analysis/04-station-model.html#inequality" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coverage inequality with uncertainty</span></a>
   </div>
 </li>
       </ul>
@@ -482,6 +470,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#ev-share" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Current EV adoption</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../analysis/06-robustness.html#station-need" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Station rules and coverage of need</span></a>
   </div>
@@ -502,6 +496,65 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../analysis/06-robustness.html#meaning" class="sidebar-item-text sidebar-link">
  <span class="menu-text">What this means</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/07-siting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Siting under a Budget</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#rules" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Siting rules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#curves" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Need covered by each rule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#who" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Who benefits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#budget" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Budget and payback</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benefit versus revenue</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#ranking" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ranked corridors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#map" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map of sites</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#takeaways" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Takeaways</span></a>
   </div>
 </li>
       </ul>
@@ -602,6 +655,12 @@ Share of need in the 25% of block groups with the most need: 49.3%</code></pre>
 </div>
 </div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/steps/step1.png" class="img-fluid figure-img" style="width:80.0%" alt="Map of Philadelphia block groups shaded in teal by need households per square kilometer; need is densest in rowhouse neighborhoods of North, West, and South Philadelphia."></p>
+<figcaption>Step 1: estimated potential need, vehicle households on parcels without a garage, per km².</figcaption>
+</figure>
+</div>
 </section>
 <section id="coverage" class="level2">
 <h2 class="anchored" data-anchor-id="coverage">Where need is covered</h2>
@@ -677,6 +736,12 @@ All households in those block groups: 19.7%</code></pre>
 
 </div>
 </div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/steps/step2.png" class="img-fluid figure-img" style="width:80.0%" alt="Map showing covered block groups in teal, concentrated in Center City and a few clusters, with most high-need block groups in grey."></p>
+<figcaption>Step 2: block groups with a public Level 2 port within a 2,625 ft walk (teal) and those without (grey, darker means more need).</figcaption>
+</figure>
 </div>
 </section>
 <section id="ratio" class="level2">
@@ -850,6 +915,12 @@ Random, corridors: need covered 90% range 39.0% to 47.5%; share of draws below e
 </div>
 </div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/steps/step3.png" class="img-fluid figure-img" style="width:80.0%" alt="Map with random sites marked by navy crosses spread across the city and covered block groups in mustard, covering far more of the city than today's network."></p>
+<figcaption>Step 3: one random placement of the same number of sites (the draw closest to the median of 300) and the block groups it would cover.</figcaption>
+</figure>
+</div>
 </section>
 <section id="takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="takeaways">What this shows</h2>
@@ -860,7 +931,7 @@ Random, corridors: need covered 90% range 39.0% to 47.5%; share of draws below e
 <li>The random results depend on the candidate pools and sampling rules. The need-targeted layout is a modeled comparison. Observed charging use or a household parking and charging survey would provide a separate check on the potential-need proxy.</li>
 </ul>
 <div class="page-nav">
-<p><a href="../analysis/02-access.html" class="nav-prev">← 2. Access to Public Charging</a> <a href="../analysis/04-siting.html" class="nav-next">4. Siting under a Budget →</a></p>
+<p><a href="../analysis/02-access.html" class="nav-prev">← 2. Access to Public Charging</a> <a href="../analysis/04-station-model.html" class="nav-next">4. Station Location Model →</a></p>
 </div>
 
 

@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4. Station Location Model – Public EV Charging Access in Philadelphia</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-9263fff0eaf357311246edb3efb4c4c9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Public EV Charging Access in Philadelphia</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/vrnczay/philly-ev-charging-access"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../analysis/04-station-model.html">4. Station Location Model</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#findings" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key findings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#question" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Question</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#approach" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How we tested it</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#background" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Background</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#policy" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Policy relevance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#limitations" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Limitations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html#repo" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repository</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/01-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#overview" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#sources" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data sources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#stations" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Charging stations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#variables" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Neighborhood variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/01-data.html#credits" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data credits and tools</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/02-access.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Access to Public Charging</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#method" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#citywide" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citywide access</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#maps" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Maps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#interactive" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interactive map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/02-access.html#sensitivity" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sensitivity checks</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/03-need-supply.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Need and Supply</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-need-supply.html#why" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why a different question</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-need-supply.html#need" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Defining need</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-need-supply.html#coverage" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Where need is covered</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-need-supply.html#ratio" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ports per household in need</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-need-supply.html#benchmark" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benchmark: does the network follow need?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/03-need-supply.html#takeaways" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What this shows</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/04-station-model.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">4. Station Location Model</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-station-model.html#result" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main result</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-station-model.html#why" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why a statistical model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-station-model.html#model" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-station-model.html#spatial" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial dependence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-station-model.html#sensitivity" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sensitivity checks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/04-station-model.html#inequality" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coverage inequality with uncertainty</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/05-opening-dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Station Opening Dates</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-opening-dates.html#method" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Method</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-opening-dates.html#by-income" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stations by income group</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-opening-dates.html#test" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistical test</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-opening-dates.html#timeline" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cumulative openings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/05-opening-dates.html#network" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">By charging network</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/06-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Robustness Checks</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#overview" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#station-access" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Station access rules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#spot-checks" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spot checks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#need-defs" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Need definitions and catchments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#ev-share" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Current EV adoption</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#station-need" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Station rules and coverage of need</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#revenue-weight" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Revenue index without income weighting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#location" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Earlier location adjustment</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-robustness.html#meaning" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What this means</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../analysis/07-siting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Siting under a Budget</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#rules" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Siting rules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#curves" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Need covered by each rule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#who" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Who benefits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#budget" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Budget and payback</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benefit versus revenue</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#ranking" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ranked corridors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#map" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map of sites</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/07-siting.html#takeaways" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Takeaways</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Team</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">4. Station Location Model</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="result" class="level2">
+<h2 class="anchored" data-anchor-id="result">Main result</h2>
+<p><strong>Stations follow commercial activity. Once that is held constant, the model cannot separate an income effect, but the access gap by income is clear.</strong></p>
+<p>Among 1,229 block groups with an income estimate (122 stations, in 50 block groups), station density is higher where jobs, commercial corridors, parking, and City facilities are. Each doubling of job density is associated with 1.83 times the station density (95% CI 1.50 to 2.23), and block groups on a commercial corridor have 4.05 times the density (1.09 to 15.10). Stations are not less dense where potential need is higher (1.32, 1.00 to 1.76). The income estimate is imprecise (1.41, 0.72 to 2.79).</p>
+<p>Coverage still differs by income: lower-income block groups have 17.7 percentage points less of their need within a 2,625 ft walk (95% interval −25.7 to −9.9). The model suggests the gap tracks where commercial activity is, which is concentrated in higher-income areas. These are associations; they do not show why operators chose their sites.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/steps/step4.png" class="img-fluid figure-img" style="width:80.0%" alt="Map of Philadelphia block groups shaded by jobs per square kilometer, with commercial corridors outlined in teal and public Level 2 stations as navy dots clustered in Center City and along corridors."></p>
+<figcaption>Step 4 of the argument: job density (grey), commercial corridors (teal outlines), and public Level 2 stations (navy).</figcaption>
+</figure>
+</div>
+</section>
+<section id="why" class="level2">
+<h2 class="anchored" data-anchor-id="why">Why a statistical model</h2>
+<p>Page 3 compares the network with random layouts of the same number of sites. A random layout is a reference, not a feasible plan: real chargers need a site host, curb or lot space, and electrical service. This page asks a statistical question instead. Holding constant where stations can plausibly be built, are stations less common where need is high or income is low?</p>
+<p>Feasibility is measured with zoning (share of land zoned commercial or industrial), commercial corridors, City facility sites, job density (Census LEHD LODES 2022), and OpenStreetMap parking. The variables, model, and checks were written down before fitting, in <a href="https://github.com/vrnczay/philly-ev-charging-access/blob/main/analysis/station_model_rules.md"><code>station_model_rules.md</code></a>. Electric grid capacity is not included: PECO’s capacity map restricts reproduction and distribution of its data (<a href="https://services3.arcgis.com/agWTKEK7X5K1Bx7o/arcgis/rest/services/PECO_Available_Distribution_Capacity_Map/FeatureServer">PECO capacity map service</a>).</p>
+<div id="3ac21610" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T22:21:10.188279Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T22:21:10.188279Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T22:21:20.299683Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T22:21:20.297143Z&quot;}}" data-execution_count="1">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sys.path.append(<span class="bu">str</span>(Path.cwd().parent <span class="op">/</span> <span class="st">"src"</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.outliers_influence <span class="im">import</span> variance_inflation_factor</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.spatial <span class="im">import</span> cKDTree</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> config <span class="im">import</span> PROCESSED, CRS_M</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> style <span class="im">import</span> TEAL, ORANGE, BLUE, NAVY, GRAY</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.float_format"</span>, <span class="st">"</span><span class="sc">{:,.3f}</span><span class="st">"</span>.<span class="bu">format</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">6720</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>bga <span class="op">=</span> gpd.read_file(PROCESSED <span class="op">/</span> <span class="st">"bg_access.geojson"</span>).to_crs(CRS_M)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>bga <span class="op">=</span> bga[bga.in_universe]</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>cent <span class="op">=</span> bga.set_index(<span class="st">"GEOID"</span>).geometry.centroid</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>fe <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_feasibility.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>, <span class="st">"tract_geoid"</span>: <span class="bu">str</span>})</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>nd <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_need.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>cv <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"bg_covariates.csv"</span>, dtype<span class="op">=</span>{<span class="st">"GEOID"</span>: <span class="bu">str</span>})</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> (fe.merge(nd[[<span class="st">"GEOID"</span>, <span class="st">"need"</span>, <span class="st">"med_income"</span>, <span class="st">"covered_800"</span>, <span class="st">"ports_per_1000_need"</span>, <span class="st">"income_grp"</span>]], on<span class="op">=</span><span class="st">"GEOID"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>       .merge(cv[[<span class="st">"GEOID"</span>, <span class="st">"dist_cityhall_m"</span>]], on<span class="op">=</span><span class="st">"GEOID"</span>))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"x"</span>] <span class="op">=</span> cent.reindex(d.GEOID).x.to_numpy()<span class="op">;</span> d[<span class="st">"y"</span>] <span class="op">=</span> cent.reindex(d.GEOID).y.to_numpy()</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>km2 <span class="op">=</span> d.ALAND <span class="op">/</span> <span class="fl">1e6</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"log_area"</span>] <span class="op">=</span> np.log(km2)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"need_dens_l2"</span>] <span class="op">=</span> np.log2(<span class="dv">1</span> <span class="op">+</span> d.need <span class="op">/</span> km2)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"income_l2"</span>] <span class="op">=</span> np.log2(d.med_income)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"renter10"</span>] <span class="op">=</span> d.renter_share <span class="op">*</span> <span class="dv">10</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"comm10"</span>] <span class="op">=</span> d.zoned_comm_share <span class="op">*</span> <span class="dv">10</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"ind10"</span>] <span class="op">=</span> d.zoned_ind_share <span class="op">*</span> <span class="dv">10</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"city_sites_l2"</span>] <span class="op">=</span> np.log2(<span class="dv">1</span> <span class="op">+</span> d.city_sites)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"jobs_dens_l2"</span>] <span class="op">=</span> np.log2(<span class="dv">1</span> <span class="op">+</span> d.jobs <span class="op">/</span> km2)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"parking_l2"</span>] <span class="op">=</span> np.log2(<span class="dv">1</span> <span class="op">+</span> d.parking)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"cityhall_l2"</span>] <span class="op">=</span> np.log2(d.dist_cityhall_m)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"substation_l2"</span>] <span class="op">=</span> np.log2(d.dist_substation_m)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>d[<span class="st">"any_station"</span>] <span class="op">=</span> (d.stations_in <span class="op">&gt;</span> <span class="dv">0</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> d.dropna(subset<span class="op">=</span>[<span class="st">"income_l2"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"block groups: </span><span class="sc">{</span><span class="bu">len</span>(d)<span class="sc">}</span><span class="ss">; with income: </span><span class="sc">{</span><span class="bu">len</span>(m)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"stations inside analysis block groups: </span><span class="sc">{</span>d<span class="sc">.</span>stations_in<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">; "</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"block groups with at least one: </span><span class="sc">{</span>d<span class="sc">.</span>any_station<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>block groups: 1246; with income: 1229
+stations inside analysis block groups: 122; block groups with at least one: 50</code></pre>
+</div>
+</div>
+</section>
+<section id="model" class="level2">
+<h2 class="anchored" data-anchor-id="model">Model</h2>
+<p>Negative binomial regression of the number of public Level 2 stations inside each block group, with land area as an offset so that coefficients describe station density. Standard errors are clustered by census tract, because block groups in a tract share one income estimate. Values are incidence rate ratios: 1.5 means 50% higher station density for a one-unit change (a doubling, 10 percentage points, or presence of a corridor). Every pre-specified variable stays in the model, and all variance inflation factors are below 2.</p>
+<div id="6369d3f1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T22:21:20.308259Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T22:21:20.307229Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T22:21:20.706488Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T22:21:20.703450Z&quot;}}" data-execution_count="2">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>EXPO <span class="op">=</span> [<span class="st">"need_dens_l2"</span>, <span class="st">"income_l2"</span>, <span class="st">"renter10"</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>FEAS <span class="op">=</span> [<span class="st">"comm10"</span>, <span class="st">"ind10"</span>, <span class="st">"corridor"</span>, <span class="st">"city_sites_l2"</span>, <span class="st">"jobs_dens_l2"</span>, <span class="st">"parking_l2"</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>LABELS <span class="op">=</span> {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"need_dens_l2"</span>: <span class="st">"Need density (per doubling)"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"income_l2"</span>: <span class="st">"Tract income (per doubling)"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"renter10"</span>: <span class="st">"Renter share (per 10 pp)"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"comm10"</span>: <span class="st">"Commercial zoning share (per 10 pp)"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ind10"</span>: <span class="st">"Industrial zoning share (per 10 pp)"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"corridor"</span>: <span class="st">"Commercial corridor present"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"city_sites_l2"</span>: <span class="st">"City facility sites (per doubling)"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"jobs_dens_l2"</span>: <span class="st">"Job density (per doubling)"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"parking_l2"</span>: <span class="st">"OSM parking features (per doubling)"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cityhall_l2"</span>: <span class="st">"Distance to City Hall (per doubling)"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"substation_l2"</span>: <span class="st">"Distance to substation (per doubling)"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lag_need"</span>: <span class="st">"Neighbors' need density (per doubling)"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lag_income"</span>: <span class="st">"Neighbors' tract income (per doubling)"</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"log_area"</span>: <span class="st">"Log land area"</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nb_fit(data, xs, y<span class="op">=</span><span class="st">"stations_in"</span>):</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>y<span class="sc">}</span><span class="ss"> ~ "</span> <span class="op">+</span> <span class="st">" + "</span>.join(xs)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> smf.negativebinomial(f, data, offset<span class="op">=</span>data.log_area).fit(</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        cov_type<span class="op">=</span><span class="st">"cluster"</span>, cov_kwds<span class="op">=</span>{<span class="st">"groups"</span>: data.tract_geoid.astype(<span class="st">"category"</span>).cat.codes},</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        disp<span class="op">=</span><span class="dv">0</span>, maxiter<span class="op">=</span><span class="dv">500</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> r</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> irr(r, xs):</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    ci <span class="op">=</span> r.conf_int().loc[xs]</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> pd.DataFrame({<span class="st">"IRR"</span>: np.exp(r.params[xs]), <span class="st">"2.5%"</span>: np.exp(ci[<span class="dv">0</span>]),</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"97.5%"</span>: np.exp(ci[<span class="dv">1</span>]), <span class="st">"p"</span>: r.pvalues[xs]})</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    t.index <span class="op">=</span> [LABELS[x] <span class="cf">for</span> x <span class="kw">in</span> xs]</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> t</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> EXPO <span class="op">+</span> FEAS</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>main <span class="op">=</span> nb_fit(m, X)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"n = </span><span class="sc">{</span><span class="bu">int</span>(main.nobs)<span class="sc">}</span><span class="ss">, alpha = </span><span class="sc">{</span>main<span class="sc">.</span>params[<span class="st">'alpha'</span>]<span class="sc">:.2f}</span><span class="ss">, "</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"pseudo R2 = </span><span class="sc">{</span>main<span class="sc">.</span>prsquared<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>irr(main, X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>n = 1229, alpha = 4.49, pseudo R2 = 0.288</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">IRR</th>
+<th data-quarto-table-cell-role="th">2.5%</th>
+<th data-quarto-table-cell-role="th">97.5%</th>
+<th data-quarto-table-cell-role="th">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Need density (per doubling)</th>
+<td>1.324</td>
+<td>0.998</td>
+<td>1.758</td>
+<td>0.052</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Tract income (per doubling)</th>
+<td>1.413</td>
+<td>0.715</td>
+<td>2.792</td>
+<td>0.321</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Renter share (per 10 pp)</th>
+<td>1.277</td>
+<td>1.086</td>
+<td>1.503</td>
+<td>0.003</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Commercial zoning share (per 10 pp)</th>
+<td>1.068</td>
+<td>0.940</td>
+<td>1.215</td>
+<td>0.312</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Industrial zoning share (per 10 pp)</th>
+<td>1.339</td>
+<td>1.093</td>
+<td>1.641</td>
+<td>0.005</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Commercial corridor present</th>
+<td>4.049</td>
+<td>1.086</td>
+<td>15.099</td>
+<td>0.037</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">City facility sites (per doubling)</th>
+<td>1.392</td>
+<td>1.022</td>
+<td>1.897</td>
+<td>0.036</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Job density (per doubling)</th>
+<td>1.832</td>
+<td>1.503</td>
+<td>2.233</td>
+<td>0.000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">OSM parking features (per doubling)</th>
+<td>1.546</td>
+<td>1.097</td>
+<td>2.178</td>
+<td>0.013</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="5b5486d3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T22:21:20.714113Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T22:21:20.713115Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T22:21:20.784655Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T22:21:20.781650Z&quot;}}" data-execution_count="3">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> sm.add_constant(m[X])</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>pd.Series([variance_inflation_factor(Z.values, i) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, Z.shape[<span class="dv">1</span>])],</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>          index<span class="op">=</span>[LABELS[x] <span class="cf">for</span> x <span class="kw">in</span> X], name<span class="op">=</span><span class="st">"VIF"</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<pre><code>Need density (per doubling)           1.130
+Tract income (per doubling)           1.220
+Renter share (per 10 pp)              1.300
+Commercial zoning share (per 10 pp)   1.720
+Industrial zoning share (per 10 pp)   1.110
+Commercial corridor present           1.180
+City facility sites (per doubling)    1.140
+Job density (per doubling)            1.900
+OSM parking features (per doubling)   1.500
+Name: VIF, dtype: float64</code></pre>
+</div>
+</div>
+</section>
+<section id="spatial" class="level2">
+<h2 class="anchored" data-anchor-id="spatial">Spatial dependence</h2>
+<p>If nearby block groups shared unexplained station density, standard errors would be too small. The model’s residuals show no spatial clustering (Moran’s I 0.002, permutation p = 0.894), so the pre-specified spatial error model was not needed.</p>
+<div id="db8f4709" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T22:21:20.792204Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T22:21:20.792204Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T22:21:21.148356Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T22:21:21.140752Z&quot;}}" data-execution_count="4">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> knn_W(xy, k<span class="op">=</span><span class="dv">6</span>):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    _, nn <span class="op">=</span> cKDTree(xy).query(xy, k<span class="op">=</span>k <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nn[:, <span class="dv">1</span>:]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> morans_i(z, nn, perms<span class="op">=</span><span class="dv">999</span>):</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> np.asarray(z, <span class="bu">float</span>) <span class="op">-</span> np.mean(z)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    lag <span class="op">=</span> z[nn].mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    I <span class="op">=</span> <span class="bu">len</span>(z) <span class="op">*</span> (z <span class="op">@</span> lag) <span class="op">/</span> (<span class="bu">len</span>(z) <span class="op">*</span> (z <span class="op">@</span> z))</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    sims <span class="op">=</span> np.empty(perms)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(perms):</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        zp <span class="op">=</span> rng.permutation(z)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        sims[b] <span class="op">=</span> (zp <span class="op">@</span> zp[nn].mean(axis<span class="op">=</span><span class="dv">1</span>)) <span class="op">/</span> (zp <span class="op">@</span> zp)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> np.<span class="bu">sum</span>(np.<span class="bu">abs</span>(sims) <span class="op">&gt;=</span> <span class="bu">abs</span>(I))) <span class="op">/</span> (perms <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> I, p</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>nn <span class="op">=</span> knn_W(m[[<span class="st">"x"</span>, <span class="st">"y"</span>]].to_numpy())</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> main.predict(offset<span class="op">=</span>m.log_area)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>alpha <span class="op">=</span> main.params[<span class="st">"alpha"</span>]</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>pearson <span class="op">=</span> (m.stations_in <span class="op">-</span> mu) <span class="op">/</span> np.sqrt(mu <span class="op">+</span> alpha <span class="op">*</span> mu <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>I, p <span class="op">=</span> morans_i(pearson, nn)</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Moran's I of Pearson residuals: </span><span class="sc">{</span>I<span class="sc">:.3f}</span><span class="ss"> (permutation p = </span><span class="sc">{</span>p<span class="sc">:.3f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Moran's I of Pearson residuals: 0.002 (permutation p = 0.894)</code></pre>
+</div>
+</div>
+</section>
+<section id="sensitivity" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity">Sensitivity checks</h2>
+<p>All seven pre-specified checks are reported below. Renter share stays above 1 in every version (1.16 to 1.29), although the Poisson interval includes 1. The income estimate moves between 0.88 and 1.75 with wide intervals in every version, so the data cannot say whether income is associated with station density once feasibility is held constant. Adding distance to City Hall (S1) lowers the need estimate to 1.09; each doubling of distance is associated with about half the station density (0.49). This check describes the center-to-periphery pattern and does not explain the access gap. Distance to the nearest substation has an imprecise association (0.84, 0.65 to 1.09). Only 50 block groups contain a station, so any single estimate is uncertain.</p>
+<div id="b3e3d755" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T22:21:21.155965Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T22:21:21.154951Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T22:21:22.516458Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T22:21:22.514032Z&quot;}}" data-execution_count="5">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>m[<span class="st">"lag_need"</span>] <span class="op">=</span> m.need_dens_l2.to_numpy()[nn].mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>m[<span class="st">"lag_income"</span>] <span class="op">=</span> m.income_l2.to_numpy()[nn].mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>clu <span class="op">=</span> <span class="kw">lambda</span> df: {<span class="st">"groups"</span>: df.tract_geoid.astype(<span class="st">"category"</span>).cat.codes}</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>fits <span class="op">=</span> {<span class="st">"Main (NB, stations)"</span>: (main, X)}</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>fits[<span class="st">"S1 + distance to City Hall"</span>] <span class="op">=</span> (nb_fit(m, X <span class="op">+</span> [<span class="st">"cityhall_l2"</span>]), X <span class="op">+</span> [<span class="st">"cityhall_l2"</span>])</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>fits[<span class="st">"S2 + distance to substation"</span>] <span class="op">=</span> (nb_fit(m, X <span class="op">+</span> [<span class="st">"substation_l2"</span>]), X <span class="op">+</span> [<span class="st">"substation_l2"</span>])</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>fits[<span class="st">"S3 outcome = ports"</span>] <span class="op">=</span> (nb_fit(m, X, y<span class="op">=</span><span class="st">"l2_ports_in"</span>), X)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>s4 <span class="op">=</span> smf.logit(<span class="st">"any_station ~ "</span> <span class="op">+</span> <span class="st">" + "</span>.join(X <span class="op">+</span> [<span class="st">"log_area"</span>]), m).fit(</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    cov_type<span class="op">=</span><span class="st">"cluster"</span>, cov_kwds<span class="op">=</span>clu(m), disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>fits[<span class="st">"S4 any station (logit, OR)"</span>] <span class="op">=</span> (s4, X)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>s5 <span class="op">=</span> smf.poisson(<span class="st">"stations_in ~ "</span> <span class="op">+</span> <span class="st">" + "</span>.join(X), m, offset<span class="op">=</span>m.log_area).fit(</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    cov_type<span class="op">=</span><span class="st">"cluster"</span>, cov_kwds<span class="op">=</span>clu(m), disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>fits[<span class="st">"S5 Poisson"</span>] <span class="op">=</span> (s5, X)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>far <span class="op">=</span> m[m.dist_cityhall_m <span class="op">&gt;</span> <span class="dv">1609</span>].reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>fits[<span class="st">"S6 excl. within 1 mile of City Hall"</span>] <span class="op">=</span> (nb_fit(far, X), X)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>fits[<span class="st">"S7 + neighbors' need and income"</span>] <span class="op">=</span> (nb_fit(m, X <span class="op">+</span> [<span class="st">"lag_need"</span>, <span class="st">"lag_income"</span>]), X <span class="op">+</span> [<span class="st">"lag_need"</span>, <span class="st">"lag_income"</span>])</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (r, xs) <span class="kw">in</span> fits.items():</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> EXPO:</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>        lo, hi <span class="op">=</span> np.exp(r.conf_int().loc[v])</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"model"</span>: name, <span class="st">"term"</span>: LABELS[v], <span class="st">"ratio"</span>: np.exp(r.params[v]),</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"2.5%"</span>: lo, <span class="st">"97.5%"</span>: hi, <span class="st">"n"</span>: <span class="bu">int</span>(r.nobs)})</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>sens <span class="op">=</span> pd.DataFrame(rows)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>sens.pivot_table(index<span class="op">=</span><span class="st">"model"</span>, columns<span class="op">=</span><span class="st">"term"</span>, values<span class="op">=</span><span class="st">"ratio"</span>, sort<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">term</th>
+<th data-quarto-table-cell-role="th">Need density (per doubling)</th>
+<th data-quarto-table-cell-role="th">Tract income (per doubling)</th>
+<th data-quarto-table-cell-role="th">Renter share (per 10 pp)</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Main (NB, stations)</th>
+<td>1.324</td>
+<td>1.413</td>
+<td>1.277</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">S1 + distance to City Hall</th>
+<td>1.092</td>
+<td>1.160</td>
+<td>1.216</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">S2 + distance to substation</th>
+<td>1.295</td>
+<td>1.400</td>
+<td>1.257</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">S3 outcome = ports</th>
+<td>1.184</td>
+<td>1.745</td>
+<td>1.288</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">S4 any station (logit, OR)</th>
+<td>1.267</td>
+<td>1.411</td>
+<td>1.235</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">S5 Poisson</th>
+<td>1.479</td>
+<td>0.980</td>
+<td>1.155</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">S6 excl. within 1 mile of City Hall</th>
+<td>1.118</td>
+<td>0.875</td>
+<td>1.257</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">S7 + neighbors' need and income</th>
+<td>1.225</td>
+<td>0.960</td>
+<td>1.278</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="5ecd7c32" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T22:21:22.524557Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T22:21:22.523557Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T22:21:22.563284Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T22:21:22.562286Z&quot;}}" data-execution_count="6">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>sens.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th">term</th>
+<th data-quarto-table-cell-role="th">ratio</th>
+<th data-quarto-table-cell-role="th">2.5%</th>
+<th data-quarto-table-cell-role="th">97.5%</th>
+<th data-quarto-table-cell-role="th">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Main (NB, stations)</td>
+<td>Need density (per doubling)</td>
+<td>1.324</td>
+<td>0.998</td>
+<td>1.758</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Main (NB, stations)</td>
+<td>Tract income (per doubling)</td>
+<td>1.413</td>
+<td>0.715</td>
+<td>2.792</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Main (NB, stations)</td>
+<td>Renter share (per 10 pp)</td>
+<td>1.277</td>
+<td>1.086</td>
+<td>1.503</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>S1 + distance to City Hall</td>
+<td>Need density (per doubling)</td>
+<td>1.092</td>
+<td>0.861</td>
+<td>1.384</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>S1 + distance to City Hall</td>
+<td>Tract income (per doubling)</td>
+<td>1.160</td>
+<td>0.633</td>
+<td>2.127</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>S1 + distance to City Hall</td>
+<td>Renter share (per 10 pp)</td>
+<td>1.216</td>
+<td>1.043</td>
+<td>1.418</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>S2 + distance to substation</td>
+<td>Need density (per doubling)</td>
+<td>1.295</td>
+<td>0.974</td>
+<td>1.720</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>S2 + distance to substation</td>
+<td>Tract income (per doubling)</td>
+<td>1.400</td>
+<td>0.701</td>
+<td>2.795</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>S2 + distance to substation</td>
+<td>Renter share (per 10 pp)</td>
+<td>1.257</td>
+<td>1.071</td>
+<td>1.476</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>S3 outcome = ports</td>
+<td>Need density (per doubling)</td>
+<td>1.184</td>
+<td>0.939</td>
+<td>1.492</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>S3 outcome = ports</td>
+<td>Tract income (per doubling)</td>
+<td>1.745</td>
+<td>0.997</td>
+<td>3.054</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>S3 outcome = ports</td>
+<td>Renter share (per 10 pp)</td>
+<td>1.288</td>
+<td>1.073</td>
+<td>1.548</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>S4 any station (logit, OR)</td>
+<td>Need density (per doubling)</td>
+<td>1.267</td>
+<td>0.921</td>
+<td>1.742</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>S4 any station (logit, OR)</td>
+<td>Tract income (per doubling)</td>
+<td>1.411</td>
+<td>0.845</td>
+<td>2.356</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>S4 any station (logit, OR)</td>
+<td>Renter share (per 10 pp)</td>
+<td>1.235</td>
+<td>1.040</td>
+<td>1.465</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>S5 Poisson</td>
+<td>Need density (per doubling)</td>
+<td>1.479</td>
+<td>1.166</td>
+<td>1.876</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>S5 Poisson</td>
+<td>Tract income (per doubling)</td>
+<td>0.980</td>
+<td>0.409</td>
+<td>2.350</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>S5 Poisson</td>
+<td>Renter share (per 10 pp)</td>
+<td>1.155</td>
+<td>0.990</td>
+<td>1.347</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>S6 excl. within 1 mile of City Hall</td>
+<td>Need density (per doubling)</td>
+<td>1.118</td>
+<td>0.858</td>
+<td>1.456</td>
+<td>1146</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>S6 excl. within 1 mile of City Hall</td>
+<td>Tract income (per doubling)</td>
+<td>0.875</td>
+<td>0.467</td>
+<td>1.641</td>
+<td>1146</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>S6 excl. within 1 mile of City Hall</td>
+<td>Renter share (per 10 pp)</td>
+<td>1.257</td>
+<td>1.003</td>
+<td>1.575</td>
+<td>1146</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>S7 + neighbors' need and income</td>
+<td>Need density (per doubling)</td>
+<td>1.225</td>
+<td>0.903</td>
+<td>1.663</td>
+<td>1229</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>S7 + neighbors' need and income</td>
+<td>Tract income (per doubling)</td>
+<td>0.960</td>
+<td>0.349</td>
+<td>2.645</td>
+<td>1229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>S7 + neighbors' need and income</td>
+<td>Renter share (per 10 pp)</td>
+<td>1.278</td>
+<td>1.090</td>
+<td>1.499</td>
+<td>1229</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="5267e493" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T22:21:22.572320Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T22:21:22.571328Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T22:21:22.642229Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T22:21:22.639256Z&quot;}}" data-execution_count="7">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"S1 + distance to City Hall"</span>, <span class="st">"S2 + distance to substation"</span>, <span class="st">"S7 + neighbors' need and income"</span>]:</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    r, xs <span class="op">=</span> fits[name]</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    extra <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> xs <span class="cf">if</span> x <span class="kw">not</span> <span class="kw">in</span> X]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name)<span class="op">;</span> <span class="bu">print</span>(irr(r, extra).<span class="bu">round</span>(<span class="dv">3</span>).to_string())<span class="op">;</span> <span class="bu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>S1 + distance to City Hall
+                                       IRR  2.5%  97.5%     p
+Distance to City Hall (per doubling) 0.492 0.324  0.747 0.001
+
+S2 + distance to substation
+                                        IRR  2.5%  97.5%     p
+Distance to substation (per doubling) 0.843 0.653  1.087 0.187
+
+S7 + neighbors' need and income
+                                         IRR  2.5%  97.5%     p
+Neighbors' need density (per doubling) 1.159 0.822  1.634 0.401
+Neighbors' tract income (per doubling) 2.051 0.755  5.573 0.159
+</code></pre>
+</div>
+</div>
+<div id="469faa7a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T22:21:22.649588Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T22:21:22.648587Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T22:21:24.067409Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T22:21:24.064362Z&quot;}}" data-execution_count="8">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.8</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> irr(main, X).iloc[::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>yy <span class="op">=</span> np.arange(<span class="bu">len</span>(t))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>col <span class="op">=</span> [ORANGE <span class="cf">if</span> lab <span class="kw">in</span> [LABELS[v] <span class="cf">for</span> v <span class="kw">in</span> EXPO] <span class="cf">else</span> NAVY <span class="cf">for</span> lab <span class="kw">in</span> t.index]</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>ax.hlines(yy, t[<span class="st">"2.5%"</span>], t[<span class="st">"97.5%"</span>], color<span class="op">=</span>col, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>ax.scatter(t.IRR, yy, color<span class="op">=</span>col, zorder<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">1</span>, color<span class="op">=</span>GRAY, lw<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>ax.set_xscale(<span class="st">"log"</span>)<span class="op">;</span> ax.set_yticks(yy)<span class="op">;</span> ax.set_yticklabels(t.index)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Incidence rate ratio, station density (log scale, 95% CI)"</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>ax.spines[[<span class="st">"top"</span>, <span class="st">"right"</span>]].set_visible(<span class="va">False</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04-station-model_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="inequality" class="level2">
+<h2 class="anchored" data-anchor-id="inequality">Coverage inequality with uncertainty</h2>
+<p>The model describes where stations are; coverage describes who can walk to one. Lower-income block groups have 17.7 percentage points less of their need covered than higher-income block groups (95% interval −25.7 to −9.9, from 2,000 bootstrap samples of whole tracts). The concentration index of ports per 1,000 need households is 0.28 (0.07 to 0.48); a positive value means access is concentrated in higher-income block groups. Both intervals exclude zero.</p>
+<div id="cad78b3e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T22:21:24.074548Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T22:21:24.073546Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T22:27:44.429890Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T22:27:44.427874Z&quot;}}" data-execution_count="9">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> nd.dropna(subset<span class="op">=</span>[<span class="st">"income_grp"</span>]).merge(fe[[<span class="st">"GEOID"</span>, <span class="st">"tract_geoid"</span>]], on<span class="op">=</span><span class="st">"GEOID"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cov_gap(df):</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> df.groupby(<span class="st">"income_grp"</span>).<span class="bu">apply</span>(<span class="kw">lambda</span> g: (g.need <span class="op">*</span> g.covered_800).<span class="bu">sum</span>() <span class="op">/</span> g.need.<span class="bu">sum</span>())</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">100</span> <span class="op">*</span> (s[<span class="st">"Lower income"</span>] <span class="op">-</span> s[<span class="st">"Higher income"</span>])</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> conc_index(df):</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> df.sort_values(<span class="st">"med_income"</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> df.need.to_numpy()<span class="op">;</span> y <span class="op">=</span> df.ports_per_1000_need.to_numpy()</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    R <span class="op">=</span> (np.cumsum(w) <span class="op">-</span> w <span class="op">/</span> <span class="dv">2</span>) <span class="op">/</span> w.<span class="bu">sum</span>()</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> (w <span class="op">*</span> y).<span class="bu">sum</span>() <span class="op">/</span> w.<span class="bu">sum</span>()</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">2</span> <span class="op">*</span> (w <span class="op">*</span> (y <span class="op">-</span> mu) <span class="op">*</span> (R <span class="op">-</span> <span class="fl">0.5</span>)).<span class="bu">sum</span>() <span class="op">/</span> (w.<span class="bu">sum</span>() <span class="op">*</span> mu)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>tracts <span class="op">=</span> b.tract_geoid.unique()</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>by_tract <span class="op">=</span> {t: g <span class="cf">for</span> t, g <span class="kw">in</span> b.groupby(<span class="st">"tract_geoid"</span>)}</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>boot <span class="op">=</span> []</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2000</span>):</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> pd.concat([by_tract[t] <span class="cf">for</span> t <span class="kw">in</span> rng.choice(tracts, <span class="bu">len</span>(tracts), replace<span class="op">=</span><span class="va">True</span>)])</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    boot.append((cov_gap(s), conc_index(s)))</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>boot <span class="op">=</span> np.array(boot)</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"estimate"</span>: [cov_gap(b), conc_index(b)],</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>              <span class="st">"2.5%"</span>: np.percentile(boot, <span class="fl">2.5</span>, axis<span class="op">=</span><span class="dv">0</span>),</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>              <span class="st">"97.5%"</span>: np.percentile(boot, <span class="fl">97.5</span>, axis<span class="op">=</span><span class="dv">0</span>)},</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>             index<span class="op">=</span>[<span class="st">"Need covered, lower minus higher income (pp)"</span>,</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"Concentration index, ports per 1,000 need (by income)"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">estimate</th>
+<th data-quarto-table-cell-role="th">2.5%</th>
+<th data-quarto-table-cell-role="th">97.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Need covered, lower minus higher income (pp)</th>
+<td>-17.715</td>
+<td>-25.706</td>
+<td>-9.854</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Concentration index, ports per 1,000 need (by income)</th>
+<td>0.279</td>
+<td>0.069</td>
+<td>0.475</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="page-nav">
+<p><a href="../analysis/03-need-supply.html" class="nav-prev">← 3. Need and Supply</a> <a href="../analysis/05-opening-dates.html" class="nav-next">5. Station Opening Dates →</a></p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

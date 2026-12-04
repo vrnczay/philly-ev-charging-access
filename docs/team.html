@@ -42,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-31ae52d1386bb2daa9770862552ed400.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9263fff0eaf357311246edb3efb4c4c9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -138,8 +138,8 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html#background" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+  <a href="./index.html#findings" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Key findings</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -151,13 +151,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html#approach" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Approach</span></a>
+ <span class="menu-text">How we tested it</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html#findings" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Key findings</span></a>
+  <a href="./index.html#background" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Background</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -311,8 +311,8 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./analysis/04-siting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Siting under a Budget</span></a>
+            <a href="./analysis/04-station-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Station Location Model</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -320,50 +320,38 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#rules" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Siting rules</span></a>
+  <a href="./analysis/04-station-model.html#result" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main result</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#curves" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Need covered by each rule</span></a>
+  <a href="./analysis/04-station-model.html#why" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why a statistical model</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#who" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Who benefits</span></a>
+  <a href="./analysis/04-station-model.html#model" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#budget" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Budget and payback</span></a>
+  <a href="./analysis/04-station-model.html#spatial" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial dependence</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Benefit versus revenue</span></a>
+  <a href="./analysis/04-station-model.html#sensitivity" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sensitivity checks</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#ranking" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ranked corridors</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#map" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Map of sites</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-siting.html#takeaways" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Takeaways</span></a>
+  <a href="./analysis/04-station-model.html#inequality" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coverage inequality with uncertainty</span></a>
   </div>
 </li>
       </ul>
@@ -444,6 +432,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./analysis/06-robustness.html#ev-share" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Current EV adoption</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./analysis/06-robustness.html#station-need" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Station rules and coverage of need</span></a>
   </div>
@@ -464,6 +458,65 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./analysis/06-robustness.html#meaning" class="sidebar-item-text sidebar-link">
  <span class="menu-text">What this means</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./analysis/07-siting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Siting under a Budget</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#rules" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Siting rules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#curves" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Need covered by each rule</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#who" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Who benefits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#budget" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Budget and payback</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benefit versus revenue</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#ranking" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ranked corridors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#map" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map of sites</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis/07-siting.html#takeaways" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Takeaways</span></a>
   </div>
 </li>
       </ul>
@@ -517,7 +570,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="page-nav">
-<p><a href="./analysis/06-robustness.html" class="nav-prev">← 6. Robustness Checks</a></p>
+<p><a href="./analysis/07-siting.html" class="nav-prev">← 7. Siting under a Budget</a></p>
 </div>
 
 
