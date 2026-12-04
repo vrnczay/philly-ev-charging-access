@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-eaec0fb56c7a34f6c58bcf59090feabb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4acfbca3bb558219af367de8f67a4ce8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -115,7 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <body class="nav-sidebar docked nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -128,6 +128,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Story</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="../analysis/01-data.html">
+ <span class="dropdown-text">1. Data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/02-access.html">
+ <span class="dropdown-text">2. Access to Public Charging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/03-need-supply.html">
+ <span class="dropdown-text">3. Need and Supply</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/04-station-model.html">
+ <span class="dropdown-text">4. Station Location Model</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/05-robustness.html">
+ <span class="dropdown-text">5. Robustness Checks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/06-siting.html">
+ <span class="dropdown-text">6. Siting under a Budget</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../analysis/appendix-opening-dates.html">
+ <span class="dropdown-text">Appendix: Station Opening Dates</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../team.html"> 
+<span class="menu-text">Team</span></a>
+  </li>  
+</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/vrnczay/philly-ev-charging-access"> <i class="bi bi-github" role="img">
@@ -155,7 +200,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">1. Data</h1>
+            <p class="subtitle lead">Where the data come from and how stations, block groups, and households are linked</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -182,6 +244,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../index.html#roadmap" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How the analysis runs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../index.html#steps" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Step by step</span></a>
   </div>
@@ -195,13 +263,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html#background" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../index.html#policy" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Policy relevance</span></a>
+ <span class="menu-text">Background and policy</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -560,25 +622,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">1. Data</h1>
-</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
 
 
 <div id="973621e7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:31:30.444319Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:31:30.443322Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:31:32.362694Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:31:32.361496Z&quot;}}" data-execution_count="1">
@@ -1119,6 +1166,73 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 </main> <!-- /main -->
+<script>
+(function () {
+  // reading progress bar
+  const bar = document.createElement("div");
+  bar.className = "read-progress";
+  bar.innerHTML = "<i></i>";
+  document.body.appendChild(bar);
+  const fill = bar.firstChild;
+  function prog() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    fill.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+  }
+  addEventListener("scroll", prog, { passive: true });
+  prog();
+
+  // chapter rail on analysis pages: where this page sits in the argument
+  const pages = [
+    ["01-data", "Setup", "1. Data", "Where the data come from"],
+    ["02-access", "Setup", "2. Access", "Walking and driving distance to chargers"],
+    ["03-need-supply", "Finding", "3. Need and supply", "How much need today's network covers"],
+    ["04-station-model", "Explanation", "4. Location model", "What explains where stations are"],
+    ["05-robustness", "Checks", "5. Robustness", "Do the results hold?"],
+    ["06-siting", "Response", "6. Siting", "Where new chargers could go"]
+  ];
+  const file = location.pathname.split("/").pop().replace(".html", "");
+  const idx = pages.findIndex(p => p[0] === file);
+  const isAppendix = file === "appendix-opening-dates";
+  const banner = document.querySelector(".quarto-title-banner .quarto-title");
+  if (banner && (idx >= 0 || isAppendix)) {
+    const kick = document.createElement("span");
+    kick.className = "page-kicker";
+    kick.textContent = isAppendix ? "Appendix · Supporting detail"
+      : "Page " + (idx + 1) + " of 6 · " + pages[idx][1];
+    banner.prepend(kick);
+    const rail = document.createElement("nav");
+    rail.className = "rail";
+    rail.setAttribute("aria-label", "Where this page sits in the analysis");
+    rail.innerHTML = pages.map((p, i) => {
+      const cls = [i === idx ? "current" : (i < idx ? "done" : ""), p[0] === "06-siting" ? "siting" : ""].join(" ");
+      return '<a class="' + cls + '" href="' + p[0] + '.html" title="' + p[3] + '"' +
+        (i === idx ? ' aria-current="page"' : "") + '><span class="r-role">' + p[1] +
+        '</span><span class="r-name">' + p[2] + "</span></a>";
+    }).join("");
+    banner.appendChild(rail);
+  }
+
+  // top navigation: mark the section this page belongs to
+  const links = [...document.querySelectorAll(".navbar .nav-link")];
+  const section = location.pathname.includes("/analysis/") ? "Analysis"
+    : file === "team" ? "Team" : "Story";
+  links.forEach(a => a.classList.toggle("active", a.textContent.trim() === section));
+
+  // home page: full-width scenes and reveal on scroll
+  if (document.querySelector(".scene")) {
+    document.body.classList.add("home");
+    const els = document.querySelectorAll(".rv");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }), { rootMargin: "0px 0px -8% 0px" });
+      els.forEach(e => io.observe(e));
+    } else {
+      els.forEach(e => e.classList.add("in"));
+    }
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

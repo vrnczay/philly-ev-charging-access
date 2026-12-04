@@ -15,6 +15,27 @@ website:
   title: "Public EV Charging Access in Philadelphia"
   page-navigation: false
   navbar:
+    left:
+      - text: "Story"
+        href: index.qmd
+      - text: "Analysis"
+        menu:
+          - text: "1. Data"
+            href: analysis/01-data.ipynb
+          - text: "2. Access to Public Charging"
+            href: analysis/02-access.ipynb
+          - text: "3. Need and Supply"
+            href: analysis/03-need-supply.ipynb
+          - text: "4. Station Location Model"
+            href: analysis/04-station-model.ipynb
+          - text: "5. Robustness Checks"
+            href: analysis/05-robustness.ipynb
+          - text: "6. Siting under a Budget"
+            href: analysis/06-siting.ipynb
+          - text: "Appendix: Station Opening Dates"
+            href: analysis/appendix-opening-dates.ipynb
+      - text: "Team"
+        href: team.qmd
     right:
       - icon: github
         href: https://github.com/vrnczay/philly-ev-charging-access
@@ -28,14 +49,14 @@ website:
         contents:
           - text: "Question"
             href: index.qmd#question
+          - text: "How the analysis runs"
+            href: index.qmd#roadmap
           - text: "Step by step"
             href: index.qmd#steps
           - text: "Key findings"
             href: index.qmd#findings
-          - text: "Background"
+          - text: "Background and policy"
             href: index.qmd#background
-          - text: "Policy relevance"
-            href: index.qmd#policy
           - text: "Limitations"
             href: index.qmd#limitations
           - text: "Repository"
@@ -157,5 +178,7 @@ format:
     code-fold: true
     code-summary: "Show code"
     page-layout: article
+    title-block-banner: true
+    include-after-body: _includes/site.html
     grid:
       sidebar-width: 280px

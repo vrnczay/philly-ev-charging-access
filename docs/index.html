@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Zhuosi Yang and Veronica Zheng">
 
-<title>Access to Public EV Charging in Philadelphia – Public EV Charging Access in Philadelphia</title>
+<title>Public EV Charging Access in Philadelphia</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-eaec0fb56c7a34f6c58bcf59090feabb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-527878c6ff569704220b992feb8c0f06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,10 +74,10 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed fullcontent quarto-light">
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+  <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -91,6 +90,51 @@ ul.task-list li input[type="checkbox"] {
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Story</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="./analysis/01-data.html">
+ <span class="dropdown-text">1. Data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analysis/02-access.html">
+ <span class="dropdown-text">2. Access to Public Charging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analysis/03-need-supply.html">
+ <span class="dropdown-text">3. Need and Supply</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analysis/04-station-model.html">
+ <span class="dropdown-text">4. Station Location Model</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analysis/05-robustness.html">
+ <span class="dropdown-text">5. Robustness Checks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analysis/06-siting.html">
+ <span class="dropdown-text">6. Siting under a Budget</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analysis/appendix-opening-dates.html">
+ <span class="dropdown-text">Appendix: Station Opening Dates</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./team.html"> 
+<span class="menu-text">Team</span></a>
+  </li>  
+</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/vrnczay/philly-ev-charging-access"> <i class="bi bi-github" role="img">
@@ -103,478 +147,67 @@ ul.task-list li input[type="checkbox"] {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Home</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-  </nav>
 </header>
 <!-- content -->
-<header id="title-block-header" class="quarto-title-block default page-columns page-full">
-  <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-body">
-      <h1 class="title">Access to Public EV Charging in Philadelphia</h1>
-                      </div>
-  </div>
-    
-  
-  <div class="quarto-title-meta">
-
-      <div>
-      <div class="quarto-title-meta-heading">Author</div>
-      <div class="quarto-title-meta-contents">
-               <p>Zhuosi Yang and Veronica Zheng </p>
-            </div>
-    </div>
-      
-    
-      
-    </div>
-    
-  
-  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Home</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html#question" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Question</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html#steps" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Step by step</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html#findings" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Key findings</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html#background" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html#policy" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Policy relevance</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html#limitations" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Limitations</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html#repo" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Repository</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./analysis/01-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1. Data</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/01-data.html#overview" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/01-data.html#sources" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data sources</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/01-data.html#stations" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Charging stations</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/01-data.html#variables" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Neighborhood variables</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/01-data.html#credits" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data credits and tools</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./analysis/02-access.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2. Access to Public Charging</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/02-access.html#method" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Method</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/02-access.html#citywide" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Citywide access</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/02-access.html#maps" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Maps</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/02-access.html#interactive" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Interactive map</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/02-access.html#sensitivity" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sensitivity checks</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./analysis/03-need-supply.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Need and Supply</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/03-need-supply.html#why" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Why a different question</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/03-need-supply.html#need" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Defining need</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/03-need-supply.html#coverage" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Where need is covered</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/03-need-supply.html#ratio" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ports per household in need</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/03-need-supply.html#benchmark" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Benchmark: does the network follow need?</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/03-need-supply.html#site-benchmark" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Alternative layouts with similar site conditions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/03-need-supply.html#takeaways" class="sidebar-item-text sidebar-link">
- <span class="menu-text">What this shows</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./analysis/04-station-model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Station Location Model</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-station-model.html#result" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Main result</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-station-model.html#why" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Why a statistical model</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-station-model.html#model" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Model</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-station-model.html#spatial" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Spatial dependence</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-station-model.html#sensitivity" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sensitivity checks</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/04-station-model.html#inequality" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coverage inequality with uncertainty</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./analysis/05-robustness.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5. Robustness Checks</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/05-robustness.html#overview" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/05-robustness.html#station-access" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Station access rules</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/05-robustness.html#spot-checks" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Spot checks</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/05-robustness.html#need-defs" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Need definitions and catchments</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/05-robustness.html#ev-share" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Current EV adoption</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/05-robustness.html#station-need" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Station rules and coverage of need</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/05-robustness.html#revenue-weight" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Revenue index without income weighting</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/05-robustness.html#meaning" class="sidebar-item-text sidebar-link">
- <span class="menu-text">What this means</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./analysis/06-siting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6. Siting under a Budget</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/06-siting.html#rules" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Siting rules</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/06-siting.html#curves" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Need covered by each rule</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/06-siting.html#who" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Who benefits</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/06-siting.html#map" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Map of sites</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/06-siting.html#takeaways" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Takeaways</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/06-siting.html#technical" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Technical appendix</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./analysis/appendix-opening-dates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Appendix: Station Opening Dates</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/appendix-opening-dates.html#method" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Method</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/appendix-opening-dates.html#by-income" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stations by income group</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/appendix-opening-dates.html#test" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Statistical test</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/appendix-opening-dates.html#timeline" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Cumulative openings</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./analysis/appendix-opening-dates.html#network" class="sidebar-item-text sidebar-link">
- <span class="menu-text">By charging network</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./team.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Team</span></a>
-  </div>
-</li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
 <!-- main -->
-<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header">
+<h1 class="title display-7">Public EV Charging Access in Philadelphia</h1>
+
+</header>
 
 
-
-
-
-<div class="hero">
-<p><span class="hero-eyebrow">Philadelphia · public Level 2 charging · 1,246 block groups</span></p>
-<p><span class="hero-lead">Philadelphia’s public Level 2 network reaches less of the households that may lack home charging than random layouts of the same number of sites, even when those layouts are drawn only from commercial corridors and parking lots.</span></p>
-<div class="stat-grid">
-<div class="stat-card">
-<p><span class="stat-num">22.2%</span> <span class="stat-label">of estimated potential need is within a 2,625 ft walk of a public Level 2 port</span></p>
-</div>
-<div class="stat-card">
-<p><span class="stat-num">37.8%</span> <span class="stat-label">average coverage of 300 random layouts drawn from screened corridor and lot sites; none covered less than today</span></p>
-</div>
-<div class="stat-card accent">
-<p><span class="stat-num">87.1%</span> <span class="stat-label">coverage after 100 new curbside sites on commercial corridors, chosen to target need</span></p>
-</div>
-</div>
-<p><a href="#steps" class="btn-hero">Scroll through the five steps ↓</a></p>
-</div>
-<section id="question" class="level2">
-<h2 class="anchored" data-anchor-id="question">Question</h2>
-<p><strong>How much of the estimated potential need for public Level 2 charging does Philadelphia’s existing network cover, and how would coverage change if the same number of sites were laid out differently at locations with similar site conditions?</strong></p>
+<section class="scene hero">
+  <img class="hero-map" src="images/hero_dark.png" alt="Dark map of Philadelphia block groups shaded by potential need, with today's public Level 2 stations as white dots clustered in Center City and 100 need-targeted candidate corridor sites as orange diamonds spread across the city.">
+  <div class="hero-veil"></div>
+  <div class="scene-in">
+    <span class="kicker">CPLN 6720 / MUSA 5500 · Final project · Fall 2026</span>
+    <h1>Public EV Charging Access in Philadelphia</h1>
+    <p class="sub">Are public Level 2 chargers located where charging at home may be hard? We compare today's network with other layouts of the same number of sites, and test which rule for new curbside chargers covers the most need.</p>
+    <p class="by"><b>Zhuosi Yang</b> and <b>Veronica Zheng</b> · University of Pennsylvania, Weitzman School of Design</p>
+    <div class="kpis">
+      <div><b>293,306</b><span>vehicle households may lack a garage (block-group proxy)</span></div>
+      <div><b>22.2%</b><span>of that need is within a 2,625 ft walk of a public Level 2 port</span></div>
+      <div><b>37.8%</b><span>average coverage of random layouts drawn from screened sites</span></div>
+      <div class="o"><b>87.1%</b><span>coverage with 100 need-targeted corridor sites added</span></div>
+    </div>
+    <a class="scroll-cue" href="#question">Start the story ↓</a>
+  </div>
+  <div class="hero-legend"><span><i style="background:#0F9D8A"></i>Brighter = more need</span><span><i style="background:#fff;border-radius:50%"></i>Public Level 2 station</span><span><i style="background:#E8743B;transform:rotate(45deg)"></i>Need-targeted candidate site</span></div>
 </section>
-<section id="steps" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="steps">Step by step</h2>
-<p>Scroll down: each step answers one question, and the map adds one layer.</p>
-<div class="scrolly column-page-inset-right">
+
+<section class="scene short" id="question-scene">
+  <div class="scene-in">
+    <h2 id="question" class="kicker">Question</h2>
+    <p class="statement rv">How much of the estimated potential need for public Level 2 charging does Philadelphia's existing network cover, and <em>how would coverage change</em> if the same number of sites were laid out differently at locations with similar site conditions?</p>
+    <p class="lead rv d1" style="margin-top:1.6rem">Need is estimated from vehicle and garage records only, without charger locations, so comparing it with today's stations is not circular.</p>
+  </div>
+</section>
+
+<section class="scene alt short">
+  <div class="scene-in">
+    <span class="kicker">Six pages, one argument</span>
+    <h2 id="roadmap" class="rv">How the analysis runs</h2>
+    <p class="lead rv d1">Each page answers one question and hands its result to the next. The map steps below follow the same order, and a bar at the top of every page shows where you are.</p>
+    <ol class="roadmap">
+<li class="rv d0"><span class="r-role">Setup</span><a class="r-name" href="analysis/01-data.html">1. Data</a><p>Stations, block groups, parcels, and census records, linked to one walking network.</p></li>
+<li class="rv d1"><span class="r-role">Setup</span><a class="r-name" href="analysis/02-access.html">2. Access</a><p>Walking distance to Level 2 and driving distance to DC fast charging from every block group.</p></li>
+<li class="rv d2"><span class="r-role">Finding</span><a class="r-name" href="analysis/03-need-supply.html">3. Need and supply</a><p>Define need without chargers, measure coverage, and compare with random layouts.</p><span class="r-steps">Map steps 1 to 3</span></li>
+<li class="rv d3"><span class="r-role">Explanation</span><a class="r-name" href="analysis/04-station-model.html">4. Location model</a><p>A model written before fitting: which site conditions go with station locations.</p><span class="r-steps">Map step 4</span></li>
+<li class="rv d3"><span class="r-role">Checks</span><a class="r-name" href="analysis/05-robustness.html">5. Robustness</a><p>Stricter station rules, other need definitions and distances, current EV adoption.</p></li>
+<li class="rv d3"><span class="r-role o">Response</span><a class="r-name" href="analysis/06-siting.html">6. Siting</a><p>Rules for adding curbside chargers under a budget, and who gains coverage.</p><span class="r-steps">Map step 5</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="scene short" style="padding-bottom:2rem">
+  <div class="scene-in">
+    <h2 id="steps" class="kicker">Step by step</h2>
+    <p class="statement rv" style="font-size:clamp(1.6rem,2.6vw,2.4rem)">One map, five steps. Scroll: each step answers one question and adds one layer.</p>
+<div class="scrolly">
 <div class="scrolly-graphic">
   <div class="scrolly-sticky">
     <div class="step-progress">
@@ -669,55 +302,199 @@ ul.task-list li input[type="checkbox"] {
   }));
 })();
 </script>
-</section>
-<section id="findings" class="level2">
-<h2 class="anchored" data-anchor-id="findings">Key findings</h2>
-<p>Results cover 1,246 block groups with housing units and 195 public Level 2 stations within one mile of the city. All measures are calculated once per block group, from its centroid.</p>
-<ol type="1">
-<li><p><strong>Existing coverage: 22.2% of estimated potential need is within a 2,625 ft walk of a public Level 2 port.</strong> Need is estimated from vehicle and garage records only, as 293,306 vehicle households that may lack a garage. Coverage is 12.8% of lower-income need and 30.5% of higher-income need. (<a href="./analysis/03-need-supply.html">Page 3</a>)</p></li>
-<li><p><strong>Benchmark: alternative layouts of the same number of sites cover more.</strong> Random layouts on any city street cover 42.5% on average. Layouts drawn only from screened corridor and lot sites, matching today’s mix and keeping the 26 sites outside the city fixed, cover 37.8% (90% of draws between 33.6% and 42.1%). None of the 300 draws in either benchmark covered less than today’s network. A pre-specified statistical model shows that stations follow jobs and commercial corridors; it cannot separate an income effect, but lower-income block groups have 17.7 percentage points less of their need covered (95% interval −25.7 to −9.9). (<a href="./analysis/03-need-supply.html">Pages 3</a> and <a href="./analysis/04-station-model.html">4</a>)</p></li>
-<li><p><strong>Who gains: targeting need reaches lower-income block groups; targeting revenue does not.</strong> With 100 new curbside sites on commercial corridors, a need-targeted rule covers 87.1% of need, and lower-income block groups receive 51.5% of the newly covered need. Among few-garage block groups, the income coverage gap moves from −20.6 percentage points today to −2.5. A revenue-targeted rule moves it to −54.7. The need-targeted rule does not use income, so the income comparison is an outcome it does not target. (<a href="./analysis/06-siting.html">Page 6</a>)</p></li>
-</ol>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/siting_outcomes.png" class="img-fluid figure-img" alt="Two line charts. Left: share of need households covered rises fastest under need-targeted rules, reaching about 87 to 89 percent at 100 sites, compared with about 65 percent for revenue-targeted and 46 percent for random corridor sites. Right: the income coverage gap among few-garage block groups moves toward zero under need-targeted rules and widens to about minus 55 points under revenue-targeted siting at 100 sites."></p>
-<figcaption>Need covered (left) and the coverage gap between lower- and higher-income few-garage block groups (right) as new curbside sites are added under each rule.</figcaption>
-</figure>
-</div>
-<p>The results hold under stricter station access rules, other need definitions, and other walking distances (<a href="./analysis/05-robustness.html">page 5</a>).</p>
-</section>
-<section id="background" class="level2">
-<h2 class="anchored" data-anchor-id="background">Background</h2>
-<p>Philadelphia is a rowhouse city: single-family attached homes account for 56% of housing units in the 2023 American Community Survey, and where these homes are common, many residents have no off-street parking for a home charger. Level 2 charging suits long stops, such as overnight parking, so the walking distance from a public station back home matters (<a href="https://afdc.energy.gov/fuels/electricity-stations">U.S. Department of Energy</a>).</p>
-<p>The City is now planning a large expansion of public charging. Under <strong>ChargePHL</strong>, a 10-year public-private partnership introduced in City Council in April 2026, two vendors would install more than 800 public charging stations: Level 2 chargers at curbside locations along neighborhood commercial corridors and at municipal buildings, and Level 2 and DC fast chargers in City-owned and Philadelphia Parking Authority lots. The City cites dense housing areas where many residents cannot charge at home as a key gap, and the first stations are targeted for January 2027. The public description does not lay out a formal method for choosing sites. (Source: City of Philadelphia, <a href="https://www.phila.gov/2026-05-01-chargephl-the-city-of-philadelphias-public-ev-charging-initiative/">ChargePHL announcement</a>.)</p>
-</section>
-<section id="policy" class="level2">
-<h2 class="anchored" data-anchor-id="policy">Policy relevance</h2>
-<p>The statistical model suggests that stations have followed commercial activity, which is concentrated in higher-income areas. If new sites are chosen the same way, the coverage gap by income is likely to persist. ChargePHL plans curbside Level 2 charging along neighborhood commercial corridors but has not published how sites will be chosen. Our scenarios show that restricting sites to corridors costs little coverage if sites within corridors are chosen by need. The corridors on the <a href="./analysis/06-siting.html">siting page</a> are candidates for review; each would still need checks of curb space, electrical service, parking rules, and residents’ interest. Household parking and charging surveys, actual usage, and site costs would be needed to establish local demand and feasibility.</p>
-</section>
-<section id="limitations" class="level2">
-<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
-<ul>
-<li><strong>Block groups, not residents.</strong> Distances are measured from block group centroids, and each block group counts once. Need is summed over block groups, so coverage describes neighborhoods, not individual households.</li>
-<li><strong>Garage share is a proxy.</strong> It is the share of residential parcels with a garage. It does not measure whether each household has a parking space, can install a charger, or where it charges. Driveways without a garage are missing from the records.</li>
-<li><strong>Coverage is proximity, not capacity.</strong> A block group counts as covered if any port is within 2,625 ft. Two ports cannot serve every need household in reach; the ports-per-need measure on page 3 partly addresses this.</li>
-<li><strong>The model shows associations.</strong> Only 50 block groups contain a station, so single estimates are uncertain. Feasibility is proxied by zoning, corridors, City facilities, jobs, and parking; electric grid capacity is not included.</li>
-<li><strong>No neighborhood charger usage data.</strong> Need describes potential demand from vehicle households. Plug-in registrations are available only by ZIP code and may themselves respond to where chargers are, so they are used only as a robustness check. Revenue potential is a relative index, and payback uses national and out-of-state benchmarks.</li>
-<li><strong>Siting rules are simplified.</strong> Sites are street nodes on corridors; they do not account for curb space, power, parking rules, or community input. Random layouts are references, not feasible plans: the screened benchmark uses zoning, corridors, and parking only as a first screen, and electrical capacity is not checked.</li>
-<li><strong>Income is measured at the tract level</strong>; 17 block groups lack a tract income estimate.</li>
-</ul>
-</section>
-<section id="repo" class="level2">
-<h2 class="anchored" data-anchor-id="repo">Repository</h2>
-<p>This project was completed for CPLN 6720 / MUSA 5500: Geospatial Data Science in Python at the University of Pennsylvania, Fall 2026. Code, notebooks, and processed data: <a href="https://github.com/vrnczay/philly-ev-charging-access">github.com/vrnczay/philly-ev-charging-access</a></p>
-<div class="page-nav">
-<p><a href="./analysis/01-data.html" class="nav-next">1. Data →</a></p>
-</div>
-
-
+  </div>
 </section>
 
-</main> <!-- /main -->
+<section class="scene divider">
+  <div class="scene-in">
+    <span class="pnum">Results</span>
+    <h2 id="findings">Key findings</h2>
+    <p class="lead">Results cover 1,246 block groups with housing units and 195 public Level 2 stations within one mile of the city. All measures are calculated once per block group, from its centroid.</p>
+    <ol class="agenda">
+      <li><a href="#f1">1 · Existing coverage</a>How much need today's stations reach</li>
+      <li><a href="#f2">2 · Alternative layouts</a>How today's network compares with random layouts</li>
+      <li><a href="#f3">3 · Who gains new coverage</a>What need-targeted and revenue-targeted siting change</li>
+    </ol>
+  </div>
+</section>
+
+<section class="scene" id="f1">
+  <div class="scene-in grid-fig">
+    <div>
+      <span class="kicker">Finding 1 · Existing coverage</span>
+      <h3 class="big rv">Today's network reaches 22.2% of potential need</h3>
+      <p class="lead rv d1">Need is estimated from vehicle and garage records only, as 293,306 vehicle households that may lack a garage. A block group counts as covered when a public Level 2 port is within a 2,625 ft walk of its centroid.</p>
+      <div class="kpis rv d2">
+        <div><b>22.2%</b><span>of need covered</span></div>
+        <div><b>12.8%</b><span>of lower-income need</span></div>
+        <div><b>30.5%</b><span>of higher-income need</span></div>
+      </div>
+      <a class="more" href="analysis/03-need-supply.html#coverage">Page 3: where need is covered →</a>
+    </div>
+    <figure class="fig-card rv d1 figure">
+      <img src="images/steps/step2.png" alt="Map showing block groups covered by today's stations in teal, concentrated in Center City and a few clusters, with most high-need block groups in grey." class="figure-img">
+      <figcaption class="fig-cap">Covered by today's stations (teal) and not covered (grey, darker = more need).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scene alt" id="f2">
+  <div class="scene-in grid-fig">
+    <div>
+      <span class="kicker">Finding 2 · Alternative layouts</span>
+      <h3 class="big rv">Every random layout of the same number of sites covered more</h3>
+      <p class="lead rv d1">Random layouts on any city street cover 42.5% on average. Layouts drawn only from screened corridor and lot sites, matching today's mix and keeping the 26 sites outside the city fixed, cover 37.8% (90% of draws between 33.6% and 42.1%). None of the 300 draws in either benchmark covered less than today's network.</p>
+      <div class="kpis rv d2">
+        <div><b>22.2%</b><span>today's network</span></div>
+        <div><b>42.5%</b><span>random, any city street</span></div>
+        <div><b>37.8%</b><span>random, screened sites</span></div>
+      </div>
+      <p class="takeaway rv d3">Stations follow jobs and commercial corridors.<small>A pre-specified statistical model cannot separate an income effect, but lower-income block groups have 17.7 percentage points less of their need covered (95% interval −25.7 to −9.9).</small></p>
+      <a class="more" href="analysis/03-need-supply.html#site-benchmark">Page 3: alternative layouts →</a> &nbsp; <a class="more" href="analysis/04-station-model.html">Page 4: the model →</a>
+    </div>
+    <figure class="fig-card rv d1 figure">
+      <img src="images/benchmark_comparison.png" alt="Histogram of need coverage across 300 random layouts on city streets and 300 random layouts on screened sites; both distributions sit well to the right of a vertical line marking today's network." class="figure-img">
+      <figcaption class="fig-cap">Need coverage of 300 random layouts per benchmark; the line marks today's network.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scene" id="f3">
+  <div class="scene-in grid-fig">
+    <div>
+      <span class="kicker" style="color:#C85A25">Finding 3 · Who gains new coverage</span>
+      <h3 class="big rv">Targeting need reaches lower-income block groups; targeting revenue does not</h3>
+      <p class="lead rv d1">With 100 new curbside sites on commercial corridors, a need-targeted rule covers 87.1% of need, and lower-income block groups receive 51.5% of the newly covered need. The rule does not use income, so the income comparison is an outcome it does not target.</p>
+      <p class="kpi-head rv d2">Coverage gap between lower- and higher-income few-garage block groups (percentage points)</p>
+      <div class="kpis rv d2" style="margin-top:.4rem">
+        <div><b>−20.6</b><span>today</span></div>
+        <div class="o"><b>−2.5</b><span>with 100 need-targeted sites</span></div>
+        <div><b>−54.7</b><span>with 100 revenue-targeted sites</span></div>
+      </div>
+      <p class="takeaway o rv d3">The ranked corridors are candidates for review, not a siting list.<small>The results hold under stricter station access rules, other need definitions, and other walking distances (<a href="analysis/05-robustness.html">page 5</a>).</small></p>
+      <a class="more" href="analysis/06-siting.html">Page 6: siting under a budget →</a>
+    </div>
+    <figure class="fig-card rv d1 figure">
+      <img src="images/siting_outcomes.png" alt="Two line charts. Left: share of need households covered rises fastest under need-targeted rules, reaching about 87 to 89 percent at 100 sites, compared with about 65 percent for revenue-targeted and 46 percent for random corridor sites. Right: the income coverage gap among few-garage block groups moves toward zero under need-targeted rules and widens to about minus 55 points under revenue-targeted siting at 100 sites." class="figure-img">
+      <figcaption class="fig-cap">Need covered (left) and the income coverage gap among few-garage block groups (right) as sites are added under each rule.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scene short">
+  <div class="scene-in">
+    <span class="kicker">Context</span>
+    <h2 id="background" class="rv">Background and policy</h2>
+    <div class="grid2 prose" style="align-items:start">
+      <div class="rv d1">
+        <h4>Why it matters here</h4>
+        <p>Philadelphia is a rowhouse city: single-family attached homes account for 56% of housing units in the 2023 American Community Survey, and where these homes are common, many residents have no off-street parking for a home charger. Level 2 charging suits long stops, such as overnight parking, so the walking distance from a public station back home matters (<a href="https://afdc.energy.gov/fuels/electricity-stations">U.S. Department of Energy</a>).</p>
+<p>The City is now planning a large expansion of public charging. Under <b>ChargePHL</b>, a 10-year public-private partnership introduced in City Council in April 2026, two vendors would install more than 800 public charging stations: Level 2 chargers at curbside locations along neighborhood commercial corridors and at municipal buildings, and Level 2 and DC fast chargers in City-owned and Philadelphia Parking Authority lots. The City cites dense housing areas where many residents cannot charge at home as a key gap, and the first stations are targeted for January 2027. The public description does not lay out a formal method for choosing sites. (Source: City of Philadelphia, <a href="https://www.phila.gov/2026-05-01-chargephl-the-city-of-philadelphias-public-ev-charging-initiative/">ChargePHL announcement</a>.)</p>
+
+      </div>
+      <div class="rv d2">
+        <h4>Policy relevance</h4>
+        <p>The statistical model suggests that stations have followed commercial activity, which is concentrated in higher-income areas. If new sites are chosen the same way, the coverage gap by income is likely to persist. ChargePHL plans curbside Level 2 charging along neighborhood commercial corridors but has not published how sites will be chosen. Our scenarios show that restricting sites to corridors costs little coverage if sites within corridors are chosen by need. The corridors on the <a href="analysis/06-siting.html">siting page</a> are candidates for review; each would still need checks of curb space, electrical service, parking rules, and residents' interest. Household parking and charging surveys, actual usage, and site costs would be needed to establish local demand and feasibility.</p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene alt short">
+  <div class="scene-in">
+    <h2 id="limitations" class="kicker">Limitations</h2>
+    <h3 class="big rv">What these results cannot tell us</h3>
+    <div class="cards">
+<div class="rv"><b>Block groups, not residents.</b><p>Distances are measured from block group centroids, and each block group counts once. Need is summed over block groups, so coverage describes neighborhoods, not individual households.</p></div>
+<div class="rv"><b>Garage share is a proxy.</b><p>It is the share of residential parcels with a garage. It does not measure whether each household has a parking space, can install a charger, or where it charges. Driveways without a garage are missing from the records.</p></div>
+<div class="rv"><b>Coverage is proximity, not capacity.</b><p>A block group counts as covered if any port is within 2,625 ft. Two ports cannot serve every need household in reach; the ports-per-need measure on page 3 partly addresses this.</p></div>
+<div class="rv"><b>The model shows associations.</b><p>Only 50 block groups contain a station, so single estimates are uncertain. Feasibility is proxied by zoning, corridors, City facilities, jobs, and parking; electric grid capacity is not included.</p></div>
+<div class="rv"><b>No neighborhood charger usage data.</b><p>Need describes potential demand from vehicle households. Plug-in registrations are available only by ZIP code and may themselves respond to where chargers are, so they are used only as a robustness check. Revenue potential is a relative index, and payback uses national and out-of-state benchmarks.</p></div>
+<div class="rv"><b>Siting rules are simplified.</b><p>Sites are street nodes on corridors; they do not account for curb space, power, parking rules, or community input. Random layouts are references, not feasible plans: the screened benchmark uses zoning, corridors, and parking only as a first screen, and electrical capacity is not checked.</p></div>
+<div class="rv"><b>Income is measured at the tract level.</b><p>17 block groups lack a tract income estimate.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene foot">
+  <div class="scene-in">
+    <h2 id="repo" class="kicker" style="color:#7FD3C5">Repository</h2>
+    <p>This project was completed for CPLN 6720 / MUSA 5500: Geospatial Data Science in Python at the University of Pennsylvania, Fall 2026. Code, notebooks, and processed data: <a href="https://github.com/vrnczay/philly-ev-charging-access">github.com/vrnczay/philly-ev-charging-access</a></p>
+    <div class="page-nav"><p><a class="nav-next" href="analysis/01-data.html">Start with page 1: Data →</a></p></div>
+  </div>
+</section>
+
+
+
+
+<script>
+(function () {
+  // reading progress bar
+  const bar = document.createElement("div");
+  bar.className = "read-progress";
+  bar.innerHTML = "<i></i>";
+  document.body.appendChild(bar);
+  const fill = bar.firstChild;
+  function prog() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    fill.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+  }
+  addEventListener("scroll", prog, { passive: true });
+  prog();
+
+  // chapter rail on analysis pages: where this page sits in the argument
+  const pages = [
+    ["01-data", "Setup", "1. Data", "Where the data come from"],
+    ["02-access", "Setup", "2. Access", "Walking and driving distance to chargers"],
+    ["03-need-supply", "Finding", "3. Need and supply", "How much need today's network covers"],
+    ["04-station-model", "Explanation", "4. Location model", "What explains where stations are"],
+    ["05-robustness", "Checks", "5. Robustness", "Do the results hold?"],
+    ["06-siting", "Response", "6. Siting", "Where new chargers could go"]
+  ];
+  const file = location.pathname.split("/").pop().replace(".html", "");
+  const idx = pages.findIndex(p => p[0] === file);
+  const isAppendix = file === "appendix-opening-dates";
+  const banner = document.querySelector(".quarto-title-banner .quarto-title");
+  if (banner && (idx >= 0 || isAppendix)) {
+    const kick = document.createElement("span");
+    kick.className = "page-kicker";
+    kick.textContent = isAppendix ? "Appendix · Supporting detail"
+      : "Page " + (idx + 1) + " of 6 · " + pages[idx][1];
+    banner.prepend(kick);
+    const rail = document.createElement("nav");
+    rail.className = "rail";
+    rail.setAttribute("aria-label", "Where this page sits in the analysis");
+    rail.innerHTML = pages.map((p, i) => {
+      const cls = [i === idx ? "current" : (i < idx ? "done" : ""), p[0] === "06-siting" ? "siting" : ""].join(" ");
+      return '<a class="' + cls + '" href="' + p[0] + '.html" title="' + p[3] + '"' +
+        (i === idx ? ' aria-current="page"' : "") + '><span class="r-role">' + p[1] +
+        '</span><span class="r-name">' + p[2] + "</span></a>";
+    }).join("");
+    banner.appendChild(rail);
+  }
+
+  // top navigation: mark the section this page belongs to
+  const links = [...document.querySelectorAll(".navbar .nav-link")];
+  const section = location.pathname.includes("/analysis/") ? "Analysis"
+    : file === "team" ? "Team" : "Story";
+  links.forEach(a => a.classList.toggle("active", a.textContent.trim() === section));
+
+  // home page: full-width scenes and reveal on scroll
+  if (document.querySelector(".scene")) {
+    document.body.classList.add("home");
+    const els = document.querySelectorAll(".rv");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }), { rootMargin: "0px 0px -8% 0px" });
+      els.forEach(e => io.observe(e));
+    } else {
+      els.forEach(e => e.classList.add("in"));
+    }
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

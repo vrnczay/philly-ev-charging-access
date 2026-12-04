@@ -1,5 +1,6 @@
 ---
 title: "Team"
+subtitle: "Who made this project"
 ---
 
 ::: {.team-grid}

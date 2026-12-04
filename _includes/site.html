@@ -1,0 +1,67 @@
+<script>
+(function () {
+  // reading progress bar
+  const bar = document.createElement("div");
+  bar.className = "read-progress";
+  bar.innerHTML = "<i></i>";
+  document.body.appendChild(bar);
+  const fill = bar.firstChild;
+  function prog() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    fill.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+  }
+  addEventListener("scroll", prog, { passive: true });
+  prog();
+
+  // chapter rail on analysis pages: where this page sits in the argument
+  const pages = [
+    ["01-data", "Setup", "1. Data", "Where the data come from"],
+    ["02-access", "Setup", "2. Access", "Walking and driving distance to chargers"],
+    ["03-need-supply", "Finding", "3. Need and supply", "How much need today's network covers"],
+    ["04-station-model", "Explanation", "4. Location model", "What explains where stations are"],
+    ["05-robustness", "Checks", "5. Robustness", "Do the results hold?"],
+    ["06-siting", "Response", "6. Siting", "Where new chargers could go"]
+  ];
+  const file = location.pathname.split("/").pop().replace(".html", "");
+  const idx = pages.findIndex(p => p[0] === file);
+  const isAppendix = file === "appendix-opening-dates";
+  const banner = document.querySelector(".quarto-title-banner .quarto-title");
+  if (banner && (idx >= 0 || isAppendix)) {
+    const kick = document.createElement("span");
+    kick.className = "page-kicker";
+    kick.textContent = isAppendix ? "Appendix · Supporting detail"
+      : "Page " + (idx + 1) + " of 6 · " + pages[idx][1];
+    banner.prepend(kick);
+    const rail = document.createElement("nav");
+    rail.className = "rail";
+    rail.setAttribute("aria-label", "Where this page sits in the analysis");
+    rail.innerHTML = pages.map((p, i) => {
+      const cls = [i === idx ? "current" : (i < idx ? "done" : ""), p[0] === "06-siting" ? "siting" : ""].join(" ");
+      return '<a class="' + cls + '" href="' + p[0] + '.html" title="' + p[3] + '"' +
+        (i === idx ? ' aria-current="page"' : "") + '><span class="r-role">' + p[1] +
+        '</span><span class="r-name">' + p[2] + "</span></a>";
+    }).join("");
+    banner.appendChild(rail);
+  }
+
+  // top navigation: mark the section this page belongs to
+  const links = [...document.querySelectorAll(".navbar .nav-link")];
+  const section = location.pathname.includes("/analysis/") ? "Analysis"
+    : file === "team" ? "Team" : "Story";
+  links.forEach(a => a.classList.toggle("active", a.textContent.trim() === section));
+
+  // home page: full-width scenes and reveal on scroll
+  if (document.querySelector(".scene")) {
+    document.body.classList.add("home");
+    const els = document.querySelectorAll(".rv");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }), { rootMargin: "0px 0px -8% 0px" });
+      els.forEach(e => io.observe(e));
+    } else {
+      els.forEach(e => e.classList.add("in"));
+    }
+  }
+})();
+</script>
