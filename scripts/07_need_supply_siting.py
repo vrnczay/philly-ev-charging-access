@@ -401,3 +401,56 @@ for cut in [400, 800, 1200]:
                     "new_share_of_uncovered": float(np.mean(vals))})
 pd.DataFrame(rob).to_csv(PROCESSED / "robustness_need.csv", index=False)
 print("done", flush=True)
+
+# ---------------------------------------------------------------- site-screened benchmark
+# Rules: analysis/site_benchmark_rules.md (written before computing). Outside-city
+# stations stay fixed; only in-city sites are redrawn, from screened candidate pools,
+# matching the existing corridor / off-corridor mix. Separate random stream.
+RNG_SITE = np.random.default_rng(6722)
+CACHE = RAW.parent / "cache"
+st_in_nodes = np.unique(st.loc[st.in_city, "node"])
+st_out_nodes = np.setdiff1d(st_nodes, st_in_nodes)
+corr_set = set(cand_corr.tolist())
+ex_corr = np.array([n in corr_set for n in st_in_nodes])
+n_corr, n_off = int(ex_corr.sum()), int((~ex_corr).sum())
+
+zon = gpd.read_file(CACHE / "zoning_basedistricts.geojson").to_crs(CRS_M)
+zon = zon[zon.zoninggroup.isin(["Commercial/Commercial Mixed-Use", "Industrial/Industrial Mixed-Use",
+                                "Special Purpose"])]
+zon["geometry"] = zon.geometry.make_valid()
+import json as _json
+el = _json.loads((CACHE / "osm_parking.json").read_text())["elements"]
+pxy = [(e["lon"], e["lat"]) if "lon" in e else (e["center"]["lon"], e["center"]["lat"])
+       for e in el if "lon" in e or "center" in e]
+park = gpd.GeoDataFrame(geometry=gpd.points_from_xy(*zip(*pxy)), crs=4326).to_crs(CRS_M)
+park = park[shapely.contains_xy(city, park.geometry.x.to_numpy(), park.geometry.y.to_numpy())]
+park = gpd.sjoin(park, zon[["geometry"]], predicate="within", how="inner").drop_duplicates()
+park = park[~park.index.duplicated()]
+fac = gpd.read_file(CACHE / "city_facilities.geojson").to_crs(CRS_M)
+fac = fac[fac.geometry.notna() & ~fac.geometry.is_empty]
+fac["key"] = (fac.site_name.fillna("").str.upper().str.strip() + "|"
+              + (fac.geometry.x // 25).astype(int).astype(str) + "|"
+              + (fac.geometry.y // 25).astype(int).astype(str))
+fac = fac.drop_duplicates("key")
+fac = fac[shapely.contains_xy(city, fac.geometry.x.to_numpy(), fac.geometry.y.to_numpy())]
+lot_xy = np.r_[np.c_[park.geometry.x.to_numpy(), park.geometry.y.to_numpy()],
+               np.c_[fac.geometry.x.to_numpy(), fac.geometry.y.to_numpy()]]
+d_lot, n_lot = tree.query(lot_xy)
+lot_pool = np.unique(n_lot[d_lot <= 100])
+lot_pool = np.setdiff1d(lot_pool, cand_corr)          # no node in both pools
+city_in_pool = cand_city
+print(f"site benchmark: in-city sites {len(st_in_nodes)} (corridor {n_corr}, off-corridor {n_off}); "
+      f"outside sites fixed {len(st_out_nodes)}; pools: corridor {len(cand_corr)}, "
+      f"lot/facility {len(lot_pool)} (parking {len(park)}, facilities {len(fac)})", flush=True)
+
+sb = [summarize("Existing stations", 0, cov0)]
+for dr in range(N_DRAWS):
+    pick = np.r_[RNG_SITE.choice(cand_corr, n_corr, replace=False),
+                 RNG_SITE.choice(lot_pool, n_off, replace=False)]
+    sb.append(summarize("Random, screened sites", dr, covered_by(np.r_[st_out_nodes, pick])))
+    pick = RNG_SITE.choice(city_in_pool, len(st_in_nodes), replace=False)
+    sb.append(summarize("Random, city streets (outside fixed)", dr, covered_by(np.r_[st_out_nodes, pick])))
+pd.DataFrame(sb).assign(n_in_city=len(st_in_nodes), n_corridor=n_corr, n_off_corridor=n_off,
+                        n_outside_fixed=len(st_out_nodes), pool_corridor=len(cand_corr),
+                        pool_lot=len(lot_pool)).to_csv(PROCESSED / "benchmark_site_draws.csv", index=False)
+print("site benchmark done", flush=True)

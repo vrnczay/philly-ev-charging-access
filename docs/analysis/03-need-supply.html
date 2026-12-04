@@ -176,6 +176,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../index.html#question" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Question</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../index.html#steps" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Step by step</span></a>
   </div>
@@ -184,18 +190,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../index.html#findings" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Key findings</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../index.html#question" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Question</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../index.html#approach" class="sidebar-item-text sidebar-link">
- <span class="menu-text">How we tested it</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -347,6 +341,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../analysis/03-need-supply.html#site-benchmark" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Alternative layouts with similar site conditions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../analysis/03-need-supply.html#takeaways" class="sidebar-item-text sidebar-link">
  <span class="menu-text">What this shows</span></a>
   </div>
@@ -453,12 +453,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/05-robustness.html#location" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Earlier location adjustment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../analysis/05-robustness.html#meaning" class="sidebar-item-text sidebar-link">
  <span class="menu-text">What this means</span></a>
   </div>
@@ -494,24 +488,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../analysis/06-siting.html#budget" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Budget and payback</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../analysis/06-siting.html#tradeoff" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Benefit versus revenue</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../analysis/06-siting.html#ranking" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ranked corridors</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../analysis/06-siting.html#map" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Map of sites</span></a>
   </div>
@@ -520,6 +496,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../analysis/06-siting.html#takeaways" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Takeaways</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../analysis/06-siting.html#technical" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Technical appendix</span></a>
   </div>
 </li>
       </ul>
@@ -599,7 +581,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="023f4d18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:27:08.832868Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:27:08.831206Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:27:14.671290Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:27:14.666931Z&quot;}}" data-execution_count="1">
+<div id="023f4d18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:16:53.577526Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:16:53.576540Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:02.235885Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:02.230358Z&quot;}}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -623,12 +605,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="why" class="level2">
 <h2 class="anchored" data-anchor-id="why">Why a different question</h2>
 <p>We estimate potential need from household and property records before introducing any measure of the charger network. We then ask how much of that estimated need the current network reaches and how coverage compares with other placements of the same number of locations. The observed network can outperform or underperform the random reference. Income is used to describe who is covered.</p>
-<p>This page asks a question that could have come out the other way: <strong>is public Level 2 supply located where need is, compared with what a neutral placement of the same number of sites would achieve?</strong> Need is defined first, without using charger locations. The existing network is then compared with random and need-targeted placements of the same number of sites. Income is used only to describe who is covered, not to define need.</p>
 </section>
 <section id="need" class="level2">
 <h2 class="anchored" data-anchor-id="need">Defining need</h2>
 <p>For each block group, the <strong>potential-need proxy</strong> is households with a vehicle (households times one minus the zero-vehicle share) multiplied by the share of residential parcels without a garage. The product applies the block group’s parcel-level no-garage rate to vehicle households. The inputs cannot identify which vehicle households occupy those parcels, whether they can park off-street, whether they own an EV, or where they charge. Throughout this site, <em>need</em> refers to this estimate of potential need.</p>
-<div id="2effc559" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:27:14.681553Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:27:14.680425Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:27:14.716286Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:27:14.712905Z&quot;}}" data-execution_count="2">
+<div id="2effc559" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:17:02.248017Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:17:02.246008Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:02.297225Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:02.293220Z&quot;}}" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Block groups: </span><span class="sc">{</span><span class="bu">len</span>(g)<span class="sc">:,}</span><span class="ss">"</span>)</span>
@@ -644,7 +625,7 @@ Need as share of vehicle households: 61.3%
 Share of need in the 25% of block groups with the most need: 49.3%</code></pre>
 </div>
 </div>
-<div id="0cc7cfd3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:27:14.722306Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:27:14.722306Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:27:23.787653Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:27:23.782548Z&quot;}}" data-execution_count="3">
+<div id="0cc7cfd3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:17:02.309294Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:17:02.308296Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:14.780469Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:14.778160Z&quot;}}" data-execution_count="3">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">8</span>))</span>
@@ -672,7 +653,7 @@ Share of need in the 25% of block groups with the most need: 49.3%</code></pre>
 <h2 class="anchored" data-anchor-id="coverage">Where need is covered</h2>
 <p>A block group is <strong>covered</strong> when its centroid is within a 2,625 ft walk of at least one public Level 2 port, the same measure used on page 2. Need in covered block groups is summed below. Coverage is about proximity only: it says nothing about whether the ports nearby have spare capacity.</p>
 <p>Most need is not covered. Of the 293,306 need households, 65,242 (22.2%) are in block groups with a port within 2,625 ft. By income and garage group, 35% of need is covered in higher-income, few-garage block groups and 16% in lower-income, few-garage block groups.</p>
-<div id="514cfc40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:27:23.797716Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:27:23.796139Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:27:23.912397Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:27:23.907975Z&quot;}}" data-execution_count="4">
+<div id="514cfc40" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:17:14.790097Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:17:14.787503Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:14.922611Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:14.919079Z&quot;}}" data-execution_count="4">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> g.covered_800</span>
@@ -754,7 +735,7 @@ All households in those block groups: 19.7%</code></pre>
 <h2 class="anchored" data-anchor-id="ratio">Ports per household in need</h2>
 <p>Proximity counts any port as enough. A two-step floating catchment area (2SFCA) measure also accounts for how many people share each port. Step 1: for each station, divide its Level 2 ports by the need within a 2,625 ft walk. Step 2: for each block group, add up those ratios for every station within 2,625 ft. The result is ports per 1,000 need households in reach.</p>
 <p>Among the 230 covered block groups, the quartiles are 1.1, 3.2, and 7.9 ports per 1,000 need households. Weighted by need, lower-income block groups average 0.73 and higher-income block groups 1.50. Lower-income block groups hold 44.0% of the city’s need but 28.1% of the accessible ports per need. The concentration curve below has a Gini coefficient of 0.90: a small share of need households has most of the access.</p>
-<div id="e432380d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:27:23.918419Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:27:23.918419Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:27:23.985881Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:27:23.983866Z&quot;}}" data-execution_count="5">
+<div id="e432380d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:17:14.934162Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:17:14.933162Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:15.001273Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:14.997736Z&quot;}}" data-execution_count="5">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> g[g.covered_800]</span>
@@ -776,7 +757,7 @@ Lower income: need-weighted mean 0.73 | share of city need 44.0% | share of acce
 Higher income: need-weighted mean 1.50 | share of city need 54.5% | share of accessible ports-per-need 71.9%</code></pre>
 </div>
 </div>
-<div id="92cccbfc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:27:23.993163Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:27:23.992164Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:27:26.629742Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:27:26.625229Z&quot;}}" data-execution_count="6">
+<div id="92cccbfc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:17:15.010819Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:17:15.009810Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:18.196141Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:18.189074Z&quot;}}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Concentration curve: block groups sorted by ports per need, cumulative need vs cumulative access</span></span>
@@ -813,7 +794,7 @@ Higher income: need-weighted mean 1.50 | share of city need 54.5% | share of acc
 <section id="benchmark" class="level2">
 <h2 class="anchored" data-anchor-id="benchmark">Benchmark: does the network follow need?</h2>
 <p>We compare the 129 distinct walking-network locations to which existing stations snap with 300 random layouts for each of two candidate pools: city street nodes and city commercial-corridor nodes. Existing stations may lie just outside the city, while the alternative locations are inside it. The layouts match on location count. Their spatial constraints, host locations, power access, and parking conditions can differ. The greedy layout illustrates what a rule optimized for this particular coverage objective can achieve in the model.</p>
-<div id="6eeae7b6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:27:26.636767Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:27:26.635747Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:27:26.750677Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:27:26.747676Z&quot;}}" data-execution_count="7">
+<div id="6eeae7b6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:17:18.207030Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:17:18.206010Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:18.331931Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:18.329401Z&quot;}}" data-execution_count="7">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>bm <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"benchmark_draws.csv"</span>)</span>
@@ -898,7 +879,7 @@ Random, corridors: need covered 90% range 39.0% to 47.5%; share of draws below e
 </div>
 </div>
 </div>
-<div id="26d97b8a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T20:27:26.756760Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T20:27:26.756760Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T20:27:27.656775Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T20:27:27.652753Z&quot;}}" data-execution_count="8">
+<div id="26d97b8a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:17:18.344662Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:17:18.342656Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:19.562778Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:19.559352Z&quot;}}" data-execution_count="8">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.8</span>))</span>
@@ -928,10 +909,141 @@ Random, corridors: need covered 90% range 39.0% to 47.5%; share of draws below e
 </figure>
 </div>
 </section>
+<section id="site-benchmark" class="level2">
+<h2 class="anchored" data-anchor-id="site-benchmark">Alternative layouts with similar site conditions</h2>
+<p>The benchmark above draws sites from any street in the city, and it moves stations that sit just outside the city into the city. A fairer comparison keeps both networks on the same footing. Following rules written before computing (<a href="https://github.com/vrnczay/philly-ev-charging-access/blob/main/analysis/site_benchmark_rules.md"><code>site_benchmark_rules.md</code></a>), this benchmark:</p>
+<ul>
+<li>keeps the 26 station sites outside the city fixed, so block groups near the city line have the same outside options in every layout;</li>
+<li>redraws only the 103 in-city sites, matching today’s mix of 70 sites on a commercial corridor and 33 off-corridor;</li>
+<li>draws corridor sites from street nodes on City commercial corridors, and off-corridor sites from OpenStreetMap parking lots in commercial, industrial, or special-purpose zoning and City facility sites.</li>
+</ul>
+<p>Zoning, corridors, and parking are only a first screen: curb rules and electrical capacity are not checked.</p>
+<p><strong>The finding holds.</strong> Screened random layouts cover 37.8% of need on average (90% of draws between 33.6% and 42.1%), and none of the 300 covers less than the existing network’s 22.2%. Keeping outside sites fixed explains most of the drop from the original 42.5% (36.5% on city streets with outside sites fixed); restricting to screened sites does not lower coverage further. Screened layouts also cover far more lower-income need (32.6%) than the existing network (12.8%).</p>
+<div id="cc00c6d2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:17:19.573363Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:17:19.572363Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:19.705834Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:19.700814Z&quot;}}" data-execution_count="9">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sb <span class="op">=</span> pd.read_csv(PROCESSED <span class="op">/</span> <span class="st">"benchmark_site_draws.csv"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> sb.iloc[<span class="dv">0</span>]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"In-city sites redrawn: </span><span class="sc">{</span>m<span class="sc">.</span>n_in_city<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>m<span class="sc">.</span>n_corridor<span class="sc">}</span><span class="ss"> on a commercial corridor, </span><span class="sc">{</span>m<span class="sc">.</span>n_off_corridor<span class="sc">}</span><span class="ss"> off-corridor); "</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"sites outside the city kept fixed: </span><span class="sc">{</span>m<span class="sc">.</span>n_outside_fixed<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Candidate pools: </span><span class="sc">{</span>m<span class="sc">.</span>pool_corridor<span class="sc">:,}</span><span class="ss"> corridor street nodes; </span><span class="sc">{</span>m<span class="sc">.</span>pool_lot<span class="sc">:,}</span><span class="ss"> parking-lot and City facility locations"</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>ex_v <span class="op">=</span> sb.loc[sb.placement <span class="op">==</span> <span class="st">"Existing stations"</span>, <span class="st">"need_cov_share"</span>].iloc[<span class="dv">0</span>]</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, df, pl <span class="kw">in</span> [(<span class="st">"Existing network"</span>, sb, <span class="st">"Existing stations"</span>),</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>                     (<span class="st">"Random, all city streets (page 3 benchmark)"</span>, bm, <span class="st">"Random, any street"</span>),</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>                     (<span class="st">"Random, city streets, outside sites fixed"</span>, sb, <span class="st">"Random, city streets (outside fixed)"</span>),</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>                     (<span class="st">"Random, screened sites, outside sites fixed"</span>, sb, <span class="st">"Random, screened sites"</span>)]:</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> df[df.placement <span class="op">==</span> pl]</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"Layout"</span>: name, <span class="st">"Need covered, mean (%)"</span>: <span class="dv">100</span> <span class="op">*</span> d.need_cov_share.mean(),</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"5th pct (%)"</span>: <span class="dv">100</span> <span class="op">*</span> d.need_cov_share.quantile(<span class="fl">0.05</span>) <span class="cf">if</span> <span class="bu">len</span>(d) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"95th pct (%)"</span>: <span class="dv">100</span> <span class="op">*</span> d.need_cov_share.quantile(<span class="fl">0.95</span>) <span class="cf">if</span> <span class="bu">len</span>(d) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Draws below existing"</span>: <span class="bu">int</span>((d.need_cov_share <span class="op">&lt;</span> ex_v).<span class="bu">sum</span>()) <span class="cf">if</span> <span class="bu">len</span>(d) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Lower-income need covered (%)"</span>: <span class="dv">100</span> <span class="op">*</span> d.need_cov_lower.mean(),</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Higher-income need covered (%)"</span>: <span class="dv">100</span> <span class="op">*</span> d.need_cov_higher.mean()})</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"Layout"</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>In-city sites redrawn: 103 (70 on a commercial corridor, 33 off-corridor); sites outside the city kept fixed: 26
+Candidate pools: 51,735 corridor street nodes; 2,501 parking-lot and City facility locations</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Need covered, mean (%)</th>
+<th data-quarto-table-cell-role="th">5th pct (%)</th>
+<th data-quarto-table-cell-role="th">95th pct (%)</th>
+<th data-quarto-table-cell-role="th">Draws below existing</th>
+<th data-quarto-table-cell-role="th">Lower-income need covered (%)</th>
+<th data-quarto-table-cell-role="th">Higher-income need covered (%)</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Layout</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Existing network</th>
+<td>22.20</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>12.80</td>
+<td>30.50</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Random, all city streets (page 3 benchmark)</th>
+<td>42.50</td>
+<td>37.60</td>
+<td>47.60</td>
+<td>0.00</td>
+<td>37.70</td>
+<td>46.50</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random, city streets, outside sites fixed</th>
+<td>36.50</td>
+<td>31.80</td>
+<td>41.00</td>
+<td>0.00</td>
+<td>31.70</td>
+<td>40.70</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Random, screened sites, outside sites fixed</th>
+<td>37.80</td>
+<td>33.60</td>
+<td>42.10</td>
+<td>0.00</td>
+<td>32.60</td>
+<td>42.20</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="86328450" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T02:17:19.714389Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T02:17:19.713389Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T02:17:21.680585Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T02:17:21.676852Z&quot;}}" data-execution_count="10">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.8</span>))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> np.arange(<span class="dv">15</span>, <span class="dv">52</span>, <span class="fl">0.75</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>ax.hist(bm[bm.placement <span class="op">==</span> <span class="st">"Random, any street"</span>].need_cov_share <span class="op">*</span> <span class="dv">100</span>, bins<span class="op">=</span>bins, color<span class="op">=</span><span class="st">"#9AA5B1"</span>, alpha<span class="op">=</span><span class="fl">0.75</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">"Random, all city street nodes (300 draws)"</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>ax.hist(sb[sb.placement <span class="op">==</span> <span class="st">"Random, screened sites"</span>].need_cov_share <span class="op">*</span> <span class="dv">100</span>, bins<span class="op">=</span>bins, color<span class="op">=</span>MUSTARD, alpha<span class="op">=</span><span class="fl">0.8</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">"Random, screened corridor and lot sites (300 draws)"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>ax.axvline(ex_v <span class="op">*</span> <span class="dv">100</span>, color<span class="op">=</span>TEAL, linewidth<span class="op">=</span><span class="fl">2.5</span>, label<span class="op">=</span><span class="ss">f"Existing network: </span><span class="sc">{</span>ex_v <span class="op">*</span> <span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Share of need households with a Level 2 port within 2,625 ft (%)"</span>)<span class="op">;</span> ax.set_yticks([])</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>ax.legend(frameon<span class="op">=</span><span class="va">False</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)<span class="op">;</span> ax.spines[<span class="st">"left"</span>].set_visible(<span class="va">False</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Existing network against two random benchmarks"</span>, loc<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>fig.savefig(Path.cwd().parent <span class="op">/</span> <span class="st">"images"</span> <span class="op">/</span> <span class="st">"benchmark_comparison.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03-need-supply_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
 <section id="takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="takeaways">What this shows</h2>
 <ul>
 <li><strong>The existing network covers less need than every random placement we drew.</strong> Today’s 129 sites cover 22.2% of need. Random placements of 129 sites covered 42.5% on average (90% of draws between 37.6% and 47.6%) across all streets and 43.6% on corridors, and none of the 300 draws in either set covered less. A need-targeted placement of the same 129 sites would cover 91.3%.</li>
+<li><strong>The result does not depend on the generous candidate pool.</strong> Random layouts limited to screened corridor and lot sites, with outside stations fixed, cover 37.8% of need on average, and none of 300 covers less than the existing network.</li>
 <li><strong>The shortfall also appears when counting all households.</strong> The existing network covers 19.7% of all households, compared with 40.8% on average in the random street layouts. The comparisons show how coverage varies under the layouts studied. They leave the reasons for the network’s placement unresolved.</li>
 <li><strong>Lower-income need is covered least.</strong> The existing network covers 12.8% of lower-income need and 30.5% of higher-income need. Random placements also cover lower-income need somewhat less (37.7% and 46.5% on any street), so part of the difference is geography, but the existing network’s gap is much wider.</li>
 <li>The random results depend on the candidate pools and sampling rules. The need-targeted layout is a modeled comparison. Observed charging use or a household parking and charging survey would provide a separate check on the potential-need proxy.</li>

@@ -26,14 +26,12 @@ website:
       - section: "Home"
         href: index.qmd
         contents:
+          - text: "Question"
+            href: index.qmd#question
           - text: "Step by step"
             href: index.qmd#steps
           - text: "Key findings"
             href: index.qmd#findings
-          - text: "Question"
-            href: index.qmd#question
-          - text: "How we tested it"
-            href: index.qmd#approach
           - text: "Background"
             href: index.qmd#background
           - text: "Policy relevance"
@@ -81,6 +79,8 @@ website:
             href: analysis/03-need-supply.html#ratio
           - text: "Benchmark: does the network follow need?"
             href: analysis/03-need-supply.html#benchmark
+          - text: "Alternative layouts with similar site conditions"
+            href: analysis/03-need-supply.html#site-benchmark
           - text: "What this shows"
             href: analysis/03-need-supply.html#takeaways
       - section: "4. Station Location Model"
@@ -115,8 +115,6 @@ website:
             href: analysis/05-robustness.html#station-need
           - text: "Revenue index without income weighting"
             href: analysis/05-robustness.html#revenue-weight
-          - text: "Earlier location adjustment"
-            href: analysis/05-robustness.html#location
           - text: "What this means"
             href: analysis/05-robustness.html#meaning
       - section: "6. Siting under a Budget"
@@ -128,16 +126,12 @@ website:
             href: analysis/06-siting.html#curves
           - text: "Who benefits"
             href: analysis/06-siting.html#who
-          - text: "Budget and payback"
-            href: analysis/06-siting.html#budget
-          - text: "Benefit versus revenue"
-            href: analysis/06-siting.html#tradeoff
-          - text: "Ranked corridors"
-            href: analysis/06-siting.html#ranking
           - text: "Map of sites"
             href: analysis/06-siting.html#map
           - text: "Takeaways"
             href: analysis/06-siting.html#takeaways
+          - text: "Technical appendix"
+            href: analysis/06-siting.html#technical
       - section: "Appendix: Station Opening Dates"
         href: analysis/appendix-opening-dates.ipynb
         contents:

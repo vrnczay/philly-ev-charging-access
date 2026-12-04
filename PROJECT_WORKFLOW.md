@@ -172,6 +172,15 @@ CPLN 6720 / MUSA 5500 期末项目：费城公共电动车充电可达性
 
 ---
 
+### 4.12 精简和补充（2026-12-03）
+
+- 第 3 页新增按场地条件筛查的随机基准（规则先写在 `analysis/site_benchmark_rules.md`，再计算）：市外 26 个站点固定，只重抽市内 103 个站点，按现有走廊/非走廊构成（70/33）从商业走廊街段和停车场/市政设施候选点中抽取。结果：平均覆盖 37.8%（90% 区间 33.6% 到 42.1%），300 次中没有一次低于现状 22.2%。
+- 首页删去重复的 "How we tested it"、Level 2 技术参数、开站日期段落、回本年数和收益相关系数；Key findings 缩成三条。
+- 第 6 页把预算回本、收益对比和两张完整排名移进可展开的技术附录。
+- 第 5 页的 "Earlier location adjustment" 从网站移到这里，原文如下：
+
+> Earlier versions compared income groups in block groups at similar distances from City Hall. The estimated coverage gap was much smaller in that comparison. Distance to City Hall describes a strong center-to-periphery pattern, and the adjusted comparison cannot determine the causes of station placement. The main analysis now measures how the existing network overlaps with a potential-need proxy built independently of charger locations. The earlier comparison remains context for the original income gap.
+
 ## 5. 仓库结构
 
 ```
