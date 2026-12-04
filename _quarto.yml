@@ -98,59 +98,59 @@ website:
             href: analysis/04-station-model.html#sensitivity
           - text: "Coverage inequality with uncertainty"
             href: analysis/04-station-model.html#inequality
-      - section: "5. Station Opening Dates"
-        href: analysis/05-opening-dates.ipynb
-        contents:
-          - text: "Method"
-            href: analysis/05-opening-dates.html#method
-          - text: "Stations by income group"
-            href: analysis/05-opening-dates.html#by-income
-          - text: "Statistical test"
-            href: analysis/05-opening-dates.html#test
-          - text: "Cumulative openings"
-            href: analysis/05-opening-dates.html#timeline
-          - text: "By charging network"
-            href: analysis/05-opening-dates.html#network
-      - section: "6. Robustness Checks"
-        href: analysis/06-robustness.ipynb
+      - section: "5. Robustness Checks"
+        href: analysis/05-robustness.ipynb
         contents:
           - text: "Overview"
-            href: analysis/06-robustness.html#overview
+            href: analysis/05-robustness.html#overview
           - text: "Station access rules"
-            href: analysis/06-robustness.html#station-access
+            href: analysis/05-robustness.html#station-access
           - text: "Spot checks"
-            href: analysis/06-robustness.html#spot-checks
+            href: analysis/05-robustness.html#spot-checks
           - text: "Need definitions and catchments"
-            href: analysis/06-robustness.html#need-defs
+            href: analysis/05-robustness.html#need-defs
           - text: "Current EV adoption"
-            href: analysis/06-robustness.html#ev-share
+            href: analysis/05-robustness.html#ev-share
           - text: "Station rules and coverage of need"
-            href: analysis/06-robustness.html#station-need
+            href: analysis/05-robustness.html#station-need
           - text: "Revenue index without income weighting"
-            href: analysis/06-robustness.html#revenue-weight
+            href: analysis/05-robustness.html#revenue-weight
           - text: "Earlier location adjustment"
-            href: analysis/06-robustness.html#location
+            href: analysis/05-robustness.html#location
           - text: "What this means"
-            href: analysis/06-robustness.html#meaning
-      - section: "7. Siting under a Budget"
-        href: analysis/07-siting.ipynb
+            href: analysis/05-robustness.html#meaning
+      - section: "6. Siting under a Budget"
+        href: analysis/06-siting.ipynb
         contents:
           - text: "Siting rules"
-            href: analysis/07-siting.html#rules
+            href: analysis/06-siting.html#rules
           - text: "Need covered by each rule"
-            href: analysis/07-siting.html#curves
+            href: analysis/06-siting.html#curves
           - text: "Who benefits"
-            href: analysis/07-siting.html#who
+            href: analysis/06-siting.html#who
           - text: "Budget and payback"
-            href: analysis/07-siting.html#budget
+            href: analysis/06-siting.html#budget
           - text: "Benefit versus revenue"
-            href: analysis/07-siting.html#tradeoff
+            href: analysis/06-siting.html#tradeoff
           - text: "Ranked corridors"
-            href: analysis/07-siting.html#ranking
+            href: analysis/06-siting.html#ranking
           - text: "Map of sites"
-            href: analysis/07-siting.html#map
+            href: analysis/06-siting.html#map
           - text: "Takeaways"
-            href: analysis/07-siting.html#takeaways
+            href: analysis/06-siting.html#takeaways
+      - section: "Appendix: Station Opening Dates"
+        href: analysis/appendix-opening-dates.ipynb
+        contents:
+          - text: "Method"
+            href: analysis/appendix-opening-dates.html#method
+          - text: "Stations by income group"
+            href: analysis/appendix-opening-dates.html#by-income
+          - text: "Statistical test"
+            href: analysis/appendix-opening-dates.html#test
+          - text: "Cumulative openings"
+            href: analysis/appendix-opening-dates.html#timeline
+          - text: "By charging network"
+            href: analysis/appendix-opening-dates.html#network
       - text: "Team"
         href: team.qmd
 
