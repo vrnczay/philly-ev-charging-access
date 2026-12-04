@@ -26,6 +26,8 @@ website:
       - section: "Home"
         href: index.qmd
         contents:
+          - text: "Step by step"
+            href: index.qmd#steps
           - text: "Key findings"
             href: index.qmd#findings
           - text: "Question"

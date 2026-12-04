@@ -5,9 +5,9 @@ title-block-banner: true
 ---
 
 ::: {.hero}
-:::: {.columns}
-::::: {.column width="50%"}
-[Philadelphia's public Level 2 network covers less of the households that may lack home charging than a random layout of the same number of sites would. Statistically, stations track jobs and commercial corridors, and lower-income block groups have clearly less of their need covered.]{.hero-lead}
+[Philadelphia · public Level 2 charging · 1,246 block groups]{.hero-eyebrow}
+
+[Philadelphia's public Level 2 network reaches less of the households that may lack home charging than a random layout of the same number of sites would. Stations track jobs and commercial corridors, and lower-income block groups have clearly less of their need covered.]{.hero-lead}
 
 ::: {.stat-grid}
 ::: {.stat-card}
@@ -24,45 +24,110 @@ title-block-banner: true
 :::
 :::
 
-[See the findings step by step →](#findings){.btn-hero}
-:::::
-::::: {.column width="3%"}
-:::::
-::::: {.column width="47%" .hero-map}
-::: {.panel-tabset .step-maps}
-### 1. Need
-
-![](images/steps/step1.png){fig-alt="Map of Philadelphia block groups shaded in teal by need households per square kilometer; need is densest in rowhouse neighborhoods of North, West, and South Philadelphia."}
-
-[Where households with a vehicle but no garage are]{.step-caption}
-
-### 2. Today
-
-![](images/steps/step2.png){fig-alt="Map showing block groups covered by today's stations in teal, concentrated in Center City and a few clusters, with most high-need block groups in grey."}
-
-[Block groups within a 2,625 ft walk of today's stations: 22.2% of need]{.step-caption}
-
-### 3. Random
-
-![](images/steps/step3.png){fig-alt="Map with random sites marked by navy crosses spread across the city and covered block groups in mustard, covering far more of the city than today's network."}
-
-[The same number of sites placed at random: 42.5% on average]{.step-caption}
-
-### 4. Why
-
-![](images/steps/step4.png){fig-alt="Map of block groups shaded by jobs per square kilometer, with commercial corridors outlined in teal and stations as navy dots clustered in Center City and along corridors."}
-
-[Stations follow jobs and commercial corridors]{.step-caption}
-
-### 5. Fix
-
-![](images/steps/step5.png){fig-alt="Map with today's covered block groups in teal and block groups newly covered by 100 need-targeted corridor sites in orange across North, West, South, and Northeast Philadelphia."}
-
-[Adding 100 need-targeted corridor sites: 87.1% of need]{.step-caption}
+[Scroll through the five steps ↓](#steps){.btn-hero}
 :::
-:::::
-::::
-:::
+
+## Step by step {#steps}
+
+Scroll down: each step answers one question, and the map adds one layer.
+
+```{=html}
+<div class="scrolly column-page-inset-right">
+<div class="scrolly-graphic">
+  <div class="scrolly-sticky">
+    <div class="step-progress">
+      <button type="button" class="dot active" data-step="1" aria-label="Go to step 1: Define need"><span>1</span><em>Define need</em></button>
+      <button type="button" class="dot" data-step="2" aria-label="Go to step 2: Measure coverage"><span>2</span><em>Measure coverage</em></button>
+      <button type="button" class="dot" data-step="3" aria-label="Go to step 3: Compare with chance"><span>3</span><em>Compare with chance</em></button>
+      <button type="button" class="dot" data-step="4" aria-label="Go to step 4: Test with statistics"><span>4</span><em>Test with statistics</em></button>
+      <button type="button" class="dot" data-step="5" aria-label="Go to step 5: Site for need"><span>5</span><em>Site for need</em></button>
+    </div>
+    <div class="map-stack">
+      <img src="images/steps/step1.png" data-step="1" data-caption="Need households per km², estimated without charger locations" alt="Map of Philadelphia block groups shaded in teal by need households per square kilometer; need is densest in rowhouse neighborhoods of North, West, and South Philadelphia." class="active">
+      <img src="images/steps/step2.png" data-step="2" data-caption="Covered by today's stations (teal) and not covered (grey)" alt="Map showing block groups covered by today's stations in teal, concentrated in Center City and a few clusters, with most high-need block groups in grey.">
+      <img src="images/steps/step3.png" data-step="3" data-caption="One random layout near the median of 300 draws" alt="Map with random sites marked by navy crosses spread across the city and covered block groups in mustard, covering far more of the city than today's network.">
+      <img src="images/steps/step4.png" data-step="4" data-caption="Jobs per km² (grey), commercial corridors (teal outlines), and stations" alt="Map of block groups shaded by jobs per square kilometer, with commercial corridors outlined in teal and stations as navy dots clustered in Center City and along corridors.">
+      <img src="images/steps/step5.png" data-step="5" data-caption="Covered today (teal) and newly covered by 100 need-targeted sites (orange)" alt="Map with today's covered block groups in teal and block groups newly covered by 100 need-targeted corridor sites in orange across North, West, South, and Northeast Philadelphia.">
+    </div>
+    <p class="map-caption">Need households per km², estimated without charger locations</p>
+  </div>
+</div>
+<div class="scrolly-steps">
+  <section class="step is-active" data-step="1">
+    <div class="step-card">
+      <div class="step-kicker"><span class="step-n">1</span>Step 1 of 5 · Define need</div>
+      <div class="step-q">Where might charging at home be hard?</div>
+      <p>We start from household and parcel records, not chargers: vehicle households multiplied by the share of residential parcels without a garage. Darker block groups have more of these households per km².</p>
+      <div class="step-stat"><span class="num">293,306</span><span class="lab">vehicle households may lack a garage (block-group proxy)</span></div>
+      <a class="step-link" href="analysis/03-need-supply.html#need">Page 3: how need is defined →</a>
+    </div>
+  </section>
+  <section class="step" data-step="2">
+    <div class="step-card">
+      <div class="step-kicker"><span class="step-n">2</span>Step 2 of 5 · Measure coverage</div>
+      <div class="step-q">How much of that need can walk to a charger?</div>
+      <p>Teal block groups have a public Level 2 port within a 2,625 ft walk. Most high-need block groups, in grey, do not. Coverage is 12.8% of lower-income need and 30.5% of higher-income need.</p>
+      <div class="step-stat"><span class="num">22.2%</span><span class="lab">of need is within a 2,625 ft walk of a public Level 2 port</span></div>
+      <a class="step-link" href="analysis/03-need-supply.html#coverage">Pages 2 and 3: access and coverage →</a>
+    </div>
+  </section>
+  <section class="step" data-step="3">
+    <div class="step-card">
+      <div class="step-kicker"><span class="step-n">3</span>Step 3 of 5 · Compare with chance</div>
+      <div class="step-q">Is 22.2% low?</div>
+      <p>We placed the same 129 sites at random 300 times. A typical random layout spreads out and reaches far more need, and none of the 300 covered less than today's network.</p>
+      <div class="step-stat"><span class="num">42.5%</span><span class="lab">average coverage of 300 random layouts of the same 129 sites</span></div>
+      <a class="step-link" href="analysis/03-need-supply.html#benchmark">Page 3: the random benchmark →</a>
+    </div>
+  </section>
+  <section class="step" data-step="4">
+    <div class="step-card">
+      <div class="step-kicker"><span class="step-n">4</span>Step 4 of 5 · Test with statistics</div>
+      <div class="step-q">What explains where stations are?</div>
+      <p>A model written down before fitting shows station density rises with job density (1.83 times per doubling) and on commercial corridors (4.05 times). Holding those constant, the income estimate is imprecise, but the coverage gap by income is clear.</p>
+      <div class="step-stat"><span class="num">−17.7 pp</span><span class="lab">less of their need covered in lower-income block groups (95% interval −25.7 to −9.9)</span></div>
+      <a class="step-link" href="analysis/04-station-model.html">Page 4: the station location model →</a>
+    </div>
+  </section>
+  <section class="step" data-step="5">
+    <div class="step-card">
+      <div class="step-kicker"><span class="step-n">5</span>Step 5 of 5 · Site for need</div>
+      <div class="step-q">What if new chargers targeted need?</div>
+      <p>Adding 100 curbside sites on commercial corridors, chosen to reach uncovered need, would shrink the few-garage income gap from −20.6 to −2.5 percentage points. The sites are candidates for review, not a siting list.</p>
+      <div class="step-stat"><span class="num">87.1%</span><span class="lab">of need covered with 100 need-targeted corridor sites added</span></div>
+      <a class="step-link" href="analysis/07-siting.html">Page 7: siting under a budget →</a>
+    </div>
+  </section>
+</div>
+</div>
+<script>
+(function () {
+  const root = document.querySelector(".scrolly");
+  if (!root) return;
+  const steps = root.querySelectorAll(".step");
+  const imgs = root.querySelectorAll(".map-stack img");
+  const dots = root.querySelectorAll(".dot");
+  const cap = root.querySelector(".map-caption");
+  function show(n) {
+    steps.forEach(s => s.classList.toggle("is-active", s.dataset.step === n));
+    dots.forEach(d => d.classList.toggle("active", d.dataset.step === n));
+    imgs.forEach(i => {
+      const on = i.dataset.step === n;
+      i.classList.toggle("active", on);
+      if (on) cap.textContent = i.dataset.caption;
+    });
+  }
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) show(e.target.dataset.step); });
+  }, { rootMargin: window.matchMedia("(max-width: 991px)").matches ? "-62% 0px -20% 0px" : "-45% 0px -45% 0px" });
+  steps.forEach(s => io.observe(s));
+  dots.forEach(d => d.addEventListener("click", () => {
+    root.querySelector('.step[data-step="' + d.dataset.step + '"]')
+        .scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
+})();
+</script>
+```
 
 ## Key findings {#findings}
 
